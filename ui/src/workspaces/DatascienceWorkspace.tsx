@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import * as api from '../api';
 import { useSuite } from '../context/SuiteContext';
 import { ArchitecturalCrosshairs } from '../components/ArchitecturalFrame';
 import SpectraWorkstation from '../components/SpectraWorkstation';
@@ -198,35 +197,6 @@ const DatascienceWorkspace: React.FC<{
   const [selectedGenNode, setSelectedGenNode] = useState<GenealogyNode>(GENEALOGY_SHARED[8]);
   const [selectedKinPerson, setSelectedKinPerson] = useState<KinshipPerson | null>(null);
   const [expandedFamilies, setExpandedFamilies] = useState<Record<string, boolean>>({ david: true });
-
-  const [chartType, setChartType] = useState<'line' | 'bar' | 'scatter'>('bar');
-  const [cellCode, setCellCode] = useState(
-    `SELECT category, COUNT(*) AS docs FROM documents GROUP BY category ORDER BY docs DESC LIMIT 12`
-  );
-  const [cellOutput, setCellOutput] = useState(`Querying local SQLite vault...`);
-  const [series, setSeries] = useState([18, 24, 15, 29, 22, 34]);
-
-  const runCell = async () => {
-    try {
-      const res = await api.runDatascienceSql(cellCode);
-      const nums = res.rows
-        .map((r) => Number(r.find((v) => typeof v === 'number')))
-        .filter((n) => Number.isFinite(n) && n > 0)
-        .slice(0, 8);
-      if (nums.length) {
-        const maxV = Math.max(1, ...nums);
-        setSeries(nums.map((n) => Math.max(4, Math.round((n / maxV) * 36))));
-      }
-      setCellOutput(
-        `SQL OK in ${res.ms}ms · ${res.row_count} rows (${res.columns.join(', ')})\n` +
-        res.rows.slice(0, 12).map((r) => r.join(' | ')).join('\n')
-      );
-    } catch (err: any) {
-      setCellOutput(`SQL Error: ${err?.message || 'Read-only SELECT query failed'}`);
-    }
-  };
-
-  useEffect(() => { runCell(); }, []);
 
   // Radial Chord Geometry
   const chordGeo = useMemo(() => {

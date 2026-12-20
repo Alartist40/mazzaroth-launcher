@@ -69,7 +69,7 @@ const NOVA_BLUEPRINTS: { id: string; label: string; nodes: MeshNode[] }[] = [
 ];
 
 const NovaWorkspace: React.FC = () => {
-  const { theme, tr } = useSuite();
+  const { theme } = useSuite();
   const isCream = theme === 'cream';
   const [scene, setScene] = useState<MeshNode[]>(INITIAL_SCENE);
   const [selectedId, setSelectedId] = useState<string>('m2');

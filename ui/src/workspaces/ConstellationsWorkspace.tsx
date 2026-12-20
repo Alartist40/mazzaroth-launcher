@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import * as api from '../api';
-import { ThemedSelect } from '../components/ThemedSelect';
 import { useSuite } from '../context/SuiteContext';
 import { useCanvasActive } from '../hooks/useCanvasVisibility';
 import { ArchitecturalCrosshairs } from '../components/ArchitecturalFrame';

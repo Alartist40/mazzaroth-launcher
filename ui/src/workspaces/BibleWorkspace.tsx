@@ -5,7 +5,7 @@ import { EditorialShell } from '../components/EditorialShell';
 import { SketchedCard } from '../components/ArchitecturalFrame';
 import { InteractiveBookshelf } from '../components/InteractiveBookshelf';
 import { useSuite } from '../context/SuiteContext';
-import { playClick, playOpen, playSuccess, playToggle, getAmbientMode, setAmbientMode, getAmbientGain, setAmbientGain, type AmbientMode } from '../utils/sfx';
+import { playClick, playOpen, playSuccess, playToggle, setAmbientMode } from '../utils/sfx';
 import { usePersistedState } from '../hooks/usePersistedState';
 import { awardHabitsXp, recordMasterySeal } from '../utils/habitsReward';
 import { awardStudyCard } from '../utils/cardRewards';
@@ -250,29 +250,13 @@ const SAMPLE_VERSES: BibleVerseEntry[] = [
   }
 ];
 
-let cachedDevotionals: DevotionalItem[] | null = null;
 let cachedStrongs: { strongs: string; language: string; lemma: string; transliteration: string; definition: string }[] | null = null;
 
 const BibleWorkspace: React.FC<{ initialRef?: { book: string; chapter: number; verse?: number } }> = ({ initialRef }) => {
   const suite = useSuite();
   const bt = BIBLE_UI_TR[suite.lang] || BIBLE_UI_TR.en;
   const bName = (canonical: string) => localizeBookName(canonical, suite.lang);
-  const [devotionals, setDevotionals] = useState<DevotionalItem[]>(() => cachedDevotionals || []);
-  useEffect(() => {
-    if (cachedDevotionals) return;
-    fetch('/resources/catalogs/devotionals.json')
-      .then((r) => (r.ok ? r.json() : []))
-      .then((data) => {
-        if (Array.isArray(data)) {
-          cachedDevotionals = data;
-          setDevotionals(data);
-        }
-      })
-      .catch(() => {});
-  }, []);
   const [tab, setTab] = useState<'library' | 'read' | 'devotionals' | 'poster' | 'saved' | 'sanctuary'>(initialRef ? 'read' : 'library');
-  const [ambient, setAmbient] = useState<AmbientMode>(() => getAmbientMode());
-  const [ambientVol, setAmbientVol] = useState<number>(() => getAmbientGain());
   const [sleepTimer, setSleepTimer] = useState<boolean>(false);
   const [dualVoiceBusy, setDualVoiceBusy] = useState<boolean>(false);
   const [reciteResult, setReciteResult] = useState<{ spoken: string; score: number } | null>(null);
@@ -281,12 +265,6 @@ const BibleWorkspace: React.FC<{ initialRef?: { book: string; chapter: number; v
   const [memoryEchoOpen, setMemoryEchoOpen] = useState(false);
   const [memoryRatio, setMemoryRatio] = useState<0.25 | 0.5 | 0.75>(0.25);
   const [memoryRevealed, setMemoryRevealed] = useState<number[]>([]);
-  const [theme, setTheme] = useState<'sage' | 'sandstone' | 'parchment' | 'obsidian' | 'twilight' | 'abyss'>(
-    suite.theme === 'cream' ? 'sandstone' : 'obsidian'
-  );
-  useEffect(() => {
-    setTheme(suite.theme === 'cream' ? 'sandstone' : 'obsidian');
-  }, [suite.theme]);
   const [book, setBook] = useState(initialRef?.book || 'Psalms');
   const [chapter, setChapter] = useState(initialRef?.chapter || 23);
   const [verseNum, setVerseNum] = useState(initialRef?.verse || 1);
@@ -330,9 +308,7 @@ const BibleWorkspace: React.FC<{ initialRef?: { book: string; chapter: number; v
     'Psalms-23-1': 'Active participle Ro’i emphasizes continual personal guidance.'
   });
   const [noteDraft, setNoteDraft] = useState('Active participle Ro’i emphasizes continual personal guidance.');
-  const [leftNavTab, setLeftNavTab] = useState<'books' | 'search'>('books');
   const [rightNavTab, setRightNavTab] = useState<'lexicon' | 'notes'>('lexicon');
-  const [mobileReaderPane, setMobileReaderPane] = useState<'books' | 'reader' | 'study'>('reader');
   const [selectedDevotional, setSelectedDevotional] = useState<DevotionalItem | null>(null);
   const [devSubTab, setDevSubTab] = useState<'Prayer' | 'Wisdom' | 'Quiz' | 'Reflection'>('Wisdom');
   const [completedDevs, setCompletedDevs] = usePersistedState<Record<string, boolean>>('mazzaroth_bible_devotionals', {});
@@ -538,16 +514,6 @@ const BibleWorkspace: React.FC<{ initialRef?: { book: string; chapter: number; v
 
   const verseKey = `${book}-${chapter}-${verseNum}`;
 
-  const recalledVerses = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    if (!q) return SAMPLE_VERSES;
-    return SAMPLE_VERSES.filter(
-      (v) =>
-        v.book.toLowerCase().includes(q) ||
-        Object.values(v.versions).some((txt) => txt.toLowerCase().includes(q))
-    );
-  }, [searchQuery]);
-
   // Universal Mazzaroth Theme Tokens (Cream, Night, Catacomb, Amethyst)
   const isDarkTheme = suite.theme !== 'cream';
   const shellClasses = 'bg-[var(--mz-bg)] text-[var(--mz-ink)]';
@@ -631,9 +597,8 @@ const BibleWorkspace: React.FC<{ initialRef?: { book: string; chapter: number; v
               playToggle();
               if (!sleepTimer) {
                 setAmbientMode('campfire');
-                setAmbient('campfire');
                 setSleepTimer(true);
-                setTimeout(() => { setAmbientMode('off'); setAmbient('off'); setSleepTimer(false); }, 600000);
+                setTimeout(() => { setAmbientMode('off'); setSleepTimer(false); }, 600000);
               } else {
                 setSleepTimer(false);
               }
@@ -1000,6 +965,15 @@ const BibleWorkspace: React.FC<{ initialRef?: { book: string; chapter: number; v
                     <ThemedSelect value={langB} options={versionKeys.map((k) => ({ value: k, label: k }))} onChange={setLangB} btnClass={pillSelectBtn} menuClass={pillSelectMenu} activeClass={accentBtnClass} />
                   </>
                 )}
+                <button
+                  onClick={() => { playClick(); setShowStudyDrawer((s) => !s); }}
+                  className={`px-3 py-1 rounded-full text-xs font-bold transition-colors ${
+                    showStudyDrawer ? accentBtnClass : pillSelectBtn
+                  }`}
+                  title="Strong’s Lexicon & Personal Verse Notes"
+                >
+                  Strong’s & Notes
+                </button>
                 <button
                   onClick={() => { playClick(); setShowVol7a(false); setShowCommentaryDrawer((s) => !s); }}
                   className={`px-3 py-1 rounded-full text-xs font-bold transition-colors flex items-center gap-1.5 ${

@@ -1,5 +1,4 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { useSuite } from '../context/SuiteContext';
 import { awardHabitsXp } from '../utils/habitsReward';
 import { usePersistedState } from '../hooks/usePersistedState';
 import {

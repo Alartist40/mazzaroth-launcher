@@ -2,7 +2,14 @@
 
 Companion ledger to `PLAN.md` and `docs/AUDIT.md`.
 
-## Latest Verified Gate (2026-12-17)
+## Latest Verified Gate (2026-12-20)
+
+- [x] L10_NEBULA_23K_TERRA_3D_ACADEMY_ORION_PHAROS_CLEANUP: Nebula `/api/galaxy` projecting `23,733` nodes across SQLite + Terra Silvae + Kampo + MOE Japan Flora + GC Youth (`herbal` & `flora-japan` worker buckets), Terra Satellite 3D Story Trail Player (10 journeys + `/api/maps/tile/dem/` + Scripture → Sanctuary deep-link), Nova `/api/cad/generate`, Academy 12 Tiro courses / 36 lessons + 10 Evaluation decks + offline SQLite deck synthesis, Orion 6 Biblical Classes + 4-column Habitica RPG + 8-game Arcade, Spectra 5 verified live SQL queries + `.CSV` export, Pharos `03 · Ops & Waypoints`, zero `tsc --noUnusedLocals` dead code, and `target/` debug artifact cleanup.
+  CHECK: cargo test --workspace --release && cd ui && ./node_modules/.bin/tsc --noEmit --noUnusedLocals && npm run build
+  EXPECT: 0 exit code (all workspace test suites ok; 0 unused locals; clean Vite bundle in `web/dist/`)
+  EVIDENCE: 2026-12-20 — Live server verified on `127.0.0.1:8099`: `GET /` → `200`, `GET /api/galaxy` → `23,733` nodes (`pathfinders: 10,870`, `herbal: 2,256`, `egw: 2,241`, `flora-japan: 2,223`, `medical: 1,872`), `POST /api/datascience/sql` → `200` with 5 real category rows; `tsc --noEmit --noUnusedLocals` → `0` errors; `target/` trimmed from `6.9 GB` to slim release output keeping `~/.local/bin/mazzaroth` symlink intact.
+
+## Prior Verified Gate (2026-12-17)
 
 - [x] L9_TERRA_ACADEMY_COMMUNITY_HARDENING: Orbis unified base `world.pmtiles` + multi-region overlay + `/api/maps/tile/{source}/{z}/{x}/{y}` cache, vector context menu/toolbar, Solar Terminator, Sanctuary Bookshelf + 98.6% cover compression, Academy modular class packs + Pyxis mini-runner, fast `/api/community/status` + tier gating + 7-hue card sequence.
   CHECK: cargo test --workspace && cd ui && npx tsc --noEmit && npm run build

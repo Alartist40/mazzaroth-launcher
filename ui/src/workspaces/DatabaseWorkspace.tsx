@@ -1,15 +1,11 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import * as api from '../api';
-import { ThemedSelect } from '../components/ThemedSelect';
 import { useSuite } from '../context/SuiteContext';
 import { useCanvasActive } from '../hooks/useCanvasVisibility';
 import { ArchitecturalCrosshairs } from '../components/ArchitecturalFrame';
 import { awardHabitsXp, recordMasterySeal } from '../utils/habitsReward';
 import { playClick, playStarHop, playSuccess, playToggle } from '../utils/sfx';
-import type {
-  DbNode, ConstellationStar, ConstellationDef, PlanetaryBody, StarSystemDef,
-  OfflineMapPack, HabitTask, StepGoal, BibleVerseEntry, DevotionalItem, MapPlace
-} from '../types';
+import type { DbNode } from '../types';
 
 let cachedLiveGalaxyNodes: DbNode[] | null = null;
 let cachedLiveGalaxyMeta: { totalVaultNodes: number; counts: Record<string, number> } | null = null;

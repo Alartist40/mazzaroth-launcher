@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useSuite } from '../context/SuiteContext';
 import { ArchitecturalCrosshairs } from './ArchitecturalFrame';
-import { playClick, playSuccess } from '../utils/sfx';
+import { playClick } from '../utils/sfx';
 
 export const SosFieldCardDrawer: React.FC<{
   open: boolean;

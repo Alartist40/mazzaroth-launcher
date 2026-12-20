@@ -1,15 +1,10 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import * as api from '../api';
-import { ThemedSelect } from '../components/ThemedSelect';
 import { useSuite } from '../context/SuiteContext';
 import { useCanvasActive } from '../hooks/useCanvasVisibility';
 import { ArchitecturalCrosshairs } from '../components/ArchitecturalFrame';
 import { SttMicButton, TtsReadButton, VoicePicker } from '../components/VoiceControls';
 import { FormattedAiText } from '../components/FormattedAiText';
-import type {
-  DbNode, ConstellationStar, ConstellationDef, PlanetaryBody, StarSystemDef,
-  OfflineMapPack, HabitTask, StepGoal, BibleVerseEntry, DevotionalItem, MapPlace
-} from '../types';
 
 const LibrarianWorkspace: React.FC = () => {
   const { sendToAcademy, theme, tr } = useSuite();

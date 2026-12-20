@@ -4,7 +4,7 @@ import { useSuite } from '../context/SuiteContext';
 const MapsWorkspace = lazy(() => import('./MapsWorkspace'));
 
 const AstrolabeWorkspace: React.FC<{ initialPlaceId?: string; initialRouteId?: string }> = ({ initialPlaceId, initialRouteId }) => {
-  const { pinnedCoords, theme, tr } = useSuite();
+  const { pinnedCoords, theme } = useSuite();
   const isCream = theme === 'cream';
 
   return (

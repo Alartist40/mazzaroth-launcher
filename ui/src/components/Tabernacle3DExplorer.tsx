@@ -927,13 +927,6 @@ export default function App(): React.ReactElement {
         envMapIntensity: 1.35,
       })
     );
-    const veilBackdropMat = track(
-      new THREE.MeshStandardMaterial({
-        map: track(createTapestryTexture(false)),
-        roughness: 0.72,
-        side: THREE.DoubleSide,
-      })
-    );
     const glowSpriteTex = track(createSoftGlowSprite());
 
     // ========================================================================

@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import * as api from '../api';
 import { useSuite } from '../context/SuiteContext';
 import { usePersistedState } from '../hooks/usePersistedState';
-import { playClick, playOpen, playSuccess, playToggle, setAmbientMode, type AmbientMode } from '../utils/sfx';
+import { playClick, playOpen, playSuccess, setAmbientMode, type AmbientMode } from '../utils/sfx';
 
 export interface LibraryBook {
   id: string;
@@ -193,7 +193,7 @@ export const LibraryWorkspace: React.FC = () => {
   const [uploadTitle, setUploadTitle] = useState('');
   const [uploadAuthor, setUploadAuthor] = useState('');
   const [uploadAisleId, setUploadAisleId] = useState('aisle-pdfs');
-  const [uploadCat, setUploadCat] = useState('Uploaded');
+  const [uploadCat] = useState('Uploaded');
   const [uploadText, setUploadText] = useState('');
   const [uploadPdfFile, setUploadPdfFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);

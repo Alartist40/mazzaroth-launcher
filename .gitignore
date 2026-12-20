@@ -10,6 +10,9 @@ data/*.db-shm
 maps/*.pmtiles
 data/maps/tile-cache/
 data/bin/
+data/community/
+data/tts_cache/
+data/updates/
 resources/hymnals/
 resources/terra-silvae/
 resources/pdf/

@@ -29,15 +29,10 @@ const NovaWorkspace = lazy(() => import('./workspaces/NovaWorkspace'));
 const LyraWorkspace = lazy(() => import('./workspaces/LyraWorkspace'));
 const FieldSuiteWorkspace = lazy(() => import('./workspaces/FieldSuiteWorkspace'));
 const GamesWorkspace = lazy(() => import('./workspaces/GamesWorkspace'));
-const PythonWorkspace = lazy(() => import('./workspaces/PythonWorkspace'));
-const LibraryWorkspace = lazy(() => import('./workspaces/LibraryWorkspace'));
-const JymWorkspace = lazy(() => import('./workspaces/JymWorkspace'));
 const BotanyWorkspace = lazy(() => import('./workspaces/BotanyWorkspace'));
 const AstronomyAlmanacWorkspace = lazy(() => import('./workspaces/AstronomyAlmanacWorkspace'));
 const HeliosWorkspace = lazy(() => import('./workspaces/HeliosWorkspace'));
-const CadenceWorkspace = lazy(() => import('./workspaces/CadenceWorkspace'));
 const LedgerWorkspace = lazy(() => import('./workspaces/LedgerWorkspace'));
-const LoomWorkspace = lazy(() => import('./workspaces/LoomWorkspace'));
 
 const I18N: Record<
   LangCode,
@@ -698,142 +693,8 @@ const INITIAL_DATA_PACKS: DataPackItem[] = [
 ];
 
 // ============================================================================
-// 3. CUSTOM INLINE VECTOR EMBLEMS & PREVIEW ART
+// 3. CUSTOM INLINE VECTOR PREVIEW ART
 // ============================================================================
-
-const ModuleEmblem: React.FC<{ id: ModuleId }> = ({ id }) => {
-  switch (id) {
-    case 'nebula':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <circle cx="18" cy="18" r="4" fill="#0b0812" />
-          <ellipse cx="18" cy="18" rx="13" ry="5" transform="rotate(-30 18 18)" />
-          <ellipse cx="18" cy="18" rx="13" ry="5" transform="rotate(30 18 18)" />
-        </svg>
-      );
-    case 'astrolabe':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <circle cx="18" cy="18" r="11" />
-          <ellipse cx="18" cy="18" rx="11" ry="4.5" />
-          <line x1="18" y1="7" x2="18" y2="29" />
-        </svg>
-      );
-    case 'vesper':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <path d="M7 9h9a2 2 0 0 1 2 2v17a2 2 0 0 0-2-2H7V9z" />
-          <path d="M29 9h-9a2 2 0 0 0-2 2v17a2 2 0 0 1 2-2h9V9z" />
-        </svg>
-      );
-    case 'spectra':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <path d="M8 26h20" />
-          <path d="M11 26V18M18 26V11M25 26V15" />
-        </svg>
-      );
-    case 'solstice':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <polygon points="18,7 21.5,14 29,15 23.5,20.5 25,28 18,24.5 11,28 12.5,20.5 7,15 14.5,14" />
-        </svg>
-      );
-    case 'nova':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <polygon points="18,7 29,13 29,23 18,29 7,23 7,13" />
-          <path d="M7 13l11 6 11-6M18 19v10" />
-        </svg>
-      );
-    case 'lyra':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <circle cx="18" cy="18" r="11" />
-          <path d="M12 13v10M18 10v16M24 13v10" />
-        </svg>
-      );
-    case 'field':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <polygon points="18,6 29,28 7,28" />
-          <line x1="18" y1="13" x2="18" y2="28" />
-        </svg>
-      );
-    case 'orion':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <rect x="8" y="12" width="20" height="13" rx="4" />
-          <line x1="13" y1="18.5" x2="17" y2="18.5" />
-          <circle cx="23" cy="18.5" r="1.5" fill="#0b0812" />
-        </svg>
-      );
-    case 'pyxis':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <polyline points="14,12 8,18 14,24" />
-          <polyline points="22,12 28,18 22,24" />
-          <line x1="20" y1="10" x2="16" y2="26" />
-        </svg>
-      );
-    case 'library':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <rect x="8" y="9" width="5" height="19" />
-          <rect x="15" y="12" width="5" height="16" />
-          <rect x="22" y="8" width="6" height="20" />
-        </svg>
-      );
-    case 'jym':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <polygon points="18,6 29,18 18,30 7,18" />
-          <circle cx="18" cy="18" r="3.5" />
-        </svg>
-      );
-    case 'botany':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <path d="M18 28V12M18 18c-6 0-9-4-9-9 5 0 9 3 9 9zM18 15c6 0 9-4 9-9-5 0-9 3-9 9z" />
-        </svg>
-      );
-    case 'almanac':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <circle cx="18" cy="18" r="10" />
-          <path d="M18 8v20M8 18h20" />
-        </svg>
-      );
-    case 'helios':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <circle cx="18" cy="18" r="6" />
-          <path d="M18 6v4M18 26v4M6 18h4M26 18h4" />
-        </svg>
-      );
-    case 'cadence':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <path d="M14 25V11l12-3v14" />
-          <circle cx="11.5" cy="25" r="2.5" />
-          <circle cx="23.5" cy="22" r="2.5" />
-        </svg>
-      );
-    case 'ledger':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <rect x="8" y="8" width="20" height="20" rx="2" />
-          <path d="M12 14h12M12 19h12M12 24h7" />
-        </svg>
-      );
-    case 'loom':
-      return (
-        <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none" stroke="#0b0812" strokeWidth="2.2">
-          <path d="M9 10v16M15 10v16M21 10v16M27 10v16M7 14h22M7 22h22" />
-        </svg>
-      );
-  }
-};
 
 const SlidePreviewSvg: React.FC<{ mod: MazzarothModule; slideIdx: number }> = ({ mod, slideIdx }) => {
   return (

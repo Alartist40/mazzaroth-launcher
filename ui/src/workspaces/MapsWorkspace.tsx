@@ -15,7 +15,6 @@ import {
   magneticDeclinationDeg,
   estimateElevationProfile,
   buildGpxString,
-  downloadFieldSheetHtml,
   polygonAreaHectares,
   baroTrendAnalysis,
   formatHermesBeacon,
@@ -39,7 +38,7 @@ const MapsWorkspace: React.FC<{ initialPlaceId?: string; initialRouteId?: string
   const { pinnedCoords, setPinnedCoords, theme, tr, lang, openDeepLink } = useSuite();
   const isCream = theme === 'cream';
   const [mapMode, setMapMode] = useState<'globe' | 'streets'>(() => (pinnedCoords || initialRouteId ? 'streets' : 'globe'));
-  const [streetHue, setStreetHue] = useState<'gold' | 'violet' | 'cyan'>('gold');
+  const [streetHue] = useState<'gold' | 'violet' | 'cyan'>('gold');
   const [offlineOnly, setOfflineOnly] = useState<boolean>(() => typeof navigator !== 'undefined' ? !navigator.onLine : false);
   useEffect(() => {
     const onOnline = () => setOfflineOnly(false);
@@ -106,7 +105,7 @@ const MapsWorkspace: React.FC<{ initialPlaceId?: string; initialRouteId?: string
   const [measurePts, setMeasurePts] = useState<[number, number][]>([]);
   const [inspectFeature, setInspectFeature] = useState<{ name: string; kind: string; lat: number; lon: number } | null>(null);
   const [pendingPin, setPendingPin] = useState<{ lat: number; lon: number; name: string; tag: 'CAMP' | 'WATER' | 'LOOKOUT' | 'STAR' } | null>(null);
-  const [layerHighlight, setLayerHighlight] = useState<'all' | 'water' | 'woods' | 'roads'>('all');
+  const [layerHighlight] = useState<'all' | 'water' | 'woods' | 'roads'>('all');
   const [hudTelemetry, setHudTelemetry] = useState({ lat: 35.68, lon: 139.69, zoom: 2.1, pitch: 0, bearing: 0 });
   const [searchOpen, setSearchOpen] = useState(false);
   const [mapPalette, setMapPalette] = useState<'dark' | 'daylight' | 'satellite'>('dark');
@@ -121,8 +120,8 @@ const MapsWorkspace: React.FC<{ initialPlaceId?: string; initialRouteId?: string
     try { return JSON.parse(localStorage.getItem('mazzaroth_team_beacons') || '[]'); } catch { return []; }
   });
   const [hermesToast, setHermesToast] = useState<string | null>(null);
-  const [snapTrail, setSnapTrail] = useState(true);
-  const [showCelestialRays, setShowCelestialRays] = useState(true);
+  const [snapTrail] = useState(true);
+  const [showCelestialRays] = useState(true);
   const [skyAz, setSkyAz] = useState<{ sunAz: number | null; moonAz: number | null }>({ sunAz: null, moonAz: null });
   const [gpsTracking, setGpsTracking] = useState(false);
   const [breadcrumbs, setBreadcrumbs] = useState<{ lat: number; lon: number; ts: number }[]>(() => {
@@ -131,8 +130,6 @@ const MapsWorkspace: React.FC<{ initialPlaceId?: string; initialRouteId?: string
   const [packQuery, setPackQuery] = useState('');
   const [packError, setPackError] = useState<string | null>(null);
   const [terraDrawer, setTerraDrawer] = useState<'closed' | 'silvae' | 'ledger'>('closed');
-  const [showSilvaeLayer, setShowSilvaeLayer] = useState(false);
-  const [showLedgerLayer, setShowLedgerLayer] = useState(false);
   const [sosOpen, setSosOpen] = useState(false);
   const directorModeRef = useRef(directorMode);
   directorModeRef.current = directorMode;

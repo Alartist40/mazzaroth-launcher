@@ -20,15 +20,11 @@ const Grid: React.FC<{ className?: string }> = ({ className }) => <_I className=
 const FileSpreadsheet: React.FC<{ className?: string }> = ({ className }) => <_I className={className} d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM8 13h8M8 17h8M10 9v10" />;
 const ArrowUp: React.FC<{ className?: string }> = ({ className }) => <_I className={className} d="M12 19V5m0 0l-6 6m6-6l6 6" />;
 const ArrowDown: React.FC<{ className?: string }> = ({ className }) => <_I className={className} d="M12 5v14m0 0l-6-6m6 6l6-6" />;
-const Eye: React.FC<{ className?: string }> = ({ className }) => <_I className={className} d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />;
-const EyeOff: React.FC<{ className?: string }> = ({ className }) => <_I className={className} d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 4.2A9.1 9.1 0 0 1 12 4c6.4 0 10 8 10 8a18.5 18.5 0 0 1-2.2 3.2M6.6 6.6C3.9 8.5 2 12 2 12s3.6 8 10 8a9.8 9.8 0 0 0 4.4-1" />;
 const Check: React.FC<{ className?: string }> = ({ className }) => <_I className={className} d="M20 6L9 17l-5-5" />;
 const Copy: React.FC<{ className?: string }> = ({ className }) => <_I className={className} d="M9 9h11v11H9zM5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />;
 const Layers: React.FC<{ className?: string }> = ({ className }) => <_I className={className} d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />;
-const AlertTriangle: React.FC<{ className?: string }> = ({ className }) => <_I className={className} d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01" />;
 const Wand2: React.FC<{ className?: string }> = ({ className }) => <_I className={className} d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5" />;
 const Terminal: React.FC<{ className?: string }> = ({ className }) => <_I className={className} d="M4 17l6-6-6-6M12 19h8" />;
-const Download: React.FC<{ className?: string }> = ({ className }) => <_I className={className} d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />;
 
 
 // ============================================================================

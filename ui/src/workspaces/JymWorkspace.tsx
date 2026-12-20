@@ -14,7 +14,7 @@ import { usePersistedState } from '../hooks/usePersistedState';
 import { ArchitecturalCrosshairs } from '../components/ArchitecturalFrame';
 import { ReaderHighlightBar } from '../components/ReaderHighlightBar';
 import { TtsReadButton, VoicePicker, SttMicButton, AmbientBar } from '../components/VoiceControls';
-import { awardHabitsXp, getMasterySeals, recordMasterySeal } from '../utils/habitsReward';
+import { awardHabitsXp, getMasterySeals } from '../utils/habitsReward';
 import { awardStudyCard } from '../utils/cardRewards';
 import { playClick, playOpen, playSuccess, playToggle } from '../utils/sfx';
 

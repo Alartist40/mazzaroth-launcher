@@ -1,14 +1,11 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import * as api from '../api';
 import { ThemedSelect } from '../components/ThemedSelect';
 import { useSuite } from '../context/SuiteContext';
 import { ArchitecturalCrosshairs } from '../components/ArchitecturalFrame';
 import { getMasterySeals, type MasterySeal } from '../utils/habitsReward';
 import { playClick, playToggle } from '../utils/sfx';
-import type {
-  DbNode, ConstellationStar, ConstellationDef, PlanetaryBody, StarSystemDef,
-  OfflineMapPack, HabitTask, StepGoal, BibleVerseEntry, DevotionalItem, MapPlace
-} from '../types';
+import type { HabitTask, StepGoal } from '../types';
 
 interface SquareHabit {
   id: string;

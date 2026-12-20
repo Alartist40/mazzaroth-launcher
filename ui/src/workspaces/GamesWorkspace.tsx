@@ -7,7 +7,7 @@ import { WorkspaceHeader } from '../components/WorkspaceHeader';
 import { usePersistedState } from '../hooks/usePersistedState';
 import { awardHabitsXp } from '../utils/habitsReward';
 import { playClick, playSuccess, playToggle } from '../utils/sfx';
-import { EXPANDED_STUDY_CARDS as STUDY_CARDS, getRankForXp, playBeatPulse } from '../utils/orionData';
+import { EXPANDED_STUDY_CARDS as STUDY_CARDS, getRankForXp } from '../utils/orionData';
 import { SpeakOnBeatGame } from '../components/SpeakOnBeatGame';
 import { HabiticaRpgBoard } from '../components/HabiticaRpgBoard';
 
@@ -411,13 +411,6 @@ export const GamesWorkspace: React.FC<{ initialTab?: GameTab }> = ({ initialTab 
     return () => clearTimeout(id);
   }, [rsvpRunning, wordIdx, wpm, autoRamp, words.length]);
 
-  // Speak to the Beat
-  const [beatActive, setBeatActive] = useState(false);
-  const [beatBpm, setBeatBpm] = useState<80 | 100 | 120>(100);
-  const [beatStep, setBeatStep] = useState(0);
-  const [beatScore, setBeatScore] = useState(0);
-  const [beatCue, setBeatCue] = useState('PRESS PLAY & SPEAK / TAP ON BEAT 4!');
-  const BEAT_WORDS = ['FAITH', 'HOPE', 'LOVE', 'PEACE', 'LIGHT', 'STAR', 'TRUTH', 'JOY'];
   const [muted, setMuted] = useState(false);
   const [raidHp, setRaidHp] = usePersistedState<number>('mazzaroth_orion_raid_hp', 500);
   const [heroClass, setHeroClass] = usePersistedState<'Prophet' | 'Crusader' | 'Samaritan' | 'Berean' | 'Shepherd' | 'Pathfinder' | 'Scholar' | 'Explorer' | 'Medic' | 'Guardian'>('mazzaroth_orion_class', 'Prophet');
@@ -436,20 +429,6 @@ export const GamesWorkspace: React.FC<{ initialTab?: GameTab }> = ({ initialTab 
   const [rpgTodos, setRpgTodos] = usePersistedState<{ id: string; label: string; done: boolean }[]>('mazzaroth_rpg_todos', [
     { id: 't1', label: 'Complete 1 Pathfinder Honor Module', done: false },
   ]);
-  const [newTodoText, setNewTodoText] = useState('');
-
-  useEffect(() => {
-    if (!beatActive) return;
-    const ms = Math.round(60000 / beatBpm);
-    const id = window.setInterval(() => {
-      setBeatStep((s) => {
-        const next = (s + 1) % 4;
-        if (!muted) playBeatPulse(next === 3);
-        return next;
-      });
-    }, ms);
-    return () => clearInterval(id);
-  }, [beatActive, beatBpm, muted]);
 
   // Armory
   const [ownedGear, setOwnedGear] = usePersistedState<string[]>('mazzaroth_orion_owned_gear', []);
