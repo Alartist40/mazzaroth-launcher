@@ -176,14 +176,29 @@ const MapsWorkspace: React.FC<{ initialPlaceId?: string; initialRouteId?: string
         Math.sin((prev.lat * Math.PI) / 180) * Math.cos((stop.lat * Math.PI) / 180) * Math.cos(dLon);
       heading = ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
     }
-    const targetZoom = !offlineOnly && typeof navigator !== 'undefined' && navigator.onLine ? 11.4 : 9.0;
+    const isOnline = !offlineOnly && typeof navigator !== 'undefined' && navigator.onLine;
+    // Adaptive close-up zoom: city-scale journeys (e.g. Nehemiah's Wall gates <2 km apart) dive deep so pins never cluster
+    let nearestKm = Infinity;
+    for (let i = 0; i < activeJourney.stops.length; i++) {
+      if (i === journeyStopIdx) continue;
+      const other = activeJourney.stops[i];
+      const d = haversineKm(stop.lat, stop.lon, other.lat, other.lon);
+      if (d > 0.01 && d < nearestKm) nearestKm = d;
+    }
+    const legKm = prev ? haversineKm(prev.lat, prev.lon, stop.lat, stop.lon) : 0;
+    const targetZoom = isOnline
+      ? nearestKm < 2 ? 16.0 : nearestKm < 8 ? 14.0 : nearestKm < 35 ? 12.5 : 11.4
+      : nearestKm < 2 ? 13.5 : nearestKm < 8 ? 11.5 : 9.0;
+    const flightMs = prev
+      ? Math.round(Math.min(3400, Math.max(1900, 1800 + Math.log10(Math.max(1, legKm)) * 450)))
+      : 2000;
     map.flyTo?.({
       center: [stop.lon, stop.lat],
       zoom: targetZoom,
-      pitch: terrain3D ? 62 : 42,
+      pitch: terrain3D ? (nearestKm < 2 ? 56 : 62) : (nearestKm < 2 ? 48 : 42),
       bearing: heading,
-      duration: 1350,
-      curve: 1.55,
+      duration: flightMs,
+      curve: legKm < 5 ? 1.15 : 1.5,
       essential: true,
     });
   }, [activeJourney, journeyStopIdx, playingJourney, offlineOnly, terrain3D]);

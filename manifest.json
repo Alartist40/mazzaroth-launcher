@@ -1,26 +1,42 @@
 {
   "launcher_version": "0.2.0",
-  "published_at": "2026-12-09",
+  "published_at": "2026-12-20",
+  "repos": {
+    "launcher": "https://github.com/Alartist40/mazzaroth-launcher",
+    "apps": "https://github.com/Alartist40/mazzaroth-apps",
+    "data": "https://github.com/Alartist40/mazzaroth-data"
+  },
   "artifacts": {
     "linux-x86_64": {
-      "url": "https://github.com/Alartist40/mazzaroth-harness/releases/latest/download/Mazzaroth-x86_64.AppImage",
+      "url": "https://github.com/Alartist40/mazzaroth-launcher/releases/latest/download/Mazzaroth-x86_64.AppImage",
       "sha256": ""
     },
     "linux-aarch64": {
-      "url": "https://github.com/Alartist40/mazzaroth-harness/releases/latest/download/Mazzaroth-aarch64.AppImage",
+      "url": "https://github.com/Alartist40/mazzaroth-launcher/releases/latest/download/Mazzaroth-aarch64.AppImage",
       "sha256": ""
     },
     "windows-x86_64": {
-      "url": "https://github.com/Alartist40/mazzaroth-harness/releases/latest/download/Mazzaroth-x86_64-windows.exe",
+      "url": "https://github.com/Alartist40/mazzaroth-launcher/releases/latest/download/Mazzaroth-x86_64-windows.exe",
       "sha256": ""
     }
   },
   "modules": [
-    { "id": "nebula", "version": "1.0.0", "repo": "https://github.com/Alartist40/nebula", "notes": "Galaxy/Neuron Vault, Librarian AI, Research & Drop-to-Wiki" },
-    { "id": "astrolabe", "version": "1.0.0", "repo": "https://github.com/Alartist40/astrolabe", "notes": "Offline PMTiles Globe & Celestial Alt/Az Sky Dome" },
-    { "id": "vesper", "version": "1.0.0", "repo": "https://github.com/Alartist40/vesper", "notes": "66-Book Bible + Strong's Lexicon, 122 EGW Books & JYM" },
-    { "id": "spectra", "version": "1.0.0", "repo": "https://github.com/Alartist40/spectra", "notes": "Bible Diagrams & Read-Only SQLite SQL Workbench" },
-    { "id": "solstice", "version": "1.0.0", "repo": "https://github.com/Alartist40/solstice", "notes": "Academy Flashcards/Quizzes & Daily Habit Streaks" },
-    { "id": "nova", "version": "1.0.0", "repo": "https://github.com/Alartist40/nova", "notes": "Procedural 3D AI Creation Studio & .OBJ Export" }
+    { "id": "nebula", "name": "Nebula", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/nebula", "notes": "3D Galaxy/Neuron Vault (23,733+ nodes), Librarian AI, Drop-to-Wiki & Athenaeum" },
+    { "id": "astrolabe", "name": "Terra", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/astrolabe", "notes": "Orbis PMTiles Maps, 3D Biblical Story Trails, Silvae Botany & Ledger Pantry" },
+    { "id": "vesper", "name": "Sanctuary", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/vesper", "notes": "66-Book Bible + Strong's, 122 EGW Books, 3D Tabernacle & Cadence Hymnal" },
+    { "id": "spectra", "name": "Spectra", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/spectra", "notes": "Bible Diagrams, 14-Era Chronicle & Live SQLite/Python Workstation" },
+    { "id": "solstice", "name": "Academy", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/solstice", "notes": "12 JYM/Tiro Courses, Pyxis 30-Day Python, Loom, Helios & Offline Evaluation" },
+    { "id": "nova", "name": "Studio", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/nova", "notes": "Nova 3D CAD (/api/cad/generate), Sprite Cropper & Lyra Voice Studio" },
+    { "id": "field", "name": "Pharos", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/field", "notes": "Chronos AES-256 Journal, Hermes Morse/LoRa & 72h Ops/Waypoints" },
+    { "id": "orion", "name": "Orion", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/orion", "notes": "6 Biblical RPG Classes, 4-Column Habitica Board & 8-Game Arcade" },
+    { "id": "almanac", "name": "Caelum", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/almanac", "notes": "2D/3D Celestial Dome, Keplerian Orrery, 8 Planets & Eclipses" }
+  ],
+  "data_packs": [
+    { "id": "core-db", "name": "Core SQLite FTS5 Vault (776 docs / 88,764 chunks)", "size": "777 MB", "source": "https://github.com/Alartist40/mazzaroth-data/releases" },
+    { "id": "world-map", "name": "World Vector Map (world.pmtiles)", "size": "3.2 MB", "source": "https://github.com/Alartist40/mazzaroth-data/releases" },
+    { "id": "egw-pdfs", "name": "EGW 122 Book PDFs", "size": "124 MB", "source": "https://github.com/Alartist40/mazzaroth-data/releases" },
+    { "id": "terra-silvae", "name": "Terra Silvae Botany Atlas (305 species / 846 photos)", "size": "99 MB", "source": "https://github.com/Alartist40/mazzaroth-data/releases" },
+    { "id": "hymnals", "name": "Cadence 10 Hymnals (5,397 hymns + PDFs)", "size": "440 MB", "source": "https://github.com/Alartist40/mazzaroth-data/releases" },
+    { "id": "gcyouth", "name": "Official GC Youth Manuals (151 PDFs, EN/ES)", "size": "1.3 GB", "source": "https://github.com/Alartist40/mazzaroth-data/releases" }
   ]
 }
