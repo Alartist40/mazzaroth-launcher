@@ -81,67 +81,54 @@ const LibrarianWorkspace: React.FC = () => {
       }
     > = {
       corridor: {
-        name: 'Corridor',
-        bgDay: '/resources/office/bg/corridor-day.webp',
-        bgNight: '/resources/office/bg/corridor-night.webp',
+        name: 'Librarian Room',
+        bgDay: '/resources/office/bg/librarian_room_day.webp',
+        bgNight: '/resources/office/bg/librarian_room_night.webp',
         doors: [
-          { toRoom: 'meeting-room', label: 'Meeting Room', x: 25, y: 22.9, w: 9, h: 28.4 },
-          { toRoom: 'server-room', label: 'Server Room', x: 58.8, y: 23.8, w: 8.9, h: 29.8 },
-          { toRoom: 'lunch-room', label: 'Lunch Room', x: 70.8, y: 30.4, w: 9, h: 28.2 },
-          { toRoom: 'main-office', label: 'Main Office', x: 83.2, y: 36.8, w: 9.1, h: 30.2 },
+          { toRoom: 'meeting-room', label: 'Pathfinder', x: 25, y: 22.9, w: 9, h: 28.4 },
+          { toRoom: 'server-room', label: 'Astronomy', x: 58.8, y: 23.8, w: 8.9, h: 29.8 },
+          { toRoom: 'lunch-room', label: 'Study', x: 70.8, y: 30.4, w: 9, h: 28.2 },
+          { toRoom: 'main-office', label: 'Prayer Room', x: 83.2, y: 36.8, w: 9.1, h: 30.2 },
         ],
         props: [],
       },
       'main-office': {
-        name: 'Main Office',
-        bgDay: '/resources/office/bg/office-day.png',
-        bgNight: '/resources/office/bg/office-night.png',
-        doors: [{ toRoom: 'corridor', label: 'Corridor', x: 64.8, y: 21.8, w: 7.7, h: 27.3 }],
-        props: [
-          { src: '/resources/office/furniture/standing-desk-left-front.png', x: 26, y: 58, w: 9, h: 16 },
-          { src: '/resources/office/furniture/standing-desk-right-front.png', x: 44, y: 48, w: 9, h: 16 },
-          { src: '/resources/office/furniture/standing-desk-left-front.png', x: 54, y: 71, w: 9, h: 16 },
-          { src: '/resources/office/furniture/standing-desk-right-front.png', x: 72, y: 60, w: 9, h: 16 },
-        ],
+        name: 'Prayer Room',
+        bgDay: '/resources/office/bg/prayer_room_day.webp',
+        bgNight: '/resources/office/bg/prayer_room_night.webp',
+        doors: [{ toRoom: 'corridor', label: 'Librarian', x: 64.8, y: 21.8, w: 7.7, h: 27.3 }],
+        props: [],
       },
       'meeting-room': {
-        name: 'Meeting Room',
-        bgDay: '/resources/office/bg/meeting-room-day.webp',
-        bgNight: '/resources/office/bg/meeting-room-night.webp',
-        doors: [{ toRoom: 'corridor', label: 'Corridor', x: 64.8, y: 21.8, w: 8.4, h: 28.4 }],
-        props: [
-          { src: '/resources/office/rooms/whiteboard-mobile.webp', x: 41, y: 35, w: 8, h: 15 },
-          { src: '/resources/office/rooms/meeting-chair-rear-left.webp', x: 44, y: 65, w: 4.5, h: 8 },
-          { src: '/resources/office/rooms/meeting-table.webp', x: 35, y: 54, w: 28, h: 26 },
-          { src: '/resources/office/rooms/meeting-chair-front-right.webp', x: 36, y: 58, w: 4.5, h: 8 },
-        ],
+        name: 'Pathfinder Room',
+        bgDay: '/resources/office/bg/pathfinder_room_day.webp',
+        bgNight: '/resources/office/bg/pathfinder_room_night.webp',
+        doors: [{ toRoom: 'corridor', label: 'Librarian', x: 64.8, y: 21.8, w: 8.4, h: 28.4 }],
+        props: [],
       },
       'server-room': {
-        name: 'Server Room',
-        bgDay: '/resources/office/bg/server-room-day.webp',
-        bgNight: '/resources/office/bg/server-room-night.webp',
-        doors: [{ toRoom: 'corridor', label: 'Corridor', x: 64.6, y: 24, w: 9.4, h: 29.6 }],
-        props: [
-          { src: '/resources/office/rooms/server-rack-1.webp', x: 38, y: 36, w: 8, h: 21 },
-          { src: '/resources/office/rooms/server-rack-2.webp', x: 33, y: 39, w: 8, h: 21 },
-          { src: '/resources/office/rooms/server-rack-3.webp', x: 28, y: 42, w: 8, h: 21 },
-          { src: '/resources/office/rooms/network-cabinet.webp', x: 10, y: 54, w: 8, h: 18 },
-          { src: '/resources/office/rooms/crash-cart.webp', x: 75, y: 58, w: 8, h: 14 },
-        ],
+        name: 'Astronomy Room',
+        bgDay: '/resources/office/bg/aestronomy_room_day.webp',
+        bgNight: '/resources/office/bg/aestronomy_room_night.webp',
+        doors: [{ toRoom: 'corridor', label: 'Librarian', x: 64.6, y: 24, w: 9.4, h: 29.6 }],
+        props: [],
       },
       'lunch-room': {
-        name: 'Lunch Room',
-        bgDay: '/resources/office/bg/lunch-room-day.webp',
-        bgNight: '/resources/office/bg/lunch-room-night.webp',
-        doors: [{ toRoom: 'corridor', label: 'Corridor', x: 70.8, y: 30.4, w: 9, h: 28.2 }],
-        props: [
-          { src: '/resources/office/rooms/vending-machine.webp', x: 42, y: 30, w: 8, h: 18 },
-          { src: '/resources/office/rooms/fridge.webp', x: 49, y: 34, w: 7, h: 16 },
-          { src: '/resources/office/rooms/water-cooler.webp', x: 56, y: 38, w: 5, h: 14 },
-          { src: '/resources/office/rooms/cafe-table.webp', x: 35, y: 60, w: 12, h: 14 },
-          { src: '/resources/office/rooms/cafe-table.webp', x: 57, y: 66, w: 12, h: 14 },
-        ],
+        name: 'Reading Room',
+        bgDay: '/resources/office/bg/librarian_room_day.webp',
+        bgNight: '/resources/office/bg/librarian_room_night.webp',
+        doors: [{ toRoom: 'corridor', label: 'Librarian', x: 70.8, y: 30.4, w: 9, h: 28.2 }],
+        props: [],
       },
+    };
+
+    const SPRITE_SHEETS: Record<string, [number, number, number, number][]> = {
+      '/resources/office/craft_teacher.svg': [
+        [0, 0, 393, 519],
+        [413, 0, 395, 519],
+        [827, 0, 394, 517],
+        [1242, 0, 393, 518],
+      ],
     };
 
     const agents: {
@@ -159,18 +146,18 @@ const LibrarianWorkspace: React.FC = () => {
       facingLeft: boolean;
       nextRoom?: RoomId;
     }[] = [
-      { id: 'archivist', name: 'ARCHIVIST', dataset: 'Bible / EGW', sprite: '/resources/office/manager.png', color: '#facc15', room: 'corridor', x: 48, y: 62, destX: 48, destY: 62, waitUntil: 0, facingLeft: false },
+      { id: 'archivist', name: 'CRAFT TEACHER', dataset: 'Bible / EGW', sprite: '/resources/office/craft_teacher.svg', color: '#facc15', room: 'corridor', x: 48, y: 66, destX: 48, destY: 66, waitUntil: 0, facingLeft: false },
       { id: 'vector', name: 'VECTOR', dataset: 'Nebula Vault', sprite: '/resources/office/reviewer.png', color: '#38bdf8', room: 'server-room', x: 52, y: 58, destX: 52, destY: 58, waitUntil: 1500, facingLeft: true },
-      { id: 'field', name: 'FIELD', dataset: 'JYM / Maps', sprite: '/resources/office/tester.png', color: '#c084fc', room: 'lunch-room', x: 44, y: 62, destX: 44, destY: 62, waitUntil: 2500, facingLeft: false },
+      { id: 'field', name: 'FIELD', dataset: 'JYM / Maps', sprite: '/resources/office/tester.png', color: '#c084fc', room: 'meeting-room', x: 44, y: 62, destX: 44, destY: 62, waitUntil: 2500, facingLeft: false },
       { id: 'synth', name: 'SYNTH', dataset: 'Local LLM', sprite: '/resources/office/fullstack.png', color: '#34d399', room: 'main-office', x: 54, y: 66, destX: 54, destY: 66, waitUntil: 3200, facingLeft: true },
     ];
 
     const ROOM_WALK_BOUNDS: Record<RoomId, { minX: number; maxX: number; minY: number; maxY: number }> = {
-      corridor: { minX: 24, maxX: 78, minY: 54, maxY: 78 },
-      'main-office': { minX: 24, maxX: 76, minY: 52, maxY: 78 },
-      'meeting-room': { minX: 26, maxX: 72, minY: 54, maxY: 76 },
-      'server-room': { minX: 38, maxX: 72, minY: 48, maxY: 72 },
-      'lunch-room': { minX: 30, maxX: 72, minY: 52, maxY: 76 },
+      corridor: { minX: 18, maxX: 82, minY: 54, maxY: 82 },
+      'main-office': { minX: 18, maxX: 82, minY: 54, maxY: 82 },
+      'meeting-room': { minX: 18, maxX: 82, minY: 54, maxY: 82 },
+      'server-room': { minX: 18, maxX: 82, minY: 54, maxY: 82 },
+      'lunch-room': { minX: 18, maxX: 82, minY: 54, maxY: 82 },
     };
 
     const imgCache: Record<string, HTMLImageElement> = {};
@@ -218,8 +205,10 @@ const LibrarianWorkspace: React.FC = () => {
       const room = ROOM_DEFS[curRoom];
       const bgImg = loadImg(isCream ? room.bgDay : room.bgNight);
 
-      // Fit 4:3 isometric stage cleanly centered inside canvas
-      const aspect = 800 / 600;
+      // Fit room artwork using its true natural aspect ratio (no squishing!)
+      const aspect = bgImg.complete && bgImg.naturalWidth > 0 && bgImg.naturalHeight > 0
+        ? bgImg.naturalWidth / bgImg.naturalHeight
+        : 16 / 9;
       let sw = w;
       let sh = w / aspect;
       if (sh > h) {
@@ -370,12 +359,20 @@ const LibrarianWorkspace: React.FC = () => {
 
         const charImg = imgCache[ag.sprite];
         if (charImg && charImg.complete && charImg.naturalWidth > 0) {
-          const natW = Math.round(charH * (charImg.naturalWidth / charImg.naturalHeight));
+          const sheetFrames = SPRITE_SHEETS[ag.sprite];
           ctx.save();
           ctx.translate(px, py - charH * 0.5 - lift);
           if (ag.facingLeft) ctx.scale(-1, 1);
-          if (moving) ctx.rotate(stride * 0.025);
-          ctx.drawImage(charImg, -natW * 0.5, -charH * 0.5, natW, charH);
+          if (sheetFrames) {
+            const fIdx = Math.floor(now / (moving ? 220 : 480)) % sheetFrames.length;
+            const [sx, sy, sw, sh] = sheetFrames[fIdx];
+            const natW = Math.round(charH * (sw / sh));
+            ctx.drawImage(charImg, sx, sy, sw, sh, -natW * 0.5, -charH * 0.5, natW, charH);
+          } else {
+            const natW = Math.round(charH * (charImg.naturalWidth / charImg.naturalHeight));
+            if (moving) ctx.rotate(stride * 0.025);
+            ctx.drawImage(charImg, -natW * 0.5, -charH * 0.5, natW, charH);
+          }
           ctx.restore();
         }
 

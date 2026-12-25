@@ -31,7 +31,13 @@ const DatabaseWorkspace: React.FC<{ initialQuery?: string }> = ({ initialQuery =
   const [activeFolder, setActiveFolder] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>(initialQuery);
   const [selectedNodeId, setSelectedNodeId] = useState<number>(42);
+  const [inspectorOpen, setInspectorOpen] = useState<boolean>(false);
   const [hoveredNodeId, setHoveredNodeId] = useState<number | null>(null);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setInspectorOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const [liveNodes, setLiveNodes] = useState<DbNode[] | null>(cachedLiveGalaxyNodes);
   const [vaultMeta, setVaultMeta] = useState<{ totalVaultNodes: number; counts: Record<string, number> }>(
     () => cachedLiveGalaxyMeta || { totalVaultNodes: 0, counts: {} }
@@ -501,6 +507,7 @@ const DatabaseWorkspace: React.FC<{ initialQuery?: string }> = ({ initialQuery =
     if (hoveredNodeId !== null) {
       playToggle();
       setSelectedNodeId(hoveredNodeId);
+      setInspectorOpen(true);
     }
   };
 
@@ -537,7 +544,23 @@ const DatabaseWorkspace: React.FC<{ initialQuery?: string }> = ({ initialQuery =
             </button>
           </div>
 
-          <div className="space-y-1">
+          <div className="xl:hidden mb-1">
+            <select
+              aria-label="Select knowledge cluster"
+              value={activeFolder}
+              onChange={(e) => setActiveFolder(e.target.value)}
+              className={`w-full px-2.5 py-1.5 border font-mono text-xs font-bold uppercase ${
+                isCream ? 'bg-[#EFE1C6] border-[#2B241C]/45 text-[#221C16]' : 'bg-[#1D1A24] border-[#EBE4D6]/25 text-[#F2ECE1]'
+              }`}
+            >
+              <option value="all">{isJa ? '全クラスター' : 'ALL CLUSTERS'} · {(vaultMeta.totalVaultNodes || nodes.length).toLocaleString()}</option>
+              {DB_FOLDERS.map((f) => (
+                <option key={f.id} value={f.id}>{f.name} · {(vaultMeta.counts[f.id] ?? 0).toLocaleString()}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="hidden xl:block space-y-1">
             <button
               onClick={() => setActiveFolder('all')}
               className={`w-full text-left px-2.5 py-1.5 font-mono text-[0.65rem] flex items-center justify-between transition-colors ${
@@ -575,7 +598,13 @@ const DatabaseWorkspace: React.FC<{ initialQuery?: string }> = ({ initialQuery =
       </aside>
 
       {/* Center Stage: Interactive 3D Galaxy / Neuron Canvas + Node Inspector */}
-      <main className={`lg:col-span-6 relative min-h-0 overflow-hidden ${isCream ? 'bg-[#EFE1C6]' : 'bg-[#141218]'}`}>
+      <main
+        className={`lg:col-span-6 relative min-h-0 overflow-hidden transition-colors duration-300 ${isCream ? 'bg-[#EFE1C6]' : 'bg-[#141218]'}`}
+        style={(() => {
+          const f = DB_FOLDERS.find((x) => x.id === activeFolder);
+          return f ? { backgroundImage: `radial-gradient(circle at 50% 48%, ${f.color}${isCream ? '1c' : '24'} 0%, transparent 62%)` } : undefined;
+        })()}
+      >
         <canvas
           ref={canvasRef}
           onMouseDown={(e) => {
@@ -651,17 +680,32 @@ const DatabaseWorkspace: React.FC<{ initialQuery?: string }> = ({ initialQuery =
           ))}
         </div>
 
-        {/* Minimal Floating Node Data Card at Bottom */}
-        {selectedNode ? (
+        {/* Minimal Floating Node Data Card (opens on star click, Esc / ✕ to dismiss) */}
+        {inspectorOpen && selectedNode ? (
           <div className={`absolute bottom-3.5 left-3.5 right-3.5 border p-3.5 backdrop-blur-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-            isCream ? 'bg-[#EFE0BF]/90 border-[#2B241C]/50 text-[#221C16]' : 'bg-[#18151F]/92 border-[#EBE4D6]/25 text-[#F2ECE1]'
+            isCream ? 'bg-[#EFE0BF]/95 border-[#2B241C]/60 text-[#221C16]' : 'bg-[#18151F]/95 border-[#EBE4D6]/30 text-[#F2ECE1]'
           }`}>
             <ArchitecturalCrosshairs isDark={!isCream} arm={4} />
             <div className="space-y-1 min-w-0">
-              <div className="flex items-center gap-2 font-mono text-[0.6rem] uppercase">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase">
                 <span className="w-2 h-2 rounded-full" style={{ backgroundColor: selectedNode.color }} />
                 <span className="font-bold">{selectedNode.folderName}</span>
-                <span className="opacity-60">· {selectedNode.date}</span>
+                <span className="opacity-60">→ {selectedNode.date}</span>
+                <button
+                  type="button"
+                  onClick={() => setActiveFolder(activeFolder === selectedNode.folderId ? 'all' : selectedNode.folderId)}
+                  className="px-1.5 py-0.5 border border-current/25 hover:border-current text-[9px]"
+                >
+                  {activeFolder === selectedNode.folderId ? 'UNPIN CLUSTER' : 'PIN CLUSTER'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setInspectorOpen(false)}
+                  className="ml-auto px-1.5 py-0.5 opacity-70 hover:opacity-100"
+                  title="Close (Esc)"
+                >
+                  ✕
+                </button>
               </div>
               <div className="text-sm font-bold truncate">{selectedNode.title}</div>
               <p className="text-xs opacity-80 line-clamp-2">{selectedNode.snippet}</p>

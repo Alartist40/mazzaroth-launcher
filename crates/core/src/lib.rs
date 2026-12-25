@@ -8,6 +8,7 @@ pub mod pmtiles;
 pub mod quote_guard;
 pub mod scripture;
 pub mod sky;
+pub mod strongs;
 
 pub use config::{HardwareProfile, LibrarianConfig};
 pub use constellation::{get_all_constellations, ConstellationData, ConstellationStar};

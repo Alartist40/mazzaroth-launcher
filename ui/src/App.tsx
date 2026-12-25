@@ -1055,9 +1055,10 @@ export default function App() {
   );
 
   const cycleModalModule = (dir: number) => {
-    if (!modalModule) return;
-    const idx = modules.findIndex((m) => m.id === modalModule.id);
-    const next = modules[(idx + dir + modules.length) % modules.length];
+    if (!modalModule || filteredModules.length === 0) return;
+    const idx = filteredModules.findIndex((m) => m.id === modalModule.id);
+    const base = idx >= 0 ? idx : 0;
+    const next = filteredModules[(base + dir + filteredModules.length) % filteredModules.length];
     setModalModuleId(next.id);
     setModalSlideIdx(0);
   };
@@ -1664,10 +1665,8 @@ export default function App() {
                         className="group p-4 min-h-[78px] flex items-center justify-between gap-3 cursor-pointer"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="shrink-0 scale-110 origin-left">
-                            <EngravedAppIcon id={mod.id} isDark={isDark} />
-                          </div>
-                          <div className="min-w-0 pl-1">
+                          <EngravedAppIcon id={mod.id} isDark={isDark} />
+                          <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
                               <StatusDot tone={dotTone} />
                               <span className="font-bold text-sm truncate">{mod.name}</span>

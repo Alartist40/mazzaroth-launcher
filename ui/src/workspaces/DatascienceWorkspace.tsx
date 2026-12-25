@@ -171,6 +171,7 @@ const DatascienceWorkspace: React.FC<{
     initialTab === 'chronos' && userTier === 'pro' ? 'chronicle' : 'chord'
   );
   const [timelineZoom, setTimelineZoom] = useState<number>(1);
+  const [activeEraIdx, setActiveEraIdx] = useState<number>(0);
   const [prophecyYear, setProphecyYear] = useState<number>(() => (initialChronosYear ? Number(initialChronosYear) || -539 : -539));
 
   useEffect(() => {
@@ -1095,17 +1096,23 @@ const DatascienceWorkspace: React.FC<{
           { era: 'CREATION & EDEN', span: '~4004 BC · Genesis 1–3', book: 'Genesis', ch: 1, verse: 1, color: '#F3C64F', summary: 'Six-day creation, Sabbath institution, Garden of Eden, Fall, and Protoevangelium (Gen 3:15).' },
           { era: 'ANTEDILUVIAN & FLOOD', span: '~2348 BC · Genesis 4–9', book: 'Genesis', ch: 6, verse: 14, color: '#f59e0b', summary: 'Line of Seth, Enoch walks with God, Noah builds the Ark, Global Flood, and Rainbow Covenant.' },
           { era: 'BABEL & NATIONS', span: '~2242 BC · Genesis 10–11', book: 'Genesis', ch: 11, verse: 1, color: '#fb923c', summary: 'Table of Nations from Shem, Ham, and Japheth; Tower of Babel and dispersion of languages.' },
+          { era: 'JOB & EARLY WISDOM', span: '~2100 BC · Job 1–42', book: 'Job', ch: 19, verse: 25, color: '#eab308', summary: 'Oldest written Scripture; cosmic controversy unveiled, suffering of the righteous, and hope of the Redeemer.' },
           { era: 'PATRIARCHS', span: '~2091–1805 BC · Gen 12–50', book: 'Genesis', ch: 12, verse: 1, color: '#4ECDC4', summary: 'Call of Abraham from Ur, Isaac on Moriah, Jacob’s twelve sons, and Joseph’s preservation of Israel in Egypt.' },
           { era: 'EXODUS & SINAI', span: '~1446 BC · Exod – Deut', book: 'Exodus', ch: 20, verse: 1, color: '#80C6F2', summary: 'Passover deliverance, Red Sea crossing, Ten Commandments at Sinai, and Sanctuary Tabernacle blueprint.' },
           { era: 'CONQUEST & JUDGES', span: '~1406–1050 BC · Josh – Ruth', book: 'Joshua', ch: 6, verse: 20, color: '#38bdf8', summary: 'Crossing the Jordan, Jericho’s fall, Gideon, Deborah, Samson, and Ruth & Boaz in Bethlehem.' },
           { era: 'UNITED KINGDOM', span: '~1050–931 BC · 1 Sam – 1 Kgs', book: 'Psalms', ch: 23, verse: 1, color: '#B093E8', summary: 'King Saul, Shepherd-King David, Psalms, Jerusalem as capital, and Solomon’s First Temple.' },
           { era: 'DIVIDED KINGDOM & ELIJAH', span: '931–722 BC · 1–2 Kings', book: '1 Kings', ch: 18, verse: 36, color: '#c084fc', summary: 'Israel (North) & Judah (South), Elijah on Mount Carmel, Elisha, Isaiah, and Fall of Samaria (722 BC).' },
+          { era: 'JOSIAH’S REFORM & JEREMIAH', span: '640–605 BC · 2 Kgs 22–23', book: 'Jeremiah', ch: 31, verse: 31, color: '#818cf8', summary: 'Discovery of the Book of the Law, covenant renewal, Jeremiah’s New Covenant prophecy, and warning to Judah.' },
           { era: 'BABYLONIAN EXILE', span: '605–539 BC · Daniel & Ezekiel', book: 'Daniel', ch: 2, verse: 31, color: '#EEB082', summary: 'Nebuchadnezzar’s image (Dan 2), Fiery Furnace, Four Beasts (Dan 7), and 70-year captivity.' },
           { era: 'RESTORATION & 457 BC DECREE', span: '538–430 BC · Ezra – Malachi', book: 'Daniel', ch: 9, verse: 24, color: '#f97316', summary: 'Cyrus’ decree, Second Temple rebuilt, Artaxerxes’ 457 BC decree starting the 70-Week & 2300-Day prophecies.' },
+          { era: 'INTERTESTAMENTAL PERIOD', span: '430–4 BC · Medo-Persia to Rome', book: 'Daniel', ch: 8, verse: 21, color: '#fb7185', summary: 'Alexander the Great, Septuagint (LXX) Greek translation, Maccabean revolt, and rise of the Roman Empire.' },
           { era: 'GOSPELS & MINISTRY OF CHRIST', span: '~4 BC – 31 AD · Matt – John', book: 'John', ch: 1, verse: 1, color: '#E87A90', summary: 'Bethlehem Nativity, Baptism in 27 AD, Sermon on the Mount, Calvary Cross (31 AD), and Resurrection.' },
           { era: 'APOSTOLIC CHURCH & PAUL', span: '31–95 AD · Acts & Epistles', book: 'Acts', ch: 2, verse: 1, color: '#f43f5e', summary: 'Pentecost, Stephen’s martyrdom (34 AD), Paul’s three missionary journeys, and Epistles to the churches.' },
-          { era: 'PATMOS & PROPHETIC CHURCH', span: '95–1798 AD · Rev 1–13', book: 'Revelation', ch: 1, verse: 9, color: '#a78bfa', summary: 'John’s Revelation on Patmos, Seven Churches, Reformation, and 1260-year prophetic era (538–1798 AD).' },
-          { era: 'JUDGMENT HOUR & NEW EARTH', span: '1844 AD – Eternity · Rev 14–22', book: 'Revelation', ch: 21, verse: 1, color: '#6BC9A4', summary: 'Three Angels’ Messages, Heavenly Sanctuary ministry, Second Coming, and New Jerusalem restored.' },
+          { era: 'PATMOS & EARLY CHURCH', span: '95–538 AD · Rev 1–12', book: 'Revelation', ch: 1, verse: 9, color: '#a78bfa', summary: 'John’s Revelation on Patmos, Seven Churches, persecution under Rome, and preservation of Scripture.' },
+          { era: 'REFORMATION & PRINTING PRESS', span: '1517–1798 AD · Rev 10–11', book: 'Romans', ch: 1, verse: 17, color: '#2dd4bf', summary: 'Wycliffe, Huss, Gutenberg Bible, Luther at Worms, Tyndale, and the 1260-year prophetic era (538–1798 AD).' },
+          { era: 'GREAT AWAKENING & 1798', span: '1798–1844 AD · Dan 12:4', book: 'Daniel', ch: 12, verse: 4, color: '#38bdf8', summary: 'Time of the End opens, global Bible societies surge, and worldwide proclamation of the Advent hope.' },
+          { era: '1844 ADVENT & SANCTUARY', span: '1844 AD – Present · Dan 8:14', book: 'Revelation', ch: 14, verse: 6, color: '#34d399', summary: '2300-Day prophecy culminates, Three Angels’ Messages, Heavenly Sanctuary ministry, and Sabbath restoration.' },
+          { era: 'SECOND COMING & NEW EARTH', span: 'Eternity · Rev 20–22', book: 'Revelation', ch: 21, verse: 1, color: '#6BC9A4', summary: 'Second Coming in glory, Millennium, eradication of sin, and the New Jerusalem restored forever.' },
         ];
         return (
           <div className="flex-1 flex flex-col p-5 gap-4 overflow-hidden">
@@ -1131,18 +1138,53 @@ const DatascienceWorkspace: React.FC<{
                 <span>{Math.round(timelineZoom * 100)}%</span>
               </div>
             </div>
+            <div className="flex flex-wrap items-center gap-3 border border-current/20 px-4 py-2.5" style={{ backgroundColor: 'var(--mz-surface)' }}>
+              <span className="font-mono text-[11px] font-bold uppercase opacity-70">ERA SCRUBBER</span>
+              <input
+                type="range"
+                min={0}
+                max={ERAS.length - 1}
+                step={1}
+                value={activeEraIdx}
+                onChange={(e) => setActiveEraIdx(Number(e.target.value))}
+                className="flex-1 min-w-[160px] accent-[#F0CC66]"
+              />
+              {(() => {
+                const cur = ERAS[activeEraIdx] || ERAS[0];
+                return (
+                  <div className="flex items-center gap-2 font-mono text-xs">
+                    <span className="font-bold" style={{ color: cur.color }}>{String(activeEraIdx + 1).padStart(2, '0')}/{ERAS.length}</span>
+                    <span className="font-bold truncate max-w-[180px]">{cur.era}</span>
+                    {onOpenBibleRef && (
+                      <button
+                        onClick={() => onOpenBibleRef(cur.book, cur.ch, cur.verse)}
+                        style={{ borderColor: cur.color, color: cur.color }}
+                        className="px-2 py-0.5 border text-[10px] font-bold uppercase hover:bg-black/10"
+                      >
+                        READ ↗
+                      </button>
+                    )}
+                  </div>
+                );
+              })()}
+            </div>
             <div className="flex-1 overflow-x-auto overflow-y-hidden border border-current/20 p-6 flex items-center">
               <div className="flex items-stretch gap-5 relative" style={{ minWidth: `${Math.round(1250 * timelineZoom)}px` }}>
                 <div className="absolute left-0 right-0 top-1/2 h-[2px] bg-current/20 -z-0" />
                 {ERAS.map((item, idx) => (
                   <div
                     key={item.era}
-                    style={{ borderColor: 'var(--mz-border)', backgroundColor: 'var(--mz-surface)' }}
-                    className="relative z-10 flex-1 min-w-[200px] border p-4 flex flex-col justify-between gap-3 shadow-lg"
+                    onClick={() => setActiveEraIdx(idx)}
+                    style={{
+                      borderColor: idx === activeEraIdx ? item.color : 'var(--mz-border)',
+                      backgroundColor: 'var(--mz-surface)',
+                      boxShadow: idx === activeEraIdx ? `0 0 0 2px ${item.color}66` : undefined,
+                    }}
+                    className="relative z-10 flex-1 min-w-[200px] border p-4 flex flex-col justify-between gap-3 shadow-lg cursor-pointer transition-shadow"
                   >
                     <div>
                       <div className="flex items-center justify-between font-mono text-[10px] font-bold">
-                        <span style={{ color: item.color }}>0{idx + 1}</span>
+                        <span style={{ color: item.color }}>{String(idx + 1).padStart(2, '0')}</span>
                         <span className="opacity-60">{item.span}</span>
                       </div>
                       <h3 className="text-sm font-extrabold mt-1">{item.era}</h3>

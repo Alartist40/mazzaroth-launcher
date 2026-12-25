@@ -1,5 +1,16 @@
 # IMPLEMENT.md — Chronological Implementation Log
 
+## [2026-12-26] Librarian Custom Rooms (WebP −96.7%), Animated `craft_teacher.svg`, Strong's RAG Engine & Multi-Pillar Polish
+- **Librarian Office (`LibrarianWorkspace.tsx`, `resources/office/`)**:
+  - Replaced all 52 legacy office backgrounds and 8 old character PNGs with 4 new custom day/night rooms (`librarian_room`, `prayer_room`, `pathfinder_room`, `aestronomy_room`) compressed to WebP (**46 MB → 1.5 MB, −96.7%**), preserving natural aspect ratio (`bgImg.naturalWidth / bgImg.naturalHeight`) and expanded walking bounds (`18..82`, `54..82`).
+  - Added 4-frame `<pattern>` sprite-sheet animation for `craft_teacher.svg` (plus compressed `craft_teacher.webp` at **330 KB, −95.5%**).
+  - Documented the mandatory **`>90% WebP Asset Optimization Rule`** in `AGENTS.md`.
+- **RAG, Launcher, Nebula, Terra, Sanctuary, Spectra & Academy**:
+  - Added `crates/core/src/strongs.rs` (`OnceLock` 8,674-entry Strong's lexicon cache + `compress_context`) and fixed Greek/Hebrew/Bible routing to `@archivist` in `crates/server/src/routes/ask.rs`.
+  - Added bounded 64-tile in-memory LRU cache (`MEM_TILE_LRU`) in `crates/server/src/routes/maps.rs` + `◎` Reset World & `11px` toolbar in `MapsWorkspace.tsx`.
+  - Fixed launcher modal `<`/`>` to cycle 9 active pillars, bumped modal logo to `w-24 h-24`, and matched compact Community card icon boxes pixel-for-pixel (`w-16 h-16`, pastel borders).
+  - Shipped Nebula clean canvas (hidden-until-click inspector + `PIN CLUSTER` + `< xl` cluster dropdown + ambient glow), Sanctuary `⋯ More` menu + `↺` history pills + clickable Strong's `▸` pronunciation, Spectra 20-era Chronos Timeline + `ERA SCRUBBER`, and Academy `PACKS ▾` + printable Progress Certificate.
+
 ## [2026-12-20 Late] Nebula Botanical Galaxy Projection, Academy 12-Course Completion, Orion Biblical Habitica RPG, User Audit Fixes & Pharos Ops
 - **Nebula (`crates/server/src/routes/galaxy.rs`, `galaxyLayout.worker.ts`, `DatabaseWorkspace.tsx`)**:
   - Projected structured catalogs (`resources/terra-silvae/plants.json` 305 species, Kampo 180 crude drugs + 298 formulas, MOE 5th Red List ~2,186 Japan vascular plants, and 151 GC Youth manuals) + raised SQLite section star caps (`180` herbal/flora, `50` youth, `36` medical/survival); added missing `herbal` & `flora-japan` worker buckets (`maxPerBucket: 540`).

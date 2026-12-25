@@ -432,9 +432,16 @@ pub async fn handle_ask(
     let unique_doc_count = unique_docs.len();
 
     // Detect if Chief Librarian should visibly consult a domain specialist
+    let strongs_hits = librarian_core::strongs::lookup_for_query(&q, 6);
+    let strongs_block = librarian_core::strongs::format_context_block(&strongs_hits);
     let consult_worker: Option<&'static str> = if worker.id == "coordinator" {
         let ql = q.to_lowercase();
-        if hits.iter().any(|h| h.category == "scripture") || ql.contains("bible") || ql.contains("verse") || ql.contains("scripture") {
+        let is_scripture_or_lang = hits.iter().any(|h| h.category == "scripture" || h.category == "egw" || h.category == "commentary" || h.category == "devotional")
+            || !strongs_hits.is_empty()
+            || ["bible", "verse", "scripture", "greek", "hebrew", "strong", "logos", "shalom", "agape", "sanctuary", "egw", "john", "psalm", "genesis", "exodus", "matthew", "romans", "revelation", "daniel"]
+                .iter()
+                .any(|kw| ql.contains(kw));
+        if is_scripture_or_lang {
             Some("archivist")
         } else if hits.iter().any(|h| h.category == "astronomy") || ql.contains("star") || ql.contains("polaris") || ql.contains("constellation") {
             Some("astronomer")
@@ -599,6 +606,10 @@ pub async fn handle_ask(
         } else {
             format!("=== LIBRARY CATALOG MANIFEST ===\n{}\n\n", get_library_catalog_summary())
         };
+        if !strongs_block.is_empty() {
+            context_text.push_str(&strongs_block);
+            context_text.push('\n');
+        }
 
         if let Some(facts) = req.crew_facts.as_ref().filter(|f| !f.is_empty()) {
             context_text.push_str("=== SHARED CREW NOTES ===\n");

@@ -455,8 +455,30 @@ pub async fn handle_cached_tile(
     let cache_dir = state.config.maps_dir.join("tile-cache").join(&source).join(z.to_string()).join(x.to_string());
     let tile_path = cache_dir.join(format!("{y}.tile"));
     let content_type = if source == "sat" { "image/jpeg" } else { "image/png" };
+    let mem_key = format!("{source}/{z}/{x}/{y}");
+
+    // Bounded in-memory LRU (max 64 tiles) for smooth 3D DEM orbiting with zero disk re-reads
+    static MEM_TILE_LRU: std::sync::OnceLock<std::sync::Mutex<std::collections::VecDeque<(String, Vec<u8>)>>> = std::sync::OnceLock::new();
+    let lru = MEM_TILE_LRU.get_or_init(|| std::sync::Mutex::new(std::collections::VecDeque::with_capacity(64)));
+    if let Ok(mut q) = lru.lock() {
+        if let Some(pos) = q.iter().position(|(k, _)| k == &mem_key) {
+            let entry = q.remove(pos).unwrap();
+            let data = entry.1.clone();
+            q.push_back(entry);
+            return Response::builder()
+                .status(StatusCode::OK)
+                .header(axum::http::header::CONTENT_TYPE, content_type)
+                .header(axum::http::header::CACHE_CONTROL, "public, max-age=86400")
+                .body(Body::from(data))
+                .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR);
+        }
+    }
 
     if let Ok(bytes) = tokio::fs::read(&tile_path).await {
+        if let Ok(mut q) = lru.lock() {
+            if q.len() >= 64 { q.pop_front(); }
+            q.push_back((mem_key.clone(), bytes.clone()));
+        }
         return Response::builder()
             .status(StatusCode::OK)
             .header(axum::http::header::CONTENT_TYPE, content_type)

@@ -143,11 +143,37 @@ const SolsticeWorkspace: React.FC<{
           >
             {focusRunning ? `⏸ ${Math.floor(focusSec / 60)}:${String(focusSec % 60).padStart(2, '0')}` : '25M FOCUS'}
           </button>
+          <details className="relative">
+            <summary className={`list-none cursor-pointer px-2 py-0.5 border font-mono text-[9px] uppercase ${isCream ? 'border-[#2B241C]/45 text-[#221C16]' : 'border-[#EBE4D6]/25 text-[#F2ECE1]/85'}`}>
+              PACKS ▾
+            </summary>
+            <div
+              style={{ backgroundColor: 'var(--mz-surface)', borderColor: 'var(--mz-border)', color: 'var(--mz-ink)' }}
+              className="absolute right-0 mt-1 z-40 w-44 border p-2 shadow-xl space-y-1.5 font-mono text-[10px]"
+            >
+              {([['tiro', 'Tiro (Pathfinder)'], ['loom', 'Loom (.mzpack)'], ['logica', 'Pyxis (Python)']] as const).map(([k, lbl]) => (
+                <label key={k} className="flex items-center justify-between gap-2 cursor-pointer">
+                  <span>{lbl}</span>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(installedCourses[k])}
+                    onChange={() => { playClick(); setInstalledCourses((p) => ({ ...p, [k]: !p[k] })); }}
+                  />
+                </label>
+              ))}
+            </div>
+          </details>
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={() => {
+              playSuccess();
+              const today = new Date().toISOString().slice(0, 10);
+              const html = `<!doctype html><html><head><meta charset="utf-8"><title>Mazzaroth Academy Certificate</title><style>body{font-family:Georgia,serif;background:#f7f1e3;color:#221c16;padding:48px;display:flex;justify-content:center}.card{max-width:720px;width:100%;border:6px double #8a5a18;padding:48px;text-align:center;background:#fffdf7}h1{letter-spacing:3px;text-transform:uppercase;font-size:28px;margin:8px 0}.grid{display:flex;gap:16px;justify-content:center;margin:28px 0}.stat{border:1px solid #c9b58f;padding:14px 22px;min-width:140px}.num{font-size:26px;font-weight:bold;color:#8a5a18}</style></head><body><div class="card"><div style="font-size:12px;letter-spacing:4px;text-transform:uppercase;opacity:.7">Mazzaroth Academy · Sovereign Offline Suite</div><h1>Progress Certificate</h1><p>This certifies active offline study across Pathfinder/Tiro curriculum and Pyxis coding modules.</p><div class="grid"><div class="stat"><div class="num">${tiroPct}%</div><div>Tiro Modules (${tiroDone}/12)</div></div><div class="stat"><div class="num">${pyxisPct}%</div><div>Pyxis Python (${pyxisDaysDone}/30)</div></div></div><p style="margin-top:32px;font-size:12px;opacity:.75">Issued ${today} · Verified locally with zero cloud telemetry</p></div></body></html>`;
+              const w = window.open('', '_blank', 'noopener');
+              if (w) { w.document.write(html); w.document.close(); w.print(); }
+            }}
             className={`px-2 py-0.5 border font-mono text-[9px] uppercase ${isCream ? 'border-[#2B241C]/45 text-[#221C16] hover:bg-[#D7C094]/50' : 'border-[#EBE4D6]/25 text-[#F0CC66] hover:border-[#F0CC66]'}`}
-            title="Print Study / Honor Completion Certificate"
+            title="Print Parent/Teacher Progress Certificate"
           >
             PRINT CERT
           </button>

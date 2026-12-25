@@ -5,7 +5,7 @@ import { ProgressStrip, StatusDot, playInstallCompleteChime } from './ProgressSt
 import type { UserTier } from '../types';
 
 const CommunityLogo: React.FC<{ id: string; color: string; compact?: boolean }> = ({ id, color, compact }) => {
-  const cls = compact ? 'w-7 h-7' : 'w-10 h-10';
+  const cls = compact ? 'w-9 h-9' : 'w-10 h-10';
   return (
     <svg viewBox="0 0 36 36" className={cls} fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
       {id === 'artcraft' && (
@@ -218,10 +218,14 @@ export const CommunityLauncherCards: React.FC<{
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div
-                    className={`w-12 h-12 border flex items-center justify-center shrink-0 ${isDark ? 'border-[#EBE4D6]/30 bg-[#1B2228]' : 'border-[#2B241C]/45 bg-[#EAD9B7]'}`}
-                    style={{ color: isDark ? pastel.hex : '#221C16' }}
+                    className="w-16 h-16 border flex items-center justify-center shrink-0 transition-colors duration-200"
+                    style={{
+                      backgroundColor: isDark ? pastel.iconBgDark : pastel.iconBgLight,
+                      borderColor: isDark ? pastel.borderHoverDark : 'rgba(43, 36, 28, 0.55)',
+                      color: isDark ? pastel.hex : '#221C16',
+                    }}
                   >
-                    <CommunityLogo id={entry.id} color={pastel.hex} compact />
+                    <CommunityLogo id={entry.id} color={pastel.hex} />
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">

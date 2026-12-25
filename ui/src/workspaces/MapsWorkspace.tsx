@@ -1682,13 +1682,16 @@ const MapsWorkspace: React.FC<{ initialPlaceId?: string; initialRouteId?: string
           </button>
         </div>
 
-        {/* Hardware-Friendly Navigation Controls: Zoom +/-, Compass N, 2D/3D Pitch, Scale Bar & God's-Eye HUD */}
-        <div className="flex items-center gap-1.5 font-mono text-[0.58rem]">
+        {/* Hardware-Friendly Navigation Controls: Zoom +/-, Compass N, 2D/3D Pitch, Reset World & Scale Bar */}
+        <div className="flex items-center gap-1.5 font-mono text-[11px]">
           <div className={`flex items-center border ${
             isCream ? 'bg-[#EFE1C6]/95 border-[#2B241C]/60 text-[#221C16]' : 'bg-[#18161E]/95 border-[#EBE4D6]/30 text-[#F2ECE1]'
           }`}>
             <button onClick={() => mapInstanceRef.current?.zoomIn?.({ duration: 250 })} title="Zoom In" className="px-2 py-1 hover:text-[#F0CC66] font-bold">+</button>
             <button onClick={() => mapInstanceRef.current?.zoomOut?.({ duration: 250 })} title="Zoom Out" className="px-2 py-1 border-x border-current/20 hover:text-[#F0CC66] font-bold">−</button>
+            <button onClick={() => mapInstanceRef.current?.flyTo?.({ center: [15, 25], zoom: 1.8, pitch: 0, bearing: 0, duration: 800 })} title="Reset View to World" className="px-2 py-1 border-r border-current/20 hover:text-[#F0CC66] font-bold">
+              ◎
+            </button>
             <button onClick={() => mapInstanceRef.current?.easeTo?.({ bearing: 0, pitch: 0, duration: 400 })} title="Reset North-Up" className="px-2 py-1 border-r border-current/20 hover:text-[#4ECDC4]">
               N {hudTelemetry.bearing}°
             </button>

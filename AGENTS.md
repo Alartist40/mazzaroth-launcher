@@ -48,4 +48,5 @@ Mazzaroth is a sovereign, local-first cognitive memory daemon, MCP server, and *
 - **Harness Engineering**: `PLAN.md`, `GATES.md`, `IMPLEMENT.md` must be kept live throughout tasks.
 - **Completion Gates**: Verify every outcome against executable `CHECK:` commands and real `EXPECT:` tokens before checking boxes.
 - **Ladder of Minimal Code**: YAGNI → Reuse existing pattern → Stdlib → Native feature → Minimal code.
+- **Asset Optimization Rule (>90% Smaller)**: Whenever new room backgrounds, sprites, or illustrations are added (PNG or SVG-wrapped base64 rasters), **always compress them to WebP** (`magick <in> -resize 1600x1600> -quality 82 <out>.webp`, keeping transparency for sprites) and wire the `.webp` path in code — never commit raw 5–7 MB PNGs or SVG-wrapped raster blobs into git.
 - **Escalation Rule**: If blocked outside permitted scope or facing architectural ambiguity, stop and describe the blocker clearly.

@@ -13,6 +13,7 @@ data/bin/
 data/community/
 data/tts_cache/
 data/updates/
+resources/office/bg/*.png
 resources/hymnals/
 resources/terra-silvae/
 resources/pdf/

@@ -268,6 +268,13 @@ const BibleWorkspace: React.FC<{ initialRef?: { book: string; chapter: number; v
   const [book, setBook] = useState(initialRef?.book || 'Psalms');
   const [chapter, setChapter] = useState(initialRef?.chapter || 23);
   const [verseNum, setVerseNum] = useState(initialRef?.verse || 1);
+  const [recentChapters, setRecentChapters] = usePersistedState<{ book: string; chapter: number }[]>('mazzaroth_bible_history', []);
+  useEffect(() => {
+    setRecentChapters((prev) => {
+      const filtered = prev.filter((x) => !(x.book === book && x.chapter === chapter));
+      return [{ book, chapter }, ...filtered].slice(0, 4);
+    });
+  }, [book, chapter]);
   const [testamentFilter, setTestamentFilter] = useState<'all' | 'ot' | 'nt'>('all');
   const [bibleShelfMode, setBibleShelfMode] = useState<'shelf' | 'grid'>('shelf');
   const [showStudyDrawer, setShowStudyDrawer] = useState(false);
@@ -869,6 +876,19 @@ const BibleWorkspace: React.FC<{ initialRef?: { book: string; chapter: number; v
                 >
                   ← {bt.books}
                 </button>
+                {recentChapters
+                  .filter((x) => !(x.book === book && x.chapter === chapter))
+                  .slice(0, 2)
+                  .map((rc) => (
+                    <button
+                      key={`${rc.book}-${rc.chapter}`}
+                      onClick={() => { playClick(); setBook(rc.book); setChapter(rc.chapter); setVerseNum(1); }}
+                      className={`hidden sm:inline-flex px-2.5 py-1 rounded-full text-[11px] font-mono opacity-70 hover:opacity-100 ${pillSelectBtn}`}
+                      title={`Jump back to ${rc.book} ${rc.chapter}`}
+                    >
+                      ↺ {bName(rc.book).slice(0, 6)} {rc.chapter}
+                    </button>
+                  ))}
                 <ThemedSelect
                   value={book}
                   options={(liveBooks.length ? liveBooks.map((b) => ({ value: b.name, label: bName(b.name) })) : CANONICAL_66_BOOKS.map((b) => ({ value: b.name, label: bName(b.name) })))}
@@ -986,51 +1006,58 @@ const BibleWorkspace: React.FC<{ initialRef?: { book: string; chapter: number; v
                   )}
                   <span>Commentary</span>
                 </button>
-                <button
-                  onClick={() => {
-                    const txt = liveVersesA[verseNum - 1] || currentVerse.versions[langA] || '';
-                    playSuccess();
-                    suite.sendToAcademy({ title: `${book} ${chapter}:${verseNum}`, content: txt, source: 'Vesper Bible' });
-                  }}
-                  className={`px-3 py-1 rounded-full text-xs font-bold transition-colors ${pillSelectBtn}`}
-                  title="Study Loop: Send current verse to Solstice Academy flashcards"
-                >
-                  → Solstice
-                </button>
-                <button
-                  onClick={() => {
-                    playClick();
-                    const esc = (s: string) =>
-                      String(s)
-                        .replace(/&/g, '&amp;')
-                        .replace(/</g, '&lt;')
-                        .replace(/>/g, '&gt;')
-                        .replace(/"/g, '&quot;');
-                    const versesHtml = (liveVersesA.length ? liveVersesA : [currentVerse.versions[langA] || ''])
-                      .map((v, i) => `<p><strong>${i + 1}</strong> ${esc(v)}</p>`)
-                      .join('');
-                    const commHtml = chapterCommentary
-                      ? `<hr/><h3>EGW Commentary (${esc(chapterCommentary.volumeTitle)})</h3><p>${esc(chapterCommentary.section.text.slice(0, 2200)).replace(/\n/g, '<br/>')}</p>`
-                      : '';
-                    const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(book)} ${chapter} — Mazzaroth Study Sheet</title><style>body{font-family:Georgia,serif;max-width:740px;margin:32px auto;line-height:1.6;color:#111}h1{border-bottom:2px solid #222;padding-bottom:6px}</style></head><body><h1>${esc(book)} Chapter ${chapter} (${esc(langA)})</h1>${versesHtml}${commHtml}</body></html>`;
-                    const w = window.open('', '_blank', 'noopener');
-                    if (w) { w.document.write(html); w.document.close(); w.print(); }
-                  }}
-                  className={`px-3 py-1 rounded-full text-xs font-bold transition-colors ${pillSelectBtn}`}
-                  title="Export Printable Study Sheet (Chapter + EGW Commentary)"
-                >
-                  Print Sheet
-                </button>
-                <button
-                  onClick={() => {
-                    playSuccess();
-                    awardHabitsXp(15, 5, `Reading Plan: ${book} ${chapter}`);
-                  }}
-                  className={`px-3 py-1 rounded-full text-xs font-bold transition-colors ${pillSelectBtn}`}
-                  title="Check off this chapter in your Reading Plan & log Solstice Habit XP"
-                >
-                  ✓ Log Plan (+15 XP)
-                </button>
+                <details className="relative">
+                  <summary className={`list-none cursor-pointer px-3 py-1 rounded-full text-xs font-bold ${pillSelectBtn}`}>
+                    ⋯ More
+                  </summary>
+                  <div
+                    style={{ backgroundColor: 'var(--mz-surface)', borderColor: 'var(--mz-border)', color: 'var(--mz-ink)' }}
+                    className="absolute right-0 mt-1.5 z-40 w-44 border rounded-xl p-1.5 shadow-xl flex flex-col gap-1"
+                  >
+                    <button
+                      onClick={() => {
+                        const txt = liveVersesA[verseNum - 1] || currentVerse.versions[langA] || '';
+                        playSuccess();
+                        suite.sendToAcademy({ title: `${book} ${chapter}:${verseNum}`, content: txt, source: 'Vesper Bible' });
+                      }}
+                      className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold hover:bg-black/10 dark:hover:bg-white/10"
+                    >
+                      → Send to Academy
+                    </button>
+                    <button
+                      onClick={() => {
+                        playClick();
+                        const esc = (s: string) =>
+                          String(s)
+                            .replace(/&/g, '&amp;')
+                            .replace(/</g, '&lt;')
+                            .replace(/>/g, '&gt;')
+                            .replace(/"/g, '&quot;');
+                        const versesHtml = (liveVersesA.length ? liveVersesA : [currentVerse.versions[langA] || ''])
+                          .map((v, i) => `<p><strong>${i + 1}</strong> ${esc(v)}</p>`)
+                          .join('');
+                        const commHtml = chapterCommentary
+                          ? `<hr/><h3>EGW Commentary (${esc(chapterCommentary.volumeTitle)})</h3><p>${esc(chapterCommentary.section.text.slice(0, 2200)).replace(/\n/g, '<br/>')}</p>`
+                          : '';
+                        const html = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(book)} ${chapter} — Mazzaroth Study Sheet</title><style>body{font-family:Georgia,serif;max-width:740px;margin:32px auto;line-height:1.6;color:#111}h1{border-bottom:2px solid #222;padding-bottom:6px}</style></head><body><h1>${esc(book)} Chapter ${chapter} (${esc(langA)})</h1>${versesHtml}${commHtml}</body></html>`;
+                        const w = window.open('', '_blank', 'noopener');
+                        if (w) { w.document.write(html); w.document.close(); w.print(); }
+                      }}
+                      className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold hover:bg-black/10 dark:hover:bg-white/10"
+                    >
+                      Print Study Sheet
+                    </button>
+                    <button
+                      onClick={() => {
+                        playSuccess();
+                        awardHabitsXp(15, 5, `Reading Plan: ${book} ${chapter}`);
+                      }}
+                      className="w-full text-left px-2.5 py-1.5 rounded-lg text-xs font-bold hover:bg-black/10 dark:hover:bg-white/10"
+                    >
+                      ✓ Log Plan (+15 XP)
+                    </button>
+                  </div>
+                </details>
               </div>
             </div>
             {showCommentaryDrawer && (
@@ -1612,7 +1639,15 @@ const BibleWorkspace: React.FC<{ initialRef?: { book: string; chapter: number; v
                         <div key={entry.strongs} className="p-2.5 rounded-xl bg-black/[0.04] space-y-0.5 text-xs">
                           <div className="flex items-center justify-between gap-2">
                             <span className={`font-mono font-bold ${accentTextClass}`}>{entry.strongs}</span>
-                            <span className="font-bold">{entry.lemma}</span>
+                            <button
+                              type="button"
+                              onClick={() => { playClick(); api.speakOffline(`${entry.transliteration}. ${entry.definition}`); }}
+                              title="Hear pronunciation & definition"
+                              className="inline-flex items-center gap-1 font-bold hover:opacity-80 cursor-pointer"
+                            >
+                              <span>{entry.lemma}</span>
+                              <span className="text-[10px] opacity-70">▸</span>
+                            </button>
                           </div>
                           <div className="text-[11px] opacity-75 italic">{entry.transliteration}</div>
                           <div className="text-[11px] leading-snug opacity-90">{entry.definition}</div>
