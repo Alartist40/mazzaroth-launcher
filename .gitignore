@@ -8,6 +8,8 @@ data/*.db-shm
 
 # Downloaded / generated map data (rebuild: tools/gen-map-tiles.py, mazzaroth maps fetch)
 maps/*.pmtiles
+maps/tile-cache/
+maps/poi_cache.json
 data/maps/tile-cache/
 data/bin/
 data/community/
