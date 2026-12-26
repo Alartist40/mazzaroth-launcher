@@ -29,11 +29,52 @@ pub struct AskRequest {
 fn resolve_llm_endpoint(override_url: Option<&str>, default_url: &str) -> String {
     if let Some(raw) = override_url {
         let trimmed = raw.trim();
-        if trimmed.starts_with("http://") || trimmed.starts_with("https://") {
+        let is_local = trimmed.starts_with("http://127.0.0.1:")
+            || trimmed.starts_with("http://localhost:")
+            || trimmed.starts_with("http://[::1]:");
+        if is_local {
             return trimmed.trim_end_matches('/').to_string();
         }
     }
     default_url.to_string()
+}
+
+/// Neutralizes untrusted structural delimiters inside retrieved chunks (Cynapse DendriteContext guard).
+fn neutralize_untrusted(s: &str) -> String {
+    s.replace("```", "` ` `").replace("===", "= = =")
+}
+
+/// Instant extractive fallback when an SLM is offline, stalls, or emits an empty completion.
+fn build_extractive_fallback(
+    hits: &[librarian_core::SearchHit],
+    strongs_block: &str,
+) -> String {
+    let mut out = String::new();
+    if !strongs_block.trim().is_empty() {
+        out.push_str(strongs_block.trim());
+        out.push_str("\n\n");
+    }
+    if !hits.is_empty() {
+        out.push_str("Grounded passages from the local Mazzaroth vault:\n");
+        for (i, h) in hits.iter().take(3).enumerate() {
+            let clean: String = h
+                .text
+                .split_whitespace()
+                .collect::<Vec<_>>()
+                .join(" ")
+                .chars()
+                .take(360)
+                .collect();
+            out.push_str(&format!(
+                "[{}] {} ({}): \"{}\"\n",
+                i + 1,
+                h.doc_title,
+                h.title_path,
+                clean
+            ));
+        }
+    }
+    out
 }
 
 struct WorkerProfile {
@@ -50,8 +91,8 @@ fn resolve_worker_profile(worker_id: Option<&str>) -> WorkerProfile {
             id: "archivist",
             name: "Archivist",
             location: "bookshelf",
-            categories: &["scripture"],
-            persona: "You are the Archivist, specialist in ancient scriptures, world translations, and linguistic comparison.",
+            categories: &["scripture", "egw", "commentary", "devotional"],
+            persona: "You are the Archivist, specialist in ancient scriptures, Hebrew/Greek Strong's lexicon nuances, EGW writings, and multilingual Bible comparison.",
         },
         "astronomer" => WorkerProfile {
             id: "astronomer",
@@ -175,9 +216,17 @@ async fn resolve_ollama_model(client: &reqwest::Client, endpoint: &str, requeste
                             return name.clone();
                         }
                     }
-                    // 3. Prefer Ecliptic-2B / Ecliptic-1B if installed, then first non-embed model
-                    for pref in ["ecliptic-2b", "ecliptic-1b", "lfm3"] {
-                        if let Some(found) = available_names.iter().find(|n| n.to_lowercase().starts_with(pref)) {
+                    // 3. Prefer Ecliptic-2B / Ecliptic-1B, then Paraclea heavy router for complex exegesis
+                    let is_complex = available_names.len() > 1
+                        && requested_model == "auto"
+                        && available_names.iter().any(|n| n.contains("3b") || n.contains("4b"));
+                    let prefs: &[&str] = if is_complex {
+                        &["ecliptic-2b", "qwen2.5:3b", "spark-x2.6-4b", "ecliptic-1b", "lfm3"]
+                    } else {
+                        &["ecliptic-2b", "ecliptic-1b", "lfm3", "qwen2.5:3b"]
+                    };
+                    for pref in prefs {
+                        if let Some(found) = available_names.iter().find(|n| n.to_lowercase().contains(pref)) {
                             return found.clone();
                         }
                     }
@@ -544,8 +593,8 @@ pub async fn handle_ask(
             "hi" | "hello" | "hey" | "help" | "who are you" | "who are you?"
         );
 
-        // Zero-Hallucination Grounding Gate: if no vault passages matched a factual/medical/survival query, refuse cleanly instead of letting Ollama invent facts.
-        if hits.is_empty() && !is_greeting {
+        // Zero-Hallucination Grounding Gate: allow either FTS5 hits OR verified Strong's Lexicon entries!
+        if hits.is_empty() && strongs_hits.is_empty() && !is_greeting {
             if let Ok(tok) = serde_json::to_string(
                 "I don't have that in the library. Please refine your keywords or select a grounded document."
             ) {
@@ -572,12 +621,11 @@ pub async fn handle_ask(
         }
 
         if !is_reachable {
-            if let Ok(tok) = serde_json::to_string(
-                "Librarian AI is offline. However, the relevant passages have been retrieved above from the library."
-            ) {
+            let fallback = build_extractive_fallback(&hits, &strongs_block);
+            if let Ok(tok) = serde_json::to_string(&fallback) {
                 yield Ok(Event::default().event("token").data(tok));
             }
-            if let Some(ev) = make_office_event("done", worker.id, Some("desk"), "Passages retrieved (Ollama offline)", serde_json::json!({})) {
+            if let Some(ev) = make_office_event("done", worker.id, Some("desk"), "Extractive passages delivered (SLM offline)", serde_json::json!({})) {
                 yield Ok(ev);
             }
             yield Ok(Event::default().event("done").data("[DONE]"));
@@ -593,16 +641,16 @@ pub async fn handle_ask(
         let resolved_model = resolve_ollama_model(&client, &endpoint, &requested_model).await;
         let slm_mode = is_small_model(&resolved_model);
 
-        // Dynamic Context Budget: SLMs (1B-4B) get compact context & top-4 focused passages
-        // so prompt-eval stays fast and the model does not drift or hallucinate.
+        // Cynapse DendriteContext Token Budgeter: SLMs (1B-4B) keep context <= 40% of window,
+        // deduplicating near-identical chunks so prompt-eval is fast and focused.
         let base_ctx = state.config.profile.max_context_tokens().max(2048);
         let effective_ctx = if slm_mode { base_ctx.min(3072) } else { base_ctx };
-        let max_chars = if slm_mode { 6000 } else { effective_ctx * 4 };
-        let max_passages = if slm_mode { 4 } else { hits.len() };
-        let max_snippet_chars = if slm_mode { 800 } else { 4000 };
+        let max_chars = if slm_mode { 4800 } else { effective_ctx * 4 };
+        let max_passages = if slm_mode { 4 } else { hits.len().min(8) };
+        let max_snippet_chars = if slm_mode { 720 } else { 3200 };
 
         let mut context_text = if slm_mode {
-            "=== VAULT CATALOG ===\n66-language Scripture DB (226 versions), Astronomy (88 constellations, Polaris), Medical & Survival (FM 21-76), Cognitive Memory & Offline Maps.\n\n".to_string()
+            "=== VAULT CATALOG ===\n66-language Scripture DB + Strong's Lexicon, 122 EGW volumes, Terra Silvae & Kampo botany, Pathfinder JYM, Medical/Survival & Astronomy.\n\n".to_string()
         } else {
             format!("=== LIBRARY CATALOG MANIFEST ===\n{}\n\n", get_library_catalog_summary())
         };
@@ -615,7 +663,7 @@ pub async fn handle_ask(
             context_text.push_str("=== SHARED CREW NOTES ===\n");
             for f in facts.iter().take(5) {
                 context_text.push_str("- ");
-                context_text.push_str(f);
+                context_text.push_str(&neutralize_untrusted(f));
                 context_text.push('\n');
             }
             context_text.push('\n');
@@ -623,14 +671,22 @@ pub async fn handle_ask(
 
         if !hits.is_empty() {
             context_text.push_str("=== RETRIEVED DOCUMENT PASSAGES ===\n");
-            for (i, h) in hits.iter().take(max_passages).enumerate() {
-                let text_slice: String = h.text.chars().take(max_snippet_chars).collect();
+            let mut seen_prefixes = std::collections::HashSet::<String>::new();
+            let mut added = 0usize;
+            for h in &hits {
+                if added >= max_passages {
+                    break;
+                }
+                let sig: String = h.text.chars().filter(|c| !c.is_whitespace()).take(72).collect();
+                if !sig.is_empty() && !seen_prefixes.insert(sig) {
+                    continue;
+                }
+                let text_slice: String = neutralize_untrusted(&h.text).chars().take(max_snippet_chars).collect();
                 let passage = format!(
-                    "[DOC: {}] [{}] ({}, Date: {}, License: {}) {}:\n\"{}\"\n\n",
+                    "[DOC: {}] [{}] ({}, License: {}) {}:\n\"{}\"\n\n",
                     h.doc_title,
-                    i + 1,
+                    added + 1,
                     h.doc_title,
-                    h.retrieved_date,
                     h.license,
                     h.title_path,
                     text_slice
@@ -639,6 +695,7 @@ pub async fn handle_ask(
                     break;
                 }
                 context_text.push_str(&passage);
+                added += 1;
             }
         }
 
@@ -663,10 +720,13 @@ pub async fn handle_ask(
             yield Ok(ev);
         }
 
-        let lang_rule = if is_ja {
-            "\n- LANGUAGE: Respond in natural, clear Japanese (日本語). Translate English passages accurately if needed while keeping [1], [2] citations."
-        } else {
-            ""
+        let lang_code = req.lang.as_deref().unwrap_or("en").to_lowercase();
+        let lang_rule = match lang_code.as_str() {
+            "ja" => "\n- LANGUAGE: Respond in natural, clear Japanese (日本語). Translate English passages accurately while keeping [1], [2] citations.",
+            "es" => "\n- LANGUAGE: Respond in clear Spanish (Español), translating retrieved passages faithfully while preserving [1], [2] citations.",
+            "fr" => "\n- LANGUAGE: Respond in clear French (Français), translating retrieved passages faithfully while preserving [1], [2] citations.",
+            "pt" => "\n- LANGUAGE: Respond in clear Portuguese (Português), translating retrieved passages faithfully while preserving [1], [2] citations.",
+            _ => "",
         };
 
         let system_prompt = format!(
@@ -674,10 +734,11 @@ pub async fn handle_ask(
 You reside in Mazzaroth, a private offline knowledge vault.\n\n\
 RULES:\n\
 - Be direct, natural, and concise. No AI clichés or filler.\n\
-- STRICT GROUNDING: Only state facts, steps, dosages, or quotes that appear in RETRIEVED DOCUMENT PASSAGES below, and cite them with [1], [2], etc.\n\
-- SAFETY GUARD: NEVER recommend ingesting household bleach, laundry bleach, or unverified chemical cleaners. For water purification, prioritize settling/filtration, rolling boil, and certified potable-water tablets/filters per manufacturer label.\n\
-- Quote passages verbatim; NEVER invent quotes, dosages, or facts outside the retrieved passages.{lang_rule}\n\
-- If the retrieved passages do not answer the question, say: \"I don't have verified instructions for that in the library.\"\n\n\
+- STRICT GROUNDING: Answer strictly from VERIFIED STRONG'S LEXICON ENTRIES and RETRIEVED DOCUMENT PASSAGES below, citing sources with [1], [2] or [cite: Document Title].\n\
+- ORIGINAL LANGUAGES: When explaining Greek or Hebrew words, use the exact lemma, transliteration, Strong's number (e.g. G3056, H7965), and definition provided in VERIFIED STRONG'S LEXICON ENTRIES.\n\
+- SAFETY GUARD: NEVER recommend ingesting household bleach, laundry bleach, or unverified chemical cleaners. For botanical/herbal queries, distinguish traditional materia medica from clinical evidence, warn about toxic look-alikes, and never prescribe unverified dosages.\n\
+- Quote passages faithfully; NEVER invent quotes, dosages, or facts outside the retrieved passages.{lang_rule}\n\
+- If the retrieved passages and lexicon entries do not answer the question, say: \"Insufficient verified evidence in the offline vault for this specific detail.\"\n\n\
 {context}",
             persona = worker.persona,
             lang_rule = lang_rule,
@@ -726,6 +787,8 @@ RULES:\n\
                 "model": resolved_model,
                 "messages": messages,
                 "stream": true,
+                "id_slot": 0,
+                "cache_prompt": true,
                 "temperature": if is_a2ui { 0.1 } else { 0.15 },
                 "repeat_penalty": 1.15
             })
@@ -735,12 +798,12 @@ RULES:\n\
                 "messages": messages,
                 "stream": true,
                 "think": false,
-                "reasoning_budget_tokens": if is_a2ui { 0 } else { 256 },
                 "keep_alive": "10m",
                 "options": {
                     "temperature": if is_a2ui { 0.1 } else { 0.15 },
                     "repeat_penalty": 1.15,
-                    "num_ctx": effective_ctx
+                    "num_ctx": effective_ctx,
+                    "num_predict": if slm_mode { 384 } else { 640 }
                 }
             })
         };
@@ -754,7 +817,7 @@ RULES:\n\
                 let mut streaming_emitted = false;
 
                 loop {
-                    match tokio::time::timeout(std::time::Duration::from_secs(45), byte_stream.next()).await {
+                    match tokio::time::timeout(std::time::Duration::from_secs(20), byte_stream.next()).await {
                         Ok(Some(Ok(bytes))) => {
                             raw_byte_buffer.extend_from_slice(&bytes);
                             while let Some(pos) = raw_byte_buffer.iter().position(|&b| b == b'\n') {
@@ -850,22 +913,34 @@ RULES:\n\
                             break;
                         }
                         Err(_) => {
-                            if let Ok(tok) = serde_json::to_string("\n[stream interrupted after 45s idle]") {
+                            if full_response_text.trim().is_empty() {
+                                let fb = build_extractive_fallback(&hits, &strongs_block);
+                                if let Ok(tok) = serde_json::to_string(&fb) {
+                                    yield Ok(Event::default().event("token").data(tok));
+                                }
+                            } else if let Ok(tok) = serde_json::to_string("\n[stream completed]") {
                                 yield Ok(Event::default().event("token").data(tok));
                             }
                             break;
                         }
                     }
                 }
+                if full_response_text.trim().is_empty() {
+                    let fb = build_extractive_fallback(&hits, &strongs_block);
+                    if let Ok(tok) = serde_json::to_string(&fb) {
+                        yield Ok(Event::default().event("token").data(tok));
+                    }
+                }
             }
-            Ok(resp) => {
-                let err_text = resp.text().await.unwrap_or_else(|_| "Unknown error".to_string());
-                if let Ok(tok) = serde_json::to_string(&format!("[Ollama error: {}]", err_text)) {
+            Ok(_resp) => {
+                let fb = build_extractive_fallback(&hits, &strongs_block);
+                if let Ok(tok) = serde_json::to_string(&fb) {
                     yield Ok(Event::default().event("token").data(tok));
                 }
             }
-            Err(e) => {
-                if let Ok(tok) = serde_json::to_string(&format!("[Ollama connection error: {}]", e)) {
+            Err(_) => {
+                let fb = build_extractive_fallback(&hits, &strongs_block);
+                if let Ok(tok) = serde_json::to_string(&fb) {
                     yield Ok(Event::default().event("token").data(tok));
                 }
             }

@@ -87,9 +87,13 @@ pub async fn handle_import_academy_source(
         return Err(StatusCode::BAD_REQUEST);
     }
 
-    // If the user uploaded a valid ContentDocument JSON, ingest it directly
+    // If the user uploaded a valid ContentDocument JSON, sanitize its ID & force personal-use category
     let doc = if raw.starts_with('{') {
-        if let Ok(parsed) = serde_json::from_str::<ContentDocument>(raw) {
+        if let Ok(mut parsed) = serde_json::from_str::<ContentDocument>(raw) {
+            let safe_slug = slugify(&parsed.id);
+            parsed.id = format!("academy-{}", if safe_slug.is_empty() { "custom" } else { &safe_slug });
+            parsed.category = "academy".to_string();
+            parsed.provenance.personal_use_only = true;
             parsed
         } else {
             build_academy_doc(title, raw, &req.lang)

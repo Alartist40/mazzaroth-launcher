@@ -8,10 +8,11 @@ const AcademyWorkspace = lazy(() => import('./AcademyWorkspace'));
 const JymWorkspace = lazy(() => import('./JymWorkspace'));
 const LoomWorkspace = lazy(() => import('./LoomWorkspace'));
 const PythonWorkspace = lazy(() => import('./PythonWorkspace'));
+const ResourceDirectoryWorkspace = lazy(() => import('./ResourceDirectoryWorkspace'));
 
 const SolsticeWorkspace: React.FC<{
   initialTab?: 'learn' | 'evaluation';
-  initialLearnSource?: 'tiro' | 'logica' | 'loom';
+  initialLearnSource?: 'tiro' | 'logica' | 'loom' | 'directory';
   initialPackId?: string;
   onTestInSpectra?: () => void;
 }> = ({ initialTab = 'learn', initialLearnSource = 'tiro', initialPackId, onTestInSpectra }) => {
@@ -19,10 +20,10 @@ const SolsticeWorkspace: React.FC<{
   const isJa = lang === 'ja';
   const isCream = theme === 'cream';
   const [sub, setSub] = useState<'learn' | 'evaluation'>(academySeed || initialPackId ? 'evaluation' : initialTab);
-  const [learnSource, setLearnSource] = useState<'tiro' | 'logica' | 'loom'>(initialLearnSource);
-  const [installedCourses, setInstalledCourses] = usePersistedState<Record<'tiro' | 'loom' | 'logica', boolean>>(
+  const [learnSource, setLearnSource] = useState<'tiro' | 'logica' | 'loom' | 'directory'>(initialLearnSource);
+  const [installedCourses, setInstalledCourses] = usePersistedState<Record<'tiro' | 'loom' | 'logica' | 'directory', boolean>>(
     'mazzaroth_academy_courses',
-    { tiro: true, loom: true, logica: true },
+    { tiro: true, loom: true, logica: true, directory: true },
   );
   const [focusSec, setFocusSec] = useState(25 * 60);
   const [focusRunning, setFocusRunning] = useState(false);
@@ -63,7 +64,7 @@ const SolsticeWorkspace: React.FC<{
   }, [initialLearnSource]);
 
   useEffect(() => {
-    if (userTier === 'kid' && learnSource !== 'tiro') setLearnSource('tiro');
+    if (userTier === 'kid' && learnSource !== 'tiro' && learnSource !== 'directory') setLearnSource('tiro');
   }, [userTier, learnSource]);
 
   return (
@@ -120,6 +121,12 @@ const SolsticeWorkspace: React.FC<{
                   {isJa ? 'PYXIS (PYTHON 30日講座)' : 'PYXIS (30-DAY PYTHON)'}
                 </button>
               )}
+              <button
+                onClick={() => { playClick(); setLearnSource('directory'); }}
+                className={`px-2.5 py-1 font-mono text-[0.58rem] font-bold uppercase ${learnSource === 'directory' ? 'text-[#6FE0A4] underline underline-offset-4' : 'opacity-65 hover:opacity-100'}`}
+              >
+                {isJa ? 'WEB学習リンク集' : 'WEB DIRECTORY'}
+              </button>
             </div>
           )}
         </div>
@@ -218,7 +225,9 @@ const SolsticeWorkspace: React.FC<{
                 UNINSTALL PACK
               </button>
             </div>
-            {learnSource === 'loom' ? (
+            {learnSource === 'directory' ? (
+              <ResourceDirectoryWorkspace />
+            ) : learnSource === 'loom' ? (
               <LoomWorkspace />
             ) : learnSource === 'logica' ? (
               <PythonWorkspace onTestInSpectra={onTestInSpectra} />

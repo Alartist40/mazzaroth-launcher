@@ -120,6 +120,12 @@ const AcademyWorkspace: React.FC<{ initialPackId?: string }> = ({ initialPackId 
   const [dueOnly, setDueOnly] = useState(false);
   const [mistakesOnly, setMistakesOnly] = useState(false);
   const [eyesFree, setEyesFree] = useState(false);
+  const [studioMode, setStudioMode] = useState<'deck' | 'passages' | 'mindmap' | 'audio' | 'table'>('deck');
+  const [sourcePassages, setSourcePassages] = useState<{ doc_title: string; category: string; snippet: string }[]>([]);
+  const [passagesBusy, setPassagesBusy] = useState(false);
+  const [audioPlaying, setAudioPlaying] = useState(false);
+  const [audioLineIdx, setAudioLineIdx] = useState(0);
+  const [tableSortAsc, setTableSortAsc] = useState(true);
   const [readerDoc, setReaderDoc] = useState<{ title: string; content: string } | null>(null);
   const mzpackImportRef = useRef<HTMLInputElement | null>(null);
   const [mistakeCards, setMistakeCards] = useState<string[]>([]);
@@ -254,6 +260,81 @@ const AcademyWorkspace: React.FC<{ initialPackId?: string }> = ({ initialPackId 
     const artCards = artifacts.flatMap((a) => parseStudyCards(a.content, a.title)).map((c) => ({ q: c.front, a: c.back.toLowerCase().split(/\s+/)[0] || c.back.toLowerCase() }));
     return [...artCards, ...SPEED_DECK];
   }, [artifacts]);
+
+  useEffect(() => {
+    if (studioMode !== 'passages') return;
+    const active = addedSources.filter((s) => s.selected);
+    const q = (active.map((s) => s.title).join(' ') || activeArtifact.title)
+      .replace(/[^\w\s]/g, ' ')
+      .split(/\s+/)
+      .filter((w) => w.length > 3)
+      .slice(0, 4)
+      .join(' ') || 'survival';
+    setPassagesBusy(true);
+    api.searchVault(q, 8)
+      .then((hits) => {
+        setSourcePassages(
+          hits.map((h) => ({
+            doc_title: h.doc_title || 'Vault Document',
+            category: h.title_path || h.category || 'vault',
+            snippet: String(h.snippet || h.text || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(),
+          })),
+        );
+      })
+      .catch(() => setSourcePassages([]))
+      .finally(() => setPassagesBusy(false));
+  }, [studioMode, addedSources, activeArtifact.title]);
+
+  const audioDialogue = useMemo(() => {
+    const lines: { host: 'HOST A · INQUIRY' | 'HOST B · ANALYST'; voice: string; text: string }[] = [];
+    lines.push({
+      host: 'HOST A · INQUIRY',
+      voice: 'fantine',
+      text: `Today we are unpacking "${activeArtifact.title}" using verified offline passages from your Mazzaroth study notebook.`,
+    });
+    const baseCards = studyCards.length > 0
+      ? studyCards.slice(0, 5)
+      : [{ id: 'f0', front: activeArtifact.title, back: activeArtifact.content.slice(0, 220), choices: [] }];
+    baseCards.forEach((c, idx) => {
+      lines.push({
+        host: idx % 2 === 0 ? 'HOST B · ANALYST' : 'HOST A · INQUIRY',
+        voice: idx % 2 === 0 ? 'marius' : 'fantine',
+        text: idx % 2 === 0 ? `Key point ${idx + 1}: ${c.front}. Grounded finding: ${c.back}` : `Next question to test: ${c.front} — ${c.back}`,
+      });
+    });
+    lines.push({
+      host: 'HOST B · ANALYST',
+      voice: 'marius',
+      text: `Summary complete across ${Math.max(1, addedSources.filter((s) => s.selected).length)} active source(s). Switch to Deck or Comparison Table to drill recall.`,
+    });
+    return lines;
+  }, [activeArtifact, studyCards, addedSources]);
+
+  useEffect(() => {
+    if (!audioPlaying || studioMode !== 'audio') return;
+    if (audioLineIdx >= audioDialogue.length) {
+      setAudioPlaying(false);
+      setAudioLineIdx(0);
+      return;
+    }
+    const cur = audioDialogue[audioLineIdx];
+    speakOffline(cur.text, cur.voice, lang);
+    const delayMs = Math.max(4200, Math.min(11000, cur.text.length * 62));
+    const tid = window.setTimeout(() => setAudioLineIdx((i) => i + 1), delayMs);
+    return () => clearTimeout(tid);
+  }, [audioPlaying, studioMode, audioLineIdx, audioDialogue, lang]);
+
+  const sortedTableRows = useMemo(() => {
+    const rows = studyCards.map((c, idx) => ({
+      idx: idx + 1,
+      concept: c.front,
+      evidence: c.back,
+      source: addedSources.find((s) => s.selected)?.title || activeArtifact.type,
+    }));
+    return rows.sort((a, b) =>
+      tableSortAsc ? a.concept.localeCompare(b.concept) : b.concept.localeCompare(a.concept),
+    );
+  }, [studyCards, tableSortAsc, addedSources, activeArtifact.type]);
 
   const buildOfflineFallbackArtifact = async (type: 'QUIZ' | 'FLASHCARDS' | 'BRIEFING', activeNames: string) => {
     const q = activeNames.replace(/[^\w\s]/g, ' ').split(/\s+/).filter((w) => w.length > 3).slice(0, 4).join(' ') || 'survival';
@@ -499,7 +580,34 @@ const AcademyWorkspace: React.FC<{ initialPackId?: string }> = ({ initialPackId 
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="text-sm font-bold">{activeArtifact.title}</div>
-              {activeArtifact.type === 'FLASHCARDS' && (
+              <div className="flex flex-wrap items-center gap-1 font-mono text-[9px]">
+                {([
+                  ['deck', '01 · DECK / QUIZ'],
+                  ['passages', '02 · PASSAGES'],
+                  ['mindmap', '03 · MIND MAP'],
+                  ['audio', '04 · 2-HOST AUDIO'],
+                  ['table', '05 · TABLE'],
+                ] as const).map(([m, lbl]) => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => {
+                      setStudioMode(m);
+                      if (m !== 'audio') setAudioPlaying(false);
+                    }}
+                    className={`px-2 py-0.5 border uppercase transition-colors ${
+                      studioMode === m
+                        ? isCream
+                          ? 'border-[#2B241C] bg-[#D7C094] text-[#221C16] font-bold'
+                          : 'border-[#F0CC66] bg-[#F0CC66]/20 text-[#F0CC66] font-bold'
+                        : 'border-current/25 opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    {lbl}
+                  </button>
+                ))}
+              </div>
+              {studioMode === 'deck' && activeArtifact.type === 'FLASHCARDS' && (
                 <button
                   type="button"
                   onClick={() => { setDueOnly((d) => !d); setCardIdx(0); setFlipped(false); }}
@@ -508,7 +616,7 @@ const AcademyWorkspace: React.FC<{ initialPackId?: string }> = ({ initialPackId 
                   {dueOnly ? `DUE ONLY (${filteredCards.length})` : `ALL CARDS (${studyCards.length})`}
                 </button>
               )}
-              {activeArtifact.type === 'QUIZ' && mistakeCards.length > 0 && (
+              {studioMode === 'deck' && activeArtifact.type === 'QUIZ' && mistakeCards.length > 0 && (
                 <button
                   type="button"
                   onClick={() => { setMistakesOnly((m) => !m); setCardIdx(0); setQuizPicked(null); setQuizDone(false); }}
@@ -519,7 +627,138 @@ const AcademyWorkspace: React.FC<{ initialPackId?: string }> = ({ initialPackId 
               )}
             </div>
 
-            {activeArtifact.type === 'FLASHCARDS' && filteredCards.length > 0 ? (() => {
+            {studioMode === 'passages' ? (
+              <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+                <div className="font-mono text-[10px] uppercase opacity-75">
+                  SOURCEBOOK PASSAGE & CLAIM INSPECTOR · {passagesBusy ? 'QUERYING FTS5 VAULT...' : `${sourcePassages.length} CITED CHUNKS`}
+                </div>
+                {sourcePassages.length === 0 && !passagesBusy ? (
+                  <div className="p-2.5 border border-current/20 text-xs opacity-75">
+                    Select one or more vault sources on the left to inspect grounded FTS5 passages side-by-side.
+                  </div>
+                ) : (
+                  sourcePassages.map((p, idx) => (
+                    <div key={idx} className={`p-2.5 border text-xs space-y-1 ${isCream ? 'border-[#2B241C]/35 bg-[#EFE1C6]' : 'border-[#EBE4D6]/20 bg-[#141218]'}`}>
+                      <div className="flex items-center justify-between font-mono text-[9.5px] text-[#4ECDC4] font-bold">
+                        <span>[{idx + 1}] {p.doc_title}</span>
+                        <span className="opacity-75 uppercase">{p.category}</span>
+                      </div>
+                      <p className="opacity-85 leading-relaxed">{p.snippet}</p>
+                    </div>
+                  ))
+                )}
+              </div>
+            ) : studioMode === 'mindmap' ? (
+              <div className={`border p-2 ${isCream ? 'border-[#2B241C]/35 bg-[#EFE1C6]' : 'border-[#EBE4D6]/20 bg-[#121017]'}`}>
+                <svg viewBox="0 0 680 220" className="w-full h-48">
+                  <rect x="230" y="90" width="220" height="40" fill={isCream ? '#D7C094' : '#231E30'} stroke="#F0CC66" strokeWidth="1.5" />
+                  <text x="340" y="114" textAnchor="middle" fill={isCream ? '#221C16' : '#F0CC66'} fontSize="11" fontFamily="monospace" fontWeight="bold">
+                    {activeArtifact.title.slice(0, 28)}
+                  </text>
+                  {(studyCards.length ? studyCards.slice(0, 4) : [{ id: 'm0', front: 'Grounded Study', back: 'Offline Vault', choices: [] }]).map((c, idx) => {
+                    const positions = [
+                      { bx: 15, by: 16, lx: 125, ly: 36 },
+                      { bx: 445, by: 16, lx: 555, ly: 36 },
+                      { bx: 15, by: 164, lx: 125, ly: 184 },
+                      { bx: 445, by: 164, lx: 555, ly: 184 },
+                    ];
+                    const pos = positions[idx];
+                    return (
+                      <g key={c.id}>
+                        <line x1="340" y1={idx < 2 ? 90 : 130} x2={pos.lx} y2={pos.ly} stroke="#4ECDC4" strokeWidth="1.2" strokeDasharray="3 2" />
+                        <rect x={pos.bx} y={pos.by} width="220" height="42" fill={isCream ? '#F6EBD4' : '#181622'} stroke="#4ECDC4" strokeWidth="1" />
+                        <text x={pos.bx + 10} y={pos.by + 17} fill={isCream ? '#221C16' : '#F2ECE1'} fontSize="9.5" fontFamily="monospace" fontWeight="bold">
+                          {`0${idx + 1} · ${c.front.slice(0, 27)}`}
+                        </text>
+                        <text x={pos.bx + 10} y={pos.by + 33} fill={isCream ? '#5A4A38' : '#A79EC0'} fontSize="8.5" fontFamily="sans-serif">
+                          {c.back.slice(0, 34)}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </svg>
+              </div>
+            ) : studioMode === 'audio' ? (
+              <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] uppercase text-[#4ECDC4] font-bold">
+                    OFFLINE 2-HOST AUDIO OVERVIEW (FANTINE × MARIUS)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (audioPlaying) {
+                        setAudioPlaying(false);
+                      } else {
+                        setAudioLineIdx(0);
+                        setAudioPlaying(true);
+                      }
+                    }}
+                    className={`px-2.5 py-1 border font-mono text-[10px] font-bold uppercase ${
+                      audioPlaying ? 'border-rose-400 text-rose-300' : 'border-[#6FE0A4] text-[#6FE0A4]'
+                    }`}
+                  >
+                    {audioPlaying ? '■ STOP DIALOGUE' : '▶ PLAY 2-HOST BRIEFING'}
+                  </button>
+                </div>
+                {audioDialogue.map((ln, idx) => (
+                  <div
+                    key={idx}
+                    className={`p-2 border text-xs ${
+                      audioPlaying && audioLineIdx === idx
+                        ? 'border-[#F0CC66] bg-[#F0CC66]/15'
+                        : isCream
+                        ? 'border-[#2B241C]/25 bg-[#EFE1C6]'
+                        : 'border-[#EBE4D6]/15 bg-[#141218]'
+                    }`}
+                  >
+                    <span className="font-mono text-[9.5px] font-bold text-[#F0CC66] mr-2">{ln.host}:</span>
+                    <span className="opacity-90">{ln.text}</span>
+                  </div>
+                ))}
+              </div>
+            ) : studioMode === 'table' ? (
+              <div className="space-y-2 max-h-56 overflow-y-auto">
+                <div className="flex items-center justify-between font-mono text-[10px]">
+                  <button
+                    type="button"
+                    onClick={() => setTableSortAsc((s) => !s)}
+                    className="px-2 py-0.5 border border-current/30 uppercase"
+                  >
+                    SORT CONCEPT {tableSortAsc ? '▲ A-Z' : '▼ Z-A'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const csv = ['"Concept","Grounded Takeaway","Source"', ...sortedTableRows.map((r) => `"${r.concept.replace(/"/g, '""')}","${r.evidence.replace(/"/g, '""')}","${r.source.replace(/"/g, '""')}"`)].join('\n');
+                      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+                      const a = document.createElement('a'); a.href = url; a.download = `${activeArtifact.title.replace(/\W+/g, '_')}.csv`; a.click(); URL.revokeObjectURL(url);
+                    }}
+                    className="px-2 py-0.5 border border-[#6FE0A4]/60 text-[#6FE0A4] uppercase"
+                  >
+                    EXPORT .CSV
+                  </button>
+                </div>
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-current/25 font-mono text-[9.5px] uppercase opacity-75">
+                      <th className="py-1 pr-2">CONCEPT / CLAIM</th>
+                      <th className="py-1 pr-2">EVIDENCE</th>
+                      <th className="py-1">SOURCE</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {sortedTableRows.map((r) => (
+                      <tr key={r.idx} className="border-b border-current/10 align-top">
+                        <td className="py-1.5 pr-2 font-semibold">{r.concept}</td>
+                        <td className="py-1.5 pr-2 opacity-85">{r.evidence}</td>
+                        <td className="py-1.5 font-mono text-[10px] opacity-70">{r.source}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : activeArtifact.type === 'FLASHCARDS' && filteredCards.length > 0 ? (() => {
               const card = filteredCards[cardIdx % filteredCards.length];
               const smKey = `${activeArtifact.id}:${card.id}`;
               const rate = (r: 'again' | 'hard' | 'good' | 'easy') => {

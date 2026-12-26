@@ -1,0 +1,9823 @@
+{
+ "slug": "tns",
+ "dataset_key": "848f7570-f762-11e1-a439-00145eb45e9a",
+ "title": "Vascular plant specimens of National Museum of Nature and Science (TNS)",
+ "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+ "doi": "10.15468/6rld6e",
+ "citation": "Ebihara A (2026). Vascular plant specimens of National Museum of Nature and Science (TNS). National Museum of Nature and Science, Japan. Occurrence dataset https://doi.org/10.15468/6rld6e accessed via GBIF.org on 2026-12-18.",
+ "homepage": "https://db.kahaku.go.jp/webmuseum_en/",
+ "type": "OCCURRENCE",
+ "tier": "json",
+ "occurrence_count": 556461,
+ "species_facet_total_distinct": 1000,
+ "species_facet_limit_note": "GBIF facet capped at 1000 distinct species; top-species list is by occurrence count",
+ "top_species": [
+  {
+   "name": "Zostera marina L.",
+   "key": "2863967",
+   "count": 4837
+  },
+  {
+   "name": "Athyrium vidalii (Franch. & Sav.) Nakai",
+   "key": "7289194",
+   "count": 4513
+  },
+  {
+   "name": "Cyrtomium fortunei J.Sm.",
+   "key": "2650827",
+   "count": 4069
+  },
+  {
+   "name": "Leptogramma mollissima (Fisch. ex Kunze) Ching",
+   "key": "7321222",
+   "count": 3774
+  },
+  {
+   "name": "Dryopteris erythrosora (D.C.Eaton) Kuntze",
+   "key": "7157952",
+   "count": 3506
+  },
+  {
+   "name": "Spicantopsis niponica (Kunze) Nakai",
+   "key": "4078653",
+   "count": 3504
+  },
+  {
+   "name": "Pteridium aquilinum (L.) Kuhn",
+   "key": "5275012",
+   "count": 3469
+  },
+  {
+   "name": "Deparia pycnosora (Christ) M.Kato",
+   "key": "7125851",
+   "count": 3466
+  },
+  {
+   "name": "Huperzia serrata (Thunb.) Trevis.",
+   "key": "2688470",
+   "count": 3463
+  },
+  {
+   "name": "Equisetum arvense L.",
+   "key": "7924597",
+   "count": 3412
+  },
+  {
+   "name": "Polystichum polyblepharon (Roem. ex Kunze) C.Presl",
+   "key": "7158449",
+   "count": 3324
+  },
+  {
+   "name": "Athyrium yokoscense (Franch. & Sav.) Christ",
+   "key": "5644228",
+   "count": 3280
+  },
+  {
+   "name": "Osmunda japonica Thunb.",
+   "key": "3645928",
+   "count": 3275
+  },
+  {
+   "name": "Asplenium incisum Thunb.",
+   "key": "7751805",
+   "count": 2898
+  },
+  {
+   "name": "Sitobolium hirsutum (Sw.) L.A.Triana & Sundue",
+   "key": "12243617",
+   "count": 2847
+  },
+  {
+   "name": "Anisocampium niponicum (Mett.) Yea C.Liu, W.L.Chiou & M.Kato",
+   "key": "8241853",
+   "count": 2724
+  },
+  {
+   "name": "Arachniodes miqueliana (Maxim. ex Franch. & Sav.) Ohwi",
+   "key": "4039940",
+   "count": 2655
+  },
+  {
+   "name": "Dryopteris uniformis (Makino) Makino",
+   "key": "7319140",
+   "count": 2616
+  },
+  {
+   "name": "Coniogramme intermedia Hieron.",
+   "key": "7335657",
+   "count": 2616
+  },
+  {
+   "name": "Odontosoria chinensis (L.) J.Sm.",
+   "key": "2650747",
+   "count": 2615
+  },
+  {
+   "name": "Adiantum pedatum L.",
+   "key": "2651832",
+   "count": 2533
+  },
+  {
+   "name": "Arachniodes standishii (T.Moore) Ohwi",
+   "key": "4039547",
+   "count": 2477
+  },
+  {
+   "name": "Diplopterygium glaucum (Thunb. ex Houtt.) Nakai",
+   "key": "2651567",
+   "count": 2476
+  },
+  {
+   "name": "Microlepia marginata (Houtt.) C.Chr.",
+   "key": "7265907",
+   "count": 2474
+  },
+  {
+   "name": "Deparia japonica (Thunb.) M.Kato",
+   "key": "2650993",
+   "count": 2421
+  },
+  {
+   "name": "Pentarhizidium orientale (Hook.) Hayata",
+   "key": "4015085",
+   "count": 2411
+  },
+  {
+   "name": "Dryopteris bissetiana (Baker) C.Chr.",
+   "key": "5656035",
+   "count": 2329
+  },
+  {
+   "name": "Pteris cretica L.",
+   "key": "5275404",
+   "count": 2323
+  },
+  {
+   "name": "Polystichum ovatopaleaceum (Kodama) Sa.Kurata",
+   "key": "4045417",
+   "count": 2313
+  },
+  {
+   "name": "Metathelypteris laxa (Franch. & Sav.) Ching",
+   "key": "4083135",
+   "count": 2306
+  },
+  {
+   "name": "Dryopteris lacera (Thunb.) Kuntze",
+   "key": "5655818",
+   "count": 2285
+  },
+  {
+   "name": "Polystichum tripteron (Kunze) C.Presl",
+   "key": "4043794",
+   "count": 2211
+  },
+  {
+   "name": "Selliguea hastata (Thunb.) Fraser-Jenk.",
+   "key": "7553311",
+   "count": 2200
+  },
+  {
+   "name": "Christella acuminata (Houtt.) Holttum",
+   "key": "9627346",
+   "count": 2171
+  },
+  {
+   "name": "Lygodium japonicum (Thunb.) Sw.",
+   "key": "2650436",
+   "count": 2159
+  },
+  {
+   "name": "Phegopteris decursive-pinnata (H.C.Hall) Fée",
+   "key": "8198582",
+   "count": 2080
+  },
+  {
+   "name": "Dicranopteris linearis (Burm.fil.) Underw.",
+   "key": "5275373",
+   "count": 2056
+  },
+  {
+   "name": "Coniogramme japonica (Thunb.) Diels",
+   "key": "8391312",
+   "count": 2043
+  },
+  {
+   "name": "Dryopteris crassirhizoma Nakai",
+   "key": "7319342",
+   "count": 2026
+  },
+  {
+   "name": "Dryopteris immixta Ching",
+   "key": "5656418",
+   "count": 1997
+  },
+  {
+   "name": "Diplazium squamigerum (Mett.) Matsum.",
+   "key": "8343340",
+   "count": 1969
+  },
+  {
+   "name": "Pteris multifida Poir.",
+   "key": "5275415",
+   "count": 1950
+  },
+  {
+   "name": "Onychium japonicum (Thunb.) Kunze",
+   "key": "7335697",
+   "count": 1947
+  },
+  {
+   "name": "Lycopodium japonicum Thunb.",
+   "key": "7286549",
+   "count": 1939
+  },
+  {
+   "name": "Lepisorus microphyllus (C.Presl)",
+   "key": "11208838",
+   "count": 1930
+  },
+  {
+   "name": "Macrothelypteris oligophlebia (Baker) Ching",
+   "key": "4081120",
+   "count": 1913
+  },
+  {
+   "name": "Polystichum retrosopaleaceum (Kodama) Tagawa",
+   "key": "7675696",
+   "count": 1909
+  },
+  {
+   "name": "Cornopteris decurrentialata (Hook.) Nakai",
+   "key": "7885195",
+   "count": 1822
+  },
+  {
+   "name": "Polystichum tagawanum Sa.Kurata",
+   "key": "4044068",
+   "count": 1819
+  },
+  {
+   "name": "Cyrtomium falcatum (L.fil.) C.Presl",
+   "key": "2650829",
+   "count": 1768
+  },
+  {
+   "name": "Matteuccia struthiopteris (L.) Tod.",
+   "key": "2650999",
+   "count": 1718
+  },
+  {
+   "name": "Athyrium deltoidofrons Makino",
+   "key": "7289141",
+   "count": 1688
+  },
+  {
+   "name": "Plagiogyria japonica Nakai",
+   "key": "7141749",
+   "count": 1675
+  },
+  {
+   "name": "Thelypteris palustris Schott",
+   "key": "5275316",
+   "count": 1664
+  },
+  {
+   "name": "Deparia conilii (Franch. & Sav.) M.Kato",
+   "key": "7289158",
+   "count": 1659
+  },
+  {
+   "name": "Athyrium clivicola Tagawa",
+   "key": "7289218",
+   "count": 1649
+  },
+  {
+   "name": "Hypolepis punctata (Thunb. ex Murray) Mett.",
+   "key": "5275021",
+   "count": 1632
+  },
+  {
+   "name": "Lepisorus thunbergianus (Kaulf.) Ching",
+   "key": "2650524",
+   "count": 1627
+  },
+  {
+   "name": "Sitobolium wilfordii (T.Moore) L.A.Triana & Sundue",
+   "key": "12255459",
+   "count": 1623
+  },
+  {
+   "name": "Dryopteris nipponensis Koidz.",
+   "key": "5653777",
+   "count": 1621
+  },
+  {
+   "name": "Cyrtomium laetevirens (Hiyama) Nakaike",
+   "key": "4038992",
+   "count": 1616
+  },
+  {
+   "name": "Dryopteris sabaei (Franch. & Sav.) C.Chr.",
+   "key": "5655797",
+   "count": 1598
+  },
+  {
+   "name": "Athyrium wardii (Hook.) Makino",
+   "key": "7289183",
+   "count": 1585
+  },
+  {
+   "name": "Dryopteris hondoensis Koidz.",
+   "key": "5656584",
+   "count": 1571
+  },
+  {
+   "name": "Coryphopteris japonica (Baker) L.J.He & X.C.Zhang",
+   "key": "7486180",
+   "count": 1540
+  },
+  {
+   "name": "Hymenophyllum barbatum (Bosch) Baker",
+   "key": "8222617",
+   "count": 1526
+  },
+  {
+   "name": "Polystichum pseudomakinoi Tagawa",
+   "key": "7319608",
+   "count": 1496
+  },
+  {
+   "name": "Arachniodes cornu-cervi (D.Don) Fraser-Jenk.",
+   "key": "8134433",
+   "count": 1493
+  },
+  {
+   "name": "Cirsium nipponicum (Maxim.) Makino",
+   "key": "3113139",
+   "count": 1486
+  },
+  {
+   "name": "Dryopteris chinensis (Baker) Koidz.",
+   "key": "5655190",
+   "count": 1436
+  },
+  {
+   "name": "Dryopteris fuscipes C.Chr.",
+   "key": "7319844",
+   "count": 1383
+  },
+  {
+   "name": "Osmundastrum cinnamomeum (L.) C.Presl",
+   "key": "7319895",
+   "count": 1383
+  },
+  {
+   "name": "Plagiogyria euphlebia (Kunze) Mett.",
+   "key": "4160675",
+   "count": 1368
+  },
+  {
+   "name": "Dryopteris monticola (Makino) C.Chr.",
+   "key": "5654221",
+   "count": 1366
+  },
+  {
+   "name": "Woodsia polystichoides D.C.Eaton",
+   "key": "7646574",
+   "count": 1364
+  },
+  {
+   "name": "Polystichum longifrons Sa.Kurata",
+   "key": "4046542",
+   "count": 1361
+  },
+  {
+   "name": "Woodwardia orientalis (Sw.) Sw.",
+   "key": "5665860",
+   "count": 1361
+  },
+  {
+   "name": "Arachniodes simplicior (Makino) Ohwi",
+   "key": "2650954",
+   "count": 1342
+  },
+  {
+   "name": "Pteris semipinnata L.",
+   "key": "5613834",
+   "count": 1329
+  },
+  {
+   "name": "Pteris terminalis Wall. ex J.Agardh",
+   "key": "11026022",
+   "count": 1322
+  },
+  {
+   "name": "Athyrium otophorum (Miq.) Koidz.",
+   "key": "5644054",
+   "count": 1313
+  },
+  {
+   "name": "Leptochilus ellipticus (Thunb.) Noot.",
+   "key": "5646838",
+   "count": 1308
+  },
+  {
+   "name": "Diplazium wichurae (Mett.) Diels",
+   "key": "4014990",
+   "count": 1285
+  },
+  {
+   "name": "Dryopteris sacrosancta Koidz.",
+   "key": "5655789",
+   "count": 1282
+  },
+  {
+   "name": "Sceptridium ternatum (Thunb.) Lyon",
+   "key": "8047746",
+   "count": 1276
+  },
+  {
+   "name": "Deparia lancea (Thunb.) Fraser-Jenk.",
+   "key": "8582197",
+   "count": 1256
+  },
+  {
+   "name": "Onoclea sensibilis L.",
+   "key": "2650903",
+   "count": 1228
+  },
+  {
+   "name": "Arachniodes chinensis (Rosenst.) Ching",
+   "key": "7319214",
+   "count": 1224
+  },
+  {
+   "name": "Deparia okuboana (Makino) M.Kato",
+   "key": "4016373",
+   "count": 1221
+  },
+  {
+   "name": "Deparia petersenii (Kunze) M.Kato",
+   "key": "7125872",
+   "count": 1219
+  },
+  {
+   "name": "Asplenium anogrammoides Christ",
+   "key": "4257346",
+   "count": 1210
+  },
+  {
+   "name": "Arachniodes rhomboidea (Schott) Ching",
+   "key": "4039692",
+   "count": 1186
+  },
+  {
+   "name": "Selaginella involvens (Sw.) Spring",
+   "key": "4940372",
+   "count": 1186
+  },
+  {
+   "name": "Arachniodes mutica (Franch. & Sav.) Ohwi",
+   "key": "4039922",
+   "count": 1185
+  },
+  {
+   "name": "Crepidomanes latealatum (Bosch) Copel.",
+   "key": "3608450",
+   "count": 1181
+  },
+  {
+   "name": "Crepidomanes parvulum (Poir.) Nivart, Senterre & Dubuisson",
+   "key": "11388196",
+   "count": 1170
+  },
+  {
+   "name": "Sceptridium japonicum (Prantl) Lyon",
+   "key": "7625613",
+   "count": 1162
+  },
+  {
+   "name": "Sitobolium zeylanicum (Sw.) L.A.Triana & Sundue",
+   "key": "12231571",
+   "count": 1158
+  },
+  {
+   "name": "Arachniodes carvifolia (Kunze) Ching",
+   "key": "2650952",
+   "count": 1155
+  },
+  {
+   "name": "Diplazium hachijoense Nakai",
+   "key": "4015152",
+   "count": 1145
+  },
+  {
+   "name": "Lepisorus ensatus (Thunb.) C.F.Zhao, R.Wei & X.C.Zhang",
+   "key": "11136476",
+   "count": 1132
+  },
+  {
+   "name": "Pyrrosia lingua (Thunb.) Farw.",
+   "key": "7290072",
+   "count": 1120
+  },
+  {
+   "name": "Phegopteris connectilis (Michx.) Watt",
+   "key": "2651330",
+   "count": 1101
+  },
+  {
+   "name": "Polystichum craspedosorum (Maxim.) Diels",
+   "key": "4039785",
+   "count": 1084
+  },
+  {
+   "name": "Dryopteris expansa (C.Presl) Fraser-Jenk. & Jermy",
+   "key": "5275102",
+   "count": 1075
+  },
+  {
+   "name": "Dryopteris sparsa (D.Don) Kuntze",
+   "key": "5654886",
+   "count": 1066
+  },
+  {
+   "name": "Calamagrostis longiseta Hack.",
+   "key": "4106645",
+   "count": 1064
+  },
+  {
+   "name": "Macrothelypteris viridifrons (Tagawa) Ching",
+   "key": "4080901",
+   "count": 1063
+  },
+  {
+   "name": "Selaginella remotifolia Spring",
+   "key": "5836531",
+   "count": 1063
+  },
+  {
+   "name": "Cornopteris crenulatoserrulata (Makino) Nakai",
+   "key": "7228804",
+   "count": 1063
+  },
+  {
+   "name": "Asplenium laciniatum D.Don",
+   "key": "7310817",
+   "count": 1063
+  },
+  {
+   "name": "Amauropelta angustifrons (Miq.) Y.H.Chang",
+   "key": "11099069",
+   "count": 1058
+  },
+  {
+   "name": "Asplenium scolopendrium L.",
+   "key": "2650669",
+   "count": 1026
+  },
+  {
+   "name": "Hymenophyllum polyanthos (Sw.) Sw.",
+   "key": "8051570",
+   "count": 1015
+  },
+  {
+   "name": "Physematium manchuriense (Hook.) Nakai",
+   "key": "5643581",
+   "count": 1012
+  },
+  {
+   "name": "Dryopteris championii (Benth.) C.Chr. ex Ching",
+   "key": "8178534",
+   "count": 1012
+  },
+  {
+   "name": "Microlepia strigosa (Thunb.) C.Presl",
+   "key": "2650725",
+   "count": 1007
+  },
+  {
+   "name": "Davallia bullata Wall. ex Hook.",
+   "key": "7756434",
+   "count": 1004
+  },
+  {
+   "name": "Lepisorus onoei (Franch. & Sav.) Ching",
+   "key": "4024990",
+   "count": 1002
+  },
+  {
+   "name": "Vandenboschia ×stenosiphon (Christ) Copel.",
+   "key": "3606857",
+   "count": 993
+  },
+  {
+   "name": "Dryopteris polylepis (Franch. & Sav.) C.Chr.",
+   "key": "5657159",
+   "count": 990
+  },
+  {
+   "name": "Adiantum monochlamys D.C.Eaton",
+   "key": "7335414",
+   "count": 986
+  },
+  {
+   "name": "Haplopteris flexuosa (Fée) E.H.Crane",
+   "key": "4047669",
+   "count": 976
+  },
+  {
+   "name": "Dryopteris atrata (Wall) Ching",
+   "key": "5656424",
+   "count": 945
+  },
+  {
+   "name": "Amauropelta glanduligera (Kunze) Y.H.Chang",
+   "key": "10951389",
+   "count": 929
+  },
+  {
+   "name": "Deparia dimorphophylla (Koidz.) M.Kato",
+   "key": "7289155",
+   "count": 925
+  },
+  {
+   "name": "Dryopteris dickinsii (Franch. & Sav.) C.Chr.",
+   "key": "7319234",
+   "count": 923
+  },
+  {
+   "name": "Pteris parkeri J.J.Parker",
+   "key": "8521522",
+   "count": 919
+  },
+  {
+   "name": "Lepisorus nigripes T.Fujiw. & Seriz.",
+   "key": "10693035",
+   "count": 898
+  },
+  {
+   "name": "Botrypus virginianus (L.) Michx.",
+   "key": "7851429",
+   "count": 864
+  },
+  {
+   "name": "Rhachidosorus mesosorus (Makino) Ching",
+   "key": "4017428",
+   "count": 858
+  },
+  {
+   "name": "Selaginella heterostachys Baker",
+   "key": "5836557",
+   "count": 852
+  },
+  {
+   "name": "Polypodium fauriei Christ",
+   "key": "7900563",
+   "count": 842
+  },
+  {
+   "name": "Asplenium quadrivalens (D.E.Mey.) Landolt",
+   "key": "7650426",
+   "count": 838
+  },
+  {
+   "name": "Pyrrosia linearifolia (Hook.) Ching",
+   "key": "5648099",
+   "count": 837
+  },
+  {
+   "name": "Athyrium monomachii (Kom.) Kom.",
+   "key": "8102785",
+   "count": 828
+  },
+  {
+   "name": "Pseudocyclosorus esquirolii (C.Chr.) Ching",
+   "key": "4082435",
+   "count": 819
+  },
+  {
+   "name": "Dendrolycopodium obscurum (L.) A.Haines",
+   "key": "3991468",
+   "count": 818
+  },
+  {
+   "name": "Palhinhaea cernua (L.) Vasc. & Franco",
+   "key": "6385660",
+   "count": 816
+  },
+  {
+   "name": "Plagiogyria matsumureana (Makino) Makino",
+   "key": "4160727",
+   "count": 803
+  },
+  {
+   "name": "Polystichum braunii (Spenn.) Fée",
+   "key": "2651092",
+   "count": 773
+  },
+  {
+   "name": "Asplenium ruprechtii Sa.Kurata",
+   "key": "4257617",
+   "count": 757
+  },
+  {
+   "name": "Aster microcephalus (Miq.) Franch. & Sav.",
+   "key": "6063614",
+   "count": 755
+  },
+  {
+   "name": "Polystichum fibrillosopaleaceum (Kodama) I.Tagawa, 1949",
+   "key": "7678795",
+   "count": 734
+  },
+  {
+   "name": "Polystichum luctuosum (Kunze) T.Moore",
+   "key": "4046493",
+   "count": 733
+  },
+  {
+   "name": "Selaginella tamariscina (P.Beauv.) Spring",
+   "key": "4940390",
+   "count": 733
+  },
+  {
+   "name": "Aconitum japonicum Thunb.",
+   "key": "7462730",
+   "count": 724
+  },
+  {
+   "name": "Spicantopsis amabilis Nakai",
+   "key": "4079362",
+   "count": 721
+  },
+  {
+   "name": "Dryopteris saxifraga H.Itô",
+   "key": "5655512",
+   "count": 721
+  },
+  {
+   "name": "Plagiogyria adnata (Blume) Bedd.",
+   "key": "4160742",
+   "count": 713
+  },
+  {
+   "name": "Lindera umbellata Thunb.",
+   "key": "7304416",
+   "count": 707
+  },
+  {
+   "name": "Cyrtomium devexiscapulae (Koidz.) Ching",
+   "key": "4039250",
+   "count": 704
+  },
+  {
+   "name": "Dryopteris maximowicziana (Miq.) C.Chr.",
+   "key": "5654738",
+   "count": 699
+  },
+  {
+   "name": "Asplenium wrightii D.C.Eaton ex Hook.",
+   "key": "7758614",
+   "count": 698
+  },
+  {
+   "name": "Vandenboschia ×quelpaertensis (Nakai) Ebihara",
+   "key": "8063054",
+   "count": 683
+  },
+  {
+   "name": "Lepisorus distans (Makino) Ching",
+   "key": "4025613",
+   "count": 681
+  },
+  {
+   "name": "Polystichum makinoi (Tagawa) Tagawa",
+   "key": "7319769",
+   "count": 672
+  },
+  {
+   "name": "Athyrium melanolepis (Franch. & Sav.) Christ",
+   "key": "5644496",
+   "count": 632
+  },
+  {
+   "name": "Acystopteris japonica (Luerss.) Nakai",
+   "key": "4015561",
+   "count": 627
+  },
+  {
+   "name": "Diplazium nipponicum Tagawa",
+   "key": "8045896",
+   "count": 619
+  },
+  {
+   "name": "Asplenium wilfordii Mett. ex Kuhn",
+   "key": "7310859",
+   "count": 614
+  },
+  {
+   "name": "Dryopteris commixta Tagawa",
+   "key": "5654901",
+   "count": 606
+  },
+  {
+   "name": "Acer pictum Thunb.",
+   "key": "7262911",
+   "count": 602
+  },
+  {
+   "name": "Loxogramme cuspidata (Zenker) M.G.Price",
+   "key": "4028683",
+   "count": 601
+  },
+  {
+   "name": "Dryopteris tokyoensis (Matsum.) C.Chr.",
+   "key": "5653708",
+   "count": 596
+  },
+  {
+   "name": "Cyrtomium macrophyllum (Makino) Tagawa",
+   "key": "7319090",
+   "count": 596
+  },
+  {
+   "name": "Asplenium ritoense Hayata",
+   "key": "4257845",
+   "count": 595
+  },
+  {
+   "name": "Stachyurus praecox Siebold & Zucc.",
+   "key": "7303926",
+   "count": 593
+  },
+  {
+   "name": "Rhododendron kaempferi Planch.",
+   "key": "7135965",
+   "count": 591
+  },
+  {
+   "name": "Loxogramme salicifolia (Makino) Makino",
+   "key": "7290245",
+   "count": 585
+  },
+  {
+   "name": "Hydrangea serrata (Thunb.) Ser.",
+   "key": "7319016",
+   "count": 583
+  },
+  {
+   "name": "Lepisorus superficialis (Blume) C.F.Zhao, R.Wei & X.C.Zhang",
+   "key": "11113273",
+   "count": 582
+  },
+  {
+   "name": "Pteris fauriei Hieron.",
+   "key": "11253557",
+   "count": 579
+  },
+  {
+   "name": "Schizocodon soldanelloides Siebold & Zucc.",
+   "key": "7309933",
+   "count": 578
+  },
+  {
+   "name": "Equisetum ramosissimum Desf.",
+   "key": "2687940",
+   "count": 571
+  },
+  {
+   "name": "Oreopteris quelpartensis (Christ) Holub",
+   "key": "7511004",
+   "count": 569
+  },
+  {
+   "name": "Diabelia spathulata (Siebold & Zucc.) Landrein",
+   "key": "8421561",
+   "count": 565
+  },
+  {
+   "name": "Diplazium mettenianum (Miq.) C.Chr.",
+   "key": "4016177",
+   "count": 553
+  },
+  {
+   "name": "Woodwardia japonica (L.fil.) Sm.",
+   "key": "5665885",
+   "count": 552
+  },
+  {
+   "name": "Hamamelis japonica Siebold & Zucc.",
+   "key": "7329039",
+   "count": 548
+  },
+  {
+   "name": "Ctenitis subglandulosa (Hance) Ching",
+   "key": "4040546",
+   "count": 539
+  },
+  {
+   "name": "Dryopteris varia (L.) Kuntze",
+   "key": "5653274",
+   "count": 539
+  },
+  {
+   "name": "Lindsaea chienii Ching",
+   "key": "7265913",
+   "count": 530
+  },
+  {
+   "name": "Anisocampium sheareri (Baker) Ching",
+   "key": "7800235",
+   "count": 527
+  },
+  {
+   "name": "Microlepia ×bipinnata (Makino) Shimura",
+   "key": "3605278",
+   "count": 526
+  },
+  {
+   "name": "Sceptridium robustum (Rupr.) Lyon",
+   "key": "8218114",
+   "count": 526
+  },
+  {
+   "name": "Monachosorum maximowiczii (Baker) Hayata",
+   "key": "3747258",
+   "count": 520
+  },
+  {
+   "name": "Pteris wallichiana J.Agardh",
+   "key": "7310164",
+   "count": 514
+  },
+  {
+   "name": "Hypericum erectum Thunb.",
+   "key": "7330122",
+   "count": 514
+  },
+  {
+   "name": "Pleurosoriopsis makinoi (Maxim.) Fomin",
+   "key": "3682046",
+   "count": 512
+  },
+  {
+   "name": "Angiopteris lygodiifolia Rosenst.",
+   "key": "5615707",
+   "count": 509
+  },
+  {
+   "name": "Diplazium virescens Kunze",
+   "key": "7289007",
+   "count": 508
+  },
+  {
+   "name": "Monachosorum nipponicum Makino",
+   "key": "3747244",
+   "count": 499
+  },
+  {
+   "name": "Astilbe thunbergii (Siebold & Zucc.) Miq.",
+   "key": "7339496",
+   "count": 498
+  },
+  {
+   "name": "Clerodendrum trichotomum Thunb.",
+   "key": "2925366",
+   "count": 492
+  },
+  {
+   "name": "Deutzia crenata Siebold & Zucc.",
+   "key": "2985963",
+   "count": 490
+  },
+  {
+   "name": "Diplazium ×takamiyae Fraser-Jenk.",
+   "key": "7959696",
+   "count": 488
+  },
+  {
+   "name": "Cirsium japonicum Fisch. ex DC.",
+   "key": "3112887",
+   "count": 484
+  },
+  {
+   "name": "Deparia pterorachis (Christ) M.Kato",
+   "key": "4016218",
+   "count": 483
+  },
+  {
+   "name": "Epilobium amurense Hausskn.",
+   "key": "7322881",
+   "count": 471
+  },
+  {
+   "name": "Hymenophyllum badium Hook. & Grev.",
+   "key": "8265032",
+   "count": 470
+  },
+  {
+   "name": "Diplazium chinense (Baker) C.Chr.",
+   "key": "4017141",
+   "count": 469
+  },
+  {
+   "name": "Dryopteris ×mituii Seriz.",
+   "key": "5654349",
+   "count": 467
+  },
+  {
+   "name": "Sahashia stricta (Underw.) Li Bing Zhang & Liang Zhang",
+   "key": "10883379",
+   "count": 461
+  },
+  {
+   "name": "Asplenium normale D.Don",
+   "key": "2650655",
+   "count": 461
+  },
+  {
+   "name": "Osmunda lancea Thunb.",
+   "key": "3645891",
+   "count": 461
+  },
+  {
+   "name": "Vandenboschia auriculata (Blume) Copel.",
+   "key": "3607289",
+   "count": 460
+  },
+  {
+   "name": "Goniophlebium niponicum (Mett.) Bedd.",
+   "key": "5733753",
+   "count": 456
+  },
+  {
+   "name": "Hymenasplenium hondoense (N.Murak. & Hatan.) Nakaike",
+   "key": "4258006",
+   "count": 453
+  },
+  {
+   "name": "Dryopteris erythrovaria K.Hori & N.Murak.",
+   "key": "9856937",
+   "count": 453
+  },
+  {
+   "name": "Ceratopteris thalictroides (L.) Brongn.",
+   "key": "2651586",
+   "count": 452
+  },
+  {
+   "name": "Asplenium tripteropus Nakai",
+   "key": "4256156",
+   "count": 445
+  },
+  {
+   "name": "Lepisorus annuifrons (Makino) Ching",
+   "key": "4025763",
+   "count": 431
+  },
+  {
+   "name": "Nephrolepis cordifolia (L.) C.Presl",
+   "key": "2650930",
+   "count": 423
+  },
+  {
+   "name": "Carex pisiformis Boott",
+   "key": "2724871",
+   "count": 416
+  },
+  {
+   "name": "Equisetum hyemale L.",
+   "key": "2687927",
+   "count": 415
+  },
+  {
+   "name": "Lepisorus buergerianus (Miq.) C.F.Zhao, R.Wei & X.C.Zhang",
+   "key": "11131846",
+   "count": 413
+  },
+  {
+   "name": "Arachniodes nipponica (Rosenst.) Ohwi",
+   "key": "4039862",
+   "count": 413
+  },
+  {
+   "name": "Dryopteris indusiata (Makino) Makino & Yamam.",
+   "key": "8141557",
+   "count": 411
+  },
+  {
+   "name": "Plenasium banksiifolium (C.Presl) C.Presl",
+   "key": "3645851",
+   "count": 410
+  },
+  {
+   "name": "Cornopteris christenseniana (Koidz.) Tagawa",
+   "key": "4015752",
+   "count": 406
+  },
+  {
+   "name": "Dryopteris caudipinna Nakai",
+   "key": "5655309",
+   "count": 401
+  },
+  {
+   "name": "Pteris oshimensis Hieron.",
+   "key": "7310214",
+   "count": 397
+  },
+  {
+   "name": "Loxogramme grammitoides (Baker) C.Chr.",
+   "key": "4028556",
+   "count": 396
+  },
+  {
+   "name": "Polystichum ×hokurikuense Sa.Kurata",
+   "key": "4047343",
+   "count": 395
+  },
+  {
+   "name": "Deparia unifurcata (Baker) M.Kato",
+   "key": "4016134",
+   "count": 394
+  },
+  {
+   "name": "Carex dolichostachya Hayata",
+   "key": "2722028",
+   "count": 392
+  },
+  {
+   "name": "Dryopteris decipiens (Hook.) Kuntze",
+   "key": "7319290",
+   "count": 391
+  },
+  {
+   "name": "Patrinia triloba Miq.",
+   "key": "7672941",
+   "count": 390
+  },
+  {
+   "name": "Thalictrum minus L.",
+   "key": "3033129",
+   "count": 385
+  },
+  {
+   "name": "Fagus crenata Blume",
+   "key": "2882300",
+   "count": 383
+  },
+  {
+   "name": "Hymenophyllum wrightii Bosch",
+   "key": "2651317",
+   "count": 379
+  },
+  {
+   "name": "Dryopteris sieboldii (T.Moore) Kuntze",
+   "key": "7319438",
+   "count": 378
+  },
+  {
+   "name": "Carpinus japonica Blume",
+   "key": "2875927",
+   "count": 376
+  },
+  {
+   "name": "Acer palmatum Thunb.",
+   "key": "3189882",
+   "count": 374
+  },
+  {
+   "name": "Dryopteris maximowiczii (Baker) Kuntze",
+   "key": "5654734",
+   "count": 371
+  },
+  {
+   "name": "Dryopteris kinkiensis Koidz. ex Tagawa",
+   "key": "5655939",
+   "count": 371
+  },
+  {
+   "name": "Polystichum lepidocaulon (Hook.) J.Sm.",
+   "key": "4046740",
+   "count": 370
+  },
+  {
+   "name": "Isodon umbrosus (Maxim.) H.Hara",
+   "key": "7308525",
+   "count": 370
+  },
+  {
+   "name": "Japonicalia delphiniifolia (Siebold & Zucc.) C.Ren & Q.E.Yang",
+   "key": "9246881",
+   "count": 369
+  },
+  {
+   "name": "Prunus incisa Thunb.",
+   "key": "3021955",
+   "count": 367
+  },
+  {
+   "name": "Prunus apetala (Siebold & Zucc.) Franch. & Sav.",
+   "key": "3022113",
+   "count": 363
+  },
+  {
+   "name": "Coryphopteris musashiensis (Hiyama) S.E.Fawc. & A.R.Sm.",
+   "key": "11482185",
+   "count": 362
+  },
+  {
+   "name": "Athyrium iseanum Rosenst.",
+   "key": "5644770",
+   "count": 362
+  },
+  {
+   "name": "Enkianthus campanulatus (Miq.) G.Nicholson",
+   "key": "7135609",
+   "count": 362
+  },
+  {
+   "name": "Lonicera gracilipes Miq.",
+   "key": "5598552",
+   "count": 359
+  },
+  {
+   "name": "Pyrrosia hastata (Thunb. ex Houtt.) Ching",
+   "key": "5648166",
+   "count": 358
+  },
+  {
+   "name": "Selaginella nipponica Franch. & Sav.",
+   "key": "7822515",
+   "count": 356
+  },
+  {
+   "name": "Deparia pseudoconilii (Seriz.) Seriz.",
+   "key": "7289114",
+   "count": 353
+  },
+  {
+   "name": "Aleuritopteris argentea (S.G.Gmel.) Fée",
+   "key": "7335766",
+   "count": 353
+  },
+  {
+   "name": "Cyrtomium yamamotoi Tagawa",
+   "key": "4047591",
+   "count": 352
+  },
+  {
+   "name": "Leptochilus ×shintenensis (Hayata) Nakaike",
+   "key": "7416714",
+   "count": 350
+  },
+  {
+   "name": "Dryopteris gymnosora (Makino) C.Chr.",
+   "key": "5657010",
+   "count": 348
+  },
+  {
+   "name": "Arisaema serratum (Thunb.) Schott",
+   "key": "2866950",
+   "count": 347
+  },
+  {
+   "name": "Cirsium microspicatum Nakai",
+   "key": "3113080",
+   "count": 347
+  },
+  {
+   "name": "Ranunculus japonicus Thunb.",
+   "key": "7851483",
+   "count": 347
+  },
+  {
+   "name": "Odontosoria biflora (Kaulf.) C.Chr.",
+   "key": "3606057",
+   "count": 342
+  },
+  {
+   "name": "Acer japonicum Thunb.",
+   "key": "3767816",
+   "count": 342
+  },
+  {
+   "name": "Elliottia paniculata (Siebold & Zucc.) Benth. & Hook.fil.",
+   "key": "7328332",
+   "count": 342
+  },
+  {
+   "name": "Chrysanthemum makinoi Matsum. & Nakai",
+   "key": "3091543",
+   "count": 334
+  },
+  {
+   "name": "Psilotum nudum (L.) P.Beauv.",
+   "key": "2688176",
+   "count": 332
+  },
+  {
+   "name": "Hymenasplenium murakami-hatanakae Nakaike",
+   "key": "4257991",
+   "count": 331
+  },
+  {
+   "name": "Cheiropleuria integrifolia (D.C.Eaton ex Hook.) M.Kato, Y.Yatabe, Sahashi & N.Murak.",
+   "key": "3718359",
+   "count": 330
+  },
+  {
+   "name": "Diplazium dilatatum Blume",
+   "key": "7289120",
+   "count": 330
+  },
+  {
+   "name": "Deutzia scabra Thunb.",
+   "key": "2985965",
+   "count": 327
+  },
+  {
+   "name": "Gentiana scabra Bunge",
+   "key": "7270205",
+   "count": 326
+  },
+  {
+   "name": "Carex leucochlora Bunge",
+   "key": "2723663",
+   "count": 324
+  },
+  {
+   "name": "Polystichum mayebarae Tagawa",
+   "key": "7957366",
+   "count": 323
+  },
+  {
+   "name": "Weigela hortensis (Siebold & Zucc.) K.Koch",
+   "key": "8413359",
+   "count": 322
+  },
+  {
+   "name": "Euphrasia insignis Wettst.",
+   "key": "3738330",
+   "count": 321
+  },
+  {
+   "name": "Adenophora nikoensis Franch. & Sav.",
+   "key": "5409562",
+   "count": 321
+  },
+  {
+   "name": "Prunus jamasakura (Makino) Nakai",
+   "key": "3020620",
+   "count": 318
+  },
+  {
+   "name": "Acer tschonoskii Maxim.",
+   "key": "7263004",
+   "count": 318
+  },
+  {
+   "name": "Vandenboschia kalamocarpa (Hayata) Ebihara",
+   "key": "7919250",
+   "count": 317
+  },
+  {
+   "name": "Prunus grayana Maxim.",
+   "key": "3021963",
+   "count": 315
+  },
+  {
+   "name": "Camellia japonica L.",
+   "key": "3189636",
+   "count": 315
+  },
+  {
+   "name": "Euphorbia sieboldiana C.Morren & Decne.",
+   "key": "3068983",
+   "count": 313
+  },
+  {
+   "name": "Ophioglossum petiolatum Hook.",
+   "key": "2650129",
+   "count": 312
+  },
+  {
+   "name": "Viola albida Palib.",
+   "key": "7296392",
+   "count": 311
+  },
+  {
+   "name": "Polystichum ×anceps Sa.Kurata",
+   "key": "4040894",
+   "count": 308
+  },
+  {
+   "name": "Lespedeza homoloba Nakai",
+   "key": "2955727",
+   "count": 305
+  },
+  {
+   "name": "Lindera praecox (Siebold & Zucc.) Blume",
+   "key": "7304475",
+   "count": 305
+  },
+  {
+   "name": "Huperzia miyoshiana (Makino) Ching",
+   "key": "2688461",
+   "count": 304
+  },
+  {
+   "name": "Cirsium suffultum (Maxim.) Matsum.",
+   "key": "4218804",
+   "count": 304
+  },
+  {
+   "name": "Leptochilus wrightii (Hook.) X.C.Zhang",
+   "key": "7870679",
+   "count": 304
+  },
+  {
+   "name": "Euptelea polyandra Siebold & Zucc.",
+   "key": "3915940",
+   "count": 301
+  },
+  {
+   "name": "Melampyrum laxum Miq.",
+   "key": "7331693",
+   "count": 301
+  },
+  {
+   "name": "Diphasiastrum complanatum (L.) Holub",
+   "key": "2688424",
+   "count": 300
+  },
+  {
+   "name": "Ophioglossum vulgatum L.",
+   "key": "2650133",
+   "count": 298
+  },
+  {
+   "name": "Luzula arcuata (Wahlenb.) Sw.",
+   "key": "2700785",
+   "count": 298
+  },
+  {
+   "name": "Asplenium prolongatum Hook.",
+   "key": "4256698",
+   "count": 298
+  },
+  {
+   "name": "Acer carpinifolium Siebold & Zucc.",
+   "key": "3768602",
+   "count": 297
+  },
+  {
+   "name": "Epilobium pyrricholophum Franch. & Sav.",
+   "key": "3667002",
+   "count": 295
+  },
+  {
+   "name": "Weigela decora (Nakai) Nakai",
+   "key": "7272600",
+   "count": 295
+  },
+  {
+   "name": "Polystichum ×miuranum Sa.Kurata",
+   "key": "4046183",
+   "count": 294
+  },
+  {
+   "name": "Cirsium bitchuense Nakai",
+   "key": "3112770",
+   "count": 291
+  },
+  {
+   "name": "Anaphalis margaritacea (L.) Benth.",
+   "key": "4926336",
+   "count": 291
+  },
+  {
+   "name": "Diplaziopsis cavaleriana (Christ) C.Chr.",
+   "key": "4015955",
+   "count": 290
+  },
+  {
+   "name": "Saussurea triptera Maxim.",
+   "key": "5404226",
+   "count": 290
+  },
+  {
+   "name": "Hydrangea hirta (Thunb.) Siebold",
+   "key": "3645074",
+   "count": 288
+  },
+  {
+   "name": "Spinulum annotinum (L.) A.Haines",
+   "key": "3992189",
+   "count": 288
+  },
+  {
+   "name": "Paris tetraphylla A.Gray",
+   "key": "5295869",
+   "count": 287
+  },
+  {
+   "name": "Geranium yesoense Franch. & Sav.",
+   "key": "2890448",
+   "count": 285
+  },
+  {
+   "name": "Corydalis pallida (Thunb.) Pers.",
+   "key": "7315212",
+   "count": 285
+  },
+  {
+   "name": "Clematis stans Siebold & Zucc.",
+   "key": "3928027",
+   "count": 284
+  },
+  {
+   "name": "Asplenium yoshinagae Makino",
+   "key": "7310823",
+   "count": 282
+  },
+  {
+   "name": "Acer rufinerve Siebold & Zucc.",
+   "key": "7263145",
+   "count": 281
+  },
+  {
+   "name": "Vaccinium hirtum Thunb.",
+   "key": "7328585",
+   "count": 281
+  },
+  {
+   "name": "Tofieldia coccinea Richardson",
+   "key": "2864343",
+   "count": 280
+  },
+  {
+   "name": "Lythrum salicaria L.",
+   "key": "3188736",
+   "count": 280
+  },
+  {
+   "name": "Chrysosplenium macrostemon Maxim. ex Franch. & Sav.",
+   "key": "5567370",
+   "count": 280
+  },
+  {
+   "name": "Cirsium austrohidakaense Kadota",
+   "key": "9351378",
+   "count": 279
+  },
+  {
+   "name": "Thalictrum aquilegiifolium L.",
+   "key": "6376340",
+   "count": 277
+  },
+  {
+   "name": "Leucothoe grayana Maxim.",
+   "key": "7328839",
+   "count": 276
+  },
+  {
+   "name": "Carpesium divaricatum Siebold & Zucc.",
+   "key": "3094854",
+   "count": 272
+  },
+  {
+   "name": "Athyrium pinetorum Tagawa",
+   "key": "5643899",
+   "count": 272
+  },
+  {
+   "name": "Scabiosa japonica Miq.",
+   "key": "7300977",
+   "count": 272
+  },
+  {
+   "name": "Woodwardia prolifera Hook. & Arn.",
+   "key": "5665857",
+   "count": 271
+  },
+  {
+   "name": "Lindsaea orbiculata (Lam.) Mett. ex Kuhn",
+   "key": "7966726",
+   "count": 271
+  },
+  {
+   "name": "Astilbe microphylla Knoll",
+   "key": "3754924",
+   "count": 269
+  },
+  {
+   "name": "Diphasiastrum nikoense (Franch. & Sav.) Holub",
+   "key": "3991187",
+   "count": 269
+  },
+  {
+   "name": "Calamagrostis nana Takeda",
+   "key": "4108521",
+   "count": 269
+  },
+  {
+   "name": "Adiantum capillus-veneris L.",
+   "key": "2651816",
+   "count": 268
+  },
+  {
+   "name": "Saussurea riederi Herder",
+   "key": "5404502",
+   "count": 268
+  },
+  {
+   "name": "Athyrium ×multifidum Rosenst.",
+   "key": "5644335",
+   "count": 268
+  },
+  {
+   "name": "Dryopteris shikokiana (Makino) C.Chr.",
+   "key": "5655133",
+   "count": 268
+  },
+  {
+   "name": "Cyrtomium caryotideum (Wall. ex Hook. & Grev.) C.Presl",
+   "key": "2650828",
+   "count": 267
+  },
+  {
+   "name": "Lespedeza bicolor Turcz.",
+   "key": "2955759",
+   "count": 267
+  },
+  {
+   "name": "Drosera rotundifolia L.",
+   "key": "3191030",
+   "count": 267
+  },
+  {
+   "name": "Hydrangea involucrata Siebold",
+   "key": "7319046",
+   "count": 267
+  },
+  {
+   "name": "Arachniodes assamica (Kuhn) Ohwi",
+   "key": "4040703",
+   "count": 266
+  },
+  {
+   "name": "Stegnogramma wilfordii (Hook.) Seriz.",
+   "key": "4083466",
+   "count": 266
+  },
+  {
+   "name": "Panax japonicus (T.Nees) C.A.Mey.",
+   "key": "5372238",
+   "count": 266
+  },
+  {
+   "name": "Schizocodon ilicifolius Maxim.",
+   "key": "7309927",
+   "count": 266
+  },
+  {
+   "name": "Hydrangea paniculata Siebold",
+   "key": "2985995",
+   "count": 265
+  },
+  {
+   "name": "Cassytha filiformis L.",
+   "key": "3033999",
+   "count": 265
+  },
+  {
+   "name": "Gymnocarpium jessoense (Koidz.) Koidz.",
+   "key": "2650848",
+   "count": 264
+  },
+  {
+   "name": "Athyrium kuratae Seriz.",
+   "key": "5644714",
+   "count": 264
+  },
+  {
+   "name": "Prunus leveilleana Koehne",
+   "key": "3021284",
+   "count": 263
+  },
+  {
+   "name": "Rhododendron dilatatum Miq.",
+   "key": "7327603",
+   "count": 262
+  },
+  {
+   "name": "Carex morrowii Boott",
+   "key": "2722515",
+   "count": 261
+  },
+  {
+   "name": "Athyrium distans (D.Don) T.Moore",
+   "key": "5644114",
+   "count": 261
+  },
+  {
+   "name": "Acer crataegifolium Siebold & Zucc.",
+   "key": "3768050",
+   "count": 260
+  },
+  {
+   "name": "Asplenium sarelii Hook.",
+   "key": "7310734",
+   "count": 260
+  },
+  {
+   "name": "Ruppia maritima L.",
+   "key": "2864004",
+   "count": 259
+  },
+  {
+   "name": "Tricyrtis affinis Makino",
+   "key": "2752080",
+   "count": 257
+  },
+  {
+   "name": "Rhododendron reticulatum D.Don ex G.Don",
+   "key": "7327850",
+   "count": 256
+  },
+  {
+   "name": "Hydrangea scandens (L.fil.) Ser.",
+   "key": "7319035",
+   "count": 254
+  },
+  {
+   "name": "Diabelia serrata (Siebold & Zucc.) Landrein",
+   "key": "7852181",
+   "count": 254
+  },
+  {
+   "name": "Athyrium oblitescens Sa.Kurata",
+   "key": "5644146",
+   "count": 252
+  },
+  {
+   "name": "Pieris japonica (Thunb.) D.Don ex G.Don",
+   "key": "2882631",
+   "count": 251
+  },
+  {
+   "name": "Persicaria longiseta (Bruijn) Kitag.",
+   "key": "4034537",
+   "count": 251
+  },
+  {
+   "name": "Eriocaulon miquelianum Körn.",
+   "key": "2690814",
+   "count": 250
+  },
+  {
+   "name": "Acer shirasawanum Koidz.",
+   "key": "7263086",
+   "count": 250
+  },
+  {
+   "name": "Sceptridium nipponicum (Makino) Holub",
+   "key": "7321462",
+   "count": 250
+  },
+  {
+   "name": "Aegopodium decumbens (Thunb.) Pimenov & Zakharova",
+   "key": "7737318",
+   "count": 250
+  },
+  {
+   "name": "Persicaria lapathifolia (L.) Delarbre",
+   "key": "7820611",
+   "count": 250
+  },
+  {
+   "name": "Carex kiotensis Franch. & Sav.",
+   "key": "2728382",
+   "count": 249
+  },
+  {
+   "name": "Viburnum phlebotrichum Siebold & Zucc.",
+   "key": "3856903",
+   "count": 249
+  },
+  {
+   "name": "Alsophila spinulosa (Wall. ex Hook.) R.M.Tryon",
+   "key": "5529644",
+   "count": 249
+  },
+  {
+   "name": "Lepisorus rufofuscus T.Fujiw.",
+   "key": "12201767",
+   "count": 248
+  },
+  {
+   "name": "Parasenecio adenostyloides (Franch. & Sav. ex Maxim.) H.Koyama",
+   "key": "3090530",
+   "count": 248
+  },
+  {
+   "name": "Enkianthus cernuus (Siebold & Zucc.) Benth. & Hook.fil. ex Makino",
+   "key": "4169875",
+   "count": 248
+  },
+  {
+   "name": "Deparia ×musashiensis (H.Ohba) Seriz.",
+   "key": "4016390",
+   "count": 247
+  },
+  {
+   "name": "Pteris ryukyuensis Tagawa",
+   "key": "5613918",
+   "count": 247
+  },
+  {
+   "name": "Alnus firma Siebold & Zucc.",
+   "key": "2876489",
+   "count": 246
+  },
+  {
+   "name": "Campanula microdonta Koidz.",
+   "key": "5410406",
+   "count": 246
+  },
+  {
+   "name": "Streptopus streptopoides (Ledeb.) Frye & Rigg",
+   "key": "2752755",
+   "count": 245
+  },
+  {
+   "name": "Selliguea veitchii (Baker) H.Ohashi & K.Ohashi",
+   "key": "8096346",
+   "count": 245
+  },
+  {
+   "name": "Asimitellaria pauciflora (Rosend.) R.A.Folk & Y.Okuyama",
+   "key": "11203205",
+   "count": 244
+  },
+  {
+   "name": "Amauropelta cystopteroides (D.C.Eaton) S.E.Fawc. & A.R.Sm.",
+   "key": "11626197",
+   "count": 244
+  },
+  {
+   "name": "Equisetum palustre L.",
+   "key": "2687932",
+   "count": 243
+  },
+  {
+   "name": "Dryopteris gymnophylla (Baker) C.Chr.",
+   "key": "5657023",
+   "count": 242
+  },
+  {
+   "name": "Gymnocarpium dryopteris (L.) Newman",
+   "key": "2650832",
+   "count": 241
+  },
+  {
+   "name": "Alnus sieboldiana Matsum.",
+   "key": "2876524",
+   "count": 241
+  },
+  {
+   "name": "Hydrangea alternifolia Siebold",
+   "key": "3645224",
+   "count": 240
+  },
+  {
+   "name": "Deutzia gracilis Siebold & Zucc.",
+   "key": "2985964",
+   "count": 239
+  },
+  {
+   "name": "Dryopteris sordidipes Tagawa",
+   "key": "5654897",
+   "count": 239
+  },
+  {
+   "name": "Cirsium shidokimontanum Kadota",
+   "key": "3113535",
+   "count": 238
+  },
+  {
+   "name": "Bolbitis subcordata (Copel.) Ching",
+   "key": "7288643",
+   "count": 238
+  },
+  {
+   "name": "Clematis terniflora DC.",
+   "key": "3033546",
+   "count": 237
+  },
+  {
+   "name": "Calamagrostis fauriei Hack.",
+   "key": "4120601",
+   "count": 237
+  },
+  {
+   "name": "Circaea mollis Siebold & Zucc.",
+   "key": "7322810",
+   "count": 237
+  },
+  {
+   "name": "Anthoxanthum japonicum (Maxim.) Hack. ex Matsum.",
+   "key": "4133811",
+   "count": 236
+  },
+  {
+   "name": "Clethra barbinervis Siebold & Zucc.",
+   "key": "3718199",
+   "count": 235
+  },
+  {
+   "name": "Polystichum igaense Tagawa",
+   "key": "4047275",
+   "count": 234
+  },
+  {
+   "name": "Salix japonica Thunb.",
+   "key": "5581587",
+   "count": 234
+  },
+  {
+   "name": "Parasenecio farfarifolius (Siebold & Zucc.) H.Koyama",
+   "key": "7338479",
+   "count": 234
+  },
+  {
+   "name": "Carex curvicollis Franch. & Sav.",
+   "key": "2722306",
+   "count": 233
+  },
+  {
+   "name": "Philadelphus satsumi Siebold ex Lindl. & Paxton",
+   "key": "7319049",
+   "count": 233
+  },
+  {
+   "name": "Cirsium sieboldii Miq.",
+   "key": "3112601",
+   "count": 232
+  },
+  {
+   "name": "Pertya scandens (Thunb.) Sch.Bip.",
+   "key": "3130279",
+   "count": 231
+  },
+  {
+   "name": "Deparia kiusiana (Koidz.) M.Kato",
+   "key": "4016518",
+   "count": 231
+  },
+  {
+   "name": "Rhododendron wadanum Makino",
+   "key": "4174080",
+   "count": 231
+  },
+  {
+   "name": "Lindera sericea (Siebold & Zucc.) Blume",
+   "key": "7304439",
+   "count": 231
+  },
+  {
+   "name": "Elliottia bracteata (Maxim.) Benth. & Hook.fil.",
+   "key": "7328335",
+   "count": 231
+  },
+  {
+   "name": "Acer micranthum Siebold & Zucc.",
+   "key": "3768257",
+   "count": 230
+  },
+  {
+   "name": "Saxifraga fortunei Hook.",
+   "key": "7339421",
+   "count": 230
+  },
+  {
+   "name": "Calamagrostis ×grandiseta Takeda",
+   "key": "4119874",
+   "count": 229
+  },
+  {
+   "name": "Rhododendron multiflorum (Maxim.) Craven",
+   "key": "7344852",
+   "count": 229
+  },
+  {
+   "name": "Dupontiopsis hayachinensis (Koidz.) Soreng, L.J.Gillespie & Koba",
+   "key": "9263666",
+   "count": 229
+  },
+  {
+   "name": "Circaea erubescens Franch. & Sav.",
+   "key": "3665426",
+   "count": 227
+  },
+  {
+   "name": "Ranunculus silerifolius H.Lév.",
+   "key": "7277264",
+   "count": 227
+  },
+  {
+   "name": "Veronicastrum japonicum (Nakai) T.Yamaz.",
+   "key": "7331536",
+   "count": 227
+  },
+  {
+   "name": "Carex stenostachys Franch. & Sav.",
+   "key": "2726287",
+   "count": 226
+  },
+  {
+   "name": "Trigonotis brevipes (Maxim.) Maxim.",
+   "key": "7294904",
+   "count": 226
+  },
+  {
+   "name": "Vallisneria natans (Lour.) H.Hara",
+   "key": "2865504",
+   "count": 225
+  },
+  {
+   "name": "Chrysosplenium grayanum Maxim.",
+   "key": "5567424",
+   "count": 225
+  },
+  {
+   "name": "Lepisorus tosaensis (Makino) H.Itô",
+   "key": "7289931",
+   "count": 224
+  },
+  {
+   "name": "Persicaria hydropiper (L.) Spach",
+   "key": "8323622",
+   "count": 224
+  },
+  {
+   "name": "Kalimeris pinnatifida (Maxim.) Kitam.",
+   "key": "3094070",
+   "count": 223
+  },
+  {
+   "name": "Osmolindsaea japonica (Baker) Lehtonen & Christenh.",
+   "key": "8169935",
+   "count": 223
+  },
+  {
+   "name": "Asplenium serratipinnae T.Fujiw. & Watano",
+   "key": "11154523",
+   "count": 222
+  },
+  {
+   "name": "Dryopteris ×watanabei Sa.Kurata",
+   "key": "5652880",
+   "count": 222
+  },
+  {
+   "name": "Struthiopteris castanea (Makino) Nakai",
+   "key": "5665828",
+   "count": 222
+  },
+  {
+   "name": "Weigela floribunda (Siebold & Zucc.) C.A.Mey.",
+   "key": "8011733",
+   "count": 222
+  },
+  {
+   "name": "Calamagrostis tashiroi Ohwi",
+   "key": "4107066",
+   "count": 221
+  },
+  {
+   "name": "Acer sieboldianum Miq.",
+   "key": "7263080",
+   "count": 221
+  },
+  {
+   "name": "Salvinia natans (L.) All.",
+   "key": "5274858",
+   "count": 220
+  },
+  {
+   "name": "Comanthosphace japonica (Miq.) S.Moore",
+   "key": "7946150",
+   "count": 220
+  },
+  {
+   "name": "Macrothelypteris torresiana (Gaudich.) Ching",
+   "key": "8846035",
+   "count": 220
+  },
+  {
+   "name": "Coryphopteris sylva-nipponica (Ebihara & Nakato) S.E.Fawc., A.R.Sm. & Ebihara",
+   "key": "11440927",
+   "count": 219
+  },
+  {
+   "name": "Rhododendron brachycarpum D.Don ex G.Don",
+   "key": "7135308",
+   "count": 218
+  },
+  {
+   "name": "Diplazium conterminum Christ",
+   "key": "4016896",
+   "count": 217
+  },
+  {
+   "name": "Aquilegia buergeriana Siebold & Zucc.",
+   "key": "7276657",
+   "count": 217
+  },
+  {
+   "name": "Diplazium doederleinii (Luerss.) Makino",
+   "key": "4016123",
+   "count": 216
+  },
+  {
+   "name": "Anemonastrum flaccidum (F.Schmidt) Mosyakin",
+   "key": "10305703",
+   "count": 215
+  },
+  {
+   "name": "Eriocaulon decemflorum Maxim.",
+   "key": "2690850",
+   "count": 214
+  },
+  {
+   "name": "Magnolia salicifolia (Siebold & Zucc.) Maxim.",
+   "key": "3153771",
+   "count": 214
+  },
+  {
+   "name": "Carpesium triste Maxim.",
+   "key": "3094832",
+   "count": 213
+  },
+  {
+   "name": "Clematis japonica Thunb.",
+   "key": "3931133",
+   "count": 213
+  },
+  {
+   "name": "Hymenophyllum oligosorum Makino",
+   "key": "3607499",
+   "count": 212
+  },
+  {
+   "name": "Saussurea nipponica Miq.",
+   "key": "5404333",
+   "count": 212
+  },
+  {
+   "name": "Gymnocarpium oyamense (Baker) Ching",
+   "key": "7289226",
+   "count": 212
+  },
+  {
+   "name": "Cyclosorus interruptus (Willd.) H.Itô",
+   "key": "7708168",
+   "count": 211
+  },
+  {
+   "name": "Filipendula multijuga Maxim.",
+   "key": "2987969",
+   "count": 209
+  },
+  {
+   "name": "Camellia sasanqua Thunb.",
+   "key": "3189637",
+   "count": 209
+  },
+  {
+   "name": "Christella parasitica (L.) H.Lév.",
+   "key": "4083193",
+   "count": 209
+  },
+  {
+   "name": "Carex doenitzii Boeckeler",
+   "key": "2722486",
+   "count": 208
+  },
+  {
+   "name": "Cirsium amplexifolium (Nakai) Kitam.",
+   "key": "3113701",
+   "count": 208
+  },
+  {
+   "name": "Ophioglossum thermale Kom.",
+   "key": "3659424",
+   "count": 208
+  },
+  {
+   "name": "Aconitum zigzag H.Lév. & Vaniot",
+   "key": "7278154",
+   "count": 208
+  },
+  {
+   "name": "Berchemia floribunda Wall. ex Brongn.",
+   "key": "3876453",
+   "count": 207
+  },
+  {
+   "name": "Selaginella doederleinii Hieron.",
+   "key": "7329850",
+   "count": 207
+  },
+  {
+   "name": "Selliguea engleri (Luerss.) Fraser-Jenk.",
+   "key": "7980013",
+   "count": 207
+  },
+  {
+   "name": "Calamagrostis matsumurae Maxim.",
+   "key": "4106315",
+   "count": 206
+  },
+  {
+   "name": "Viola brevistipulata (Fr. & Sav.) W.Becker",
+   "key": "7296519",
+   "count": 206
+  },
+  {
+   "name": "Rhynchotechum discolor (Maxim.) B.L.Burtt",
+   "key": "6365531",
+   "count": 205
+  },
+  {
+   "name": "Tricyrtis latifolia Maxim.",
+   "key": "2752139",
+   "count": 204
+  },
+  {
+   "name": "Hymenophyllum fumarioides Bory ex Willd.",
+   "key": "3606736",
+   "count": 204
+  },
+  {
+   "name": "Betula grossa Siebold & Zucc.",
+   "key": "5331797",
+   "count": 204
+  },
+  {
+   "name": "Crepidomanes schmidtianum (Zenker ex Taschner) K.Iwats.",
+   "key": "7315609",
+   "count": 204
+  },
+  {
+   "name": "Dryopteris cycadina (Franch. & Sav.) C.Chr.",
+   "key": "7319302",
+   "count": 204
+  },
+  {
+   "name": "Lespedeza cyrtobotrya Miq.",
+   "key": "2955621",
+   "count": 203
+  },
+  {
+   "name": "Draba sakuraii Makino",
+   "key": "3050258",
+   "count": 203
+  },
+  {
+   "name": "Cirsium kamtschaticum Ledeb. ex DC.",
+   "key": "3113059",
+   "count": 203
+  },
+  {
+   "name": "Nihon japonicum (Thunb.) A.Otero, Jim.Mejías, Valcárcel & P.Vargas",
+   "key": "10900853",
+   "count": 202
+  },
+  {
+   "name": "Salvia nipponica Miq.",
+   "key": "3894689",
+   "count": 202
+  },
+  {
+   "name": "Rosa onoei Makino",
+   "key": "3008270",
+   "count": 201
+  },
+  {
+   "name": "Chelonopsis moschata Miq.",
+   "key": "5608690",
+   "count": 201
+  },
+  {
+   "name": "Arachniodes ×kurosawae Shimura & Sa.Kurata",
+   "key": "4040100",
+   "count": 200
+  },
+  {
+   "name": "Pedicularis yezoensis Maxim.",
+   "key": "7366189",
+   "count": 200
+  },
+  {
+   "name": "Pedicularis chamissonis Steven",
+   "key": "3171680",
+   "count": 199
+  },
+  {
+   "name": "Micropolypodium okuboi (Yatabe) Hayata",
+   "key": "3752155",
+   "count": 199
+  },
+  {
+   "name": "Isoetes japonica A.Braun",
+   "key": "9162695",
+   "count": 199
+  },
+  {
+   "name": "Taraxacum platycarpum Dahlst.",
+   "key": "5393953",
+   "count": 198
+  },
+  {
+   "name": "Coniogramme ×fauriei Hieron.",
+   "key": "3748477",
+   "count": 197
+  },
+  {
+   "name": "Polystichum ×namegatae Sa.Kurata",
+   "key": "4045742",
+   "count": 197
+  },
+  {
+   "name": "Clematis apiifolia DC.",
+   "key": "6375119",
+   "count": 197
+  },
+  {
+   "name": "Selaginella shakotanensis (Franch. ex Takeda) Miyabe & Kudô",
+   "key": "8063831",
+   "count": 197
+  },
+  {
+   "name": "Circaea alpina L.",
+   "key": "3188797",
+   "count": 196
+  },
+  {
+   "name": "Isodon longitubus (Miq.) Kudô",
+   "key": "5608957",
+   "count": 196
+  },
+  {
+   "name": "Dryopteris subexaltata (Christ) C.Chr.",
+   "key": "5654491",
+   "count": 196
+  },
+  {
+   "name": "Selaginella helvetica (L.) Spring",
+   "key": "7452468",
+   "count": 196
+  },
+  {
+   "name": "Rhamnus japonica Maxim.",
+   "key": "3039482",
+   "count": 195
+  },
+  {
+   "name": "Nemosenecio nikoensis (Miq.) B.Nord.",
+   "key": "6063688",
+   "count": 195
+  },
+  {
+   "name": "Parasenecio maximowicziana (Nakai & F.Maek. ex H.Hara) H.Koyama",
+   "key": "3090377",
+   "count": 194
+  },
+  {
+   "name": "Silene miqueliana (Rohrb.) H.Ohashi & H.Nakai",
+   "key": "7267585",
+   "count": 194
+  },
+  {
+   "name": "Eriocaulon taquetii Lecomte",
+   "key": "2690936",
+   "count": 193
+  },
+  {
+   "name": "Diplazium okinawaense Tagawa",
+   "key": "4015595",
+   "count": 193
+  },
+  {
+   "name": "Buddleja japonica Hemsl.",
+   "key": "4055769",
+   "count": 193
+  },
+  {
+   "name": "Shortia uniflora (Maxim.) Maxim.",
+   "key": "5687546",
+   "count": 193
+  },
+  {
+   "name": "Christella dentata (Forssk.) Brownsey & Jermy",
+   "key": "7160028",
+   "count": 193
+  },
+  {
+   "name": "Trautvetteria palmata Fisch. & C.A.Mey.",
+   "key": "7277057",
+   "count": 193
+  },
+  {
+   "name": "Reynoutria japonica Houtt.",
+   "key": "2889173",
+   "count": 192
+  },
+  {
+   "name": "Galium kinuta Nakai & H.Hara",
+   "key": "2913356",
+   "count": 192
+  },
+  {
+   "name": "Cardamine appendiculata Franch. & Sav.",
+   "key": "3045694",
+   "count": 192
+  },
+  {
+   "name": "Callicarpa japonica Thunb.",
+   "key": "5341134",
+   "count": 192
+  },
+  {
+   "name": "Woodsia macrochlaena Mett. ex Kuhn",
+   "key": "8231191",
+   "count": 192
+  },
+  {
+   "name": "Grypothrix triphylla (Sw.) S.E.Fawc. & A.R.Sm.",
+   "key": "11424159",
+   "count": 191
+  },
+  {
+   "name": "Boehmeria japonica (L.fil.) Miq.",
+   "key": "7300501",
+   "count": 191
+  },
+  {
+   "name": "Japonicalia tebakoensis (Makino) C.Ren & Q.E.Yang",
+   "key": "9433378",
+   "count": 191
+  },
+  {
+   "name": "Rhododendron albrechtii Maxim.",
+   "key": "7328182",
+   "count": 190
+  },
+  {
+   "name": "Phlegmariurus cryptomerinus (Maxim.) Satou",
+   "key": "3991180",
+   "count": 189
+  },
+  {
+   "name": "Isodon shikokianus (Makino) H.Hara",
+   "key": "5608844",
+   "count": 189
+  },
+  {
+   "name": "Viola grypoceras A.Gray",
+   "key": "7296559",
+   "count": 188
+  },
+  {
+   "name": "Oeosporangium kuhnii (Milde) Fraser-Jenk.",
+   "key": "9775876",
+   "count": 188
+  },
+  {
+   "name": "Disporum sessile D.Don ex Schult. & Schult.f.",
+   "key": "2770845",
+   "count": 187
+  },
+  {
+   "name": "Rhododendron benhallii Craven",
+   "key": "6711535",
+   "count": 187
+  },
+  {
+   "name": "Viola vaginata Maxim.",
+   "key": "7296635",
+   "count": 187
+  },
+  {
+   "name": "Osmolindsaea odorata (Roxb.) Lehtonen & Christenh.",
+   "key": "7531349",
+   "count": 187
+  },
+  {
+   "name": "Phlegmariurus hamiltonii (Spreng.) Á.Löve & D.Löve",
+   "key": "7286530",
+   "count": 185
+  },
+  {
+   "name": "Eriocaulon alpestre Hook.f. & Thomson ex Körn.",
+   "key": "2690543",
+   "count": 184
+  },
+  {
+   "name": "Isodon trichocarpus (Maxim.) Kudô",
+   "key": "5608821",
+   "count": 184
+  },
+  {
+   "name": "Coptis japonica (Thunb.) Makino",
+   "key": "7277312",
+   "count": 184
+  },
+  {
+   "name": "Lysimachia sikokiana Miq.",
+   "key": "7290557",
+   "count": 184
+  },
+  {
+   "name": "Aster ageratoides Turcz.",
+   "key": "5387639",
+   "count": 183
+  },
+  {
+   "name": "Sorbus gracilis (Siebold & Zucc.) K.Koch",
+   "key": "3012322",
+   "count": 182
+  },
+  {
+   "name": "Carex olivacea Boott",
+   "key": "2725690",
+   "count": 181
+  },
+  {
+   "name": "Pteris laurisilvicola Sa.Kurata",
+   "key": "5614105",
+   "count": 181
+  },
+  {
+   "name": "Arachniodes amabilis (Blume) Tindale",
+   "key": "7319737",
+   "count": 181
+  },
+  {
+   "name": "Cardiagyris rugulosa (Maxim.) G.L.Nesom",
+   "key": "10746680",
+   "count": 180
+  },
+  {
+   "name": "Coryphopteris nipponica (Franch. & Sav.) S.E.Fawc. & A.R.Sm.",
+   "key": "11410216",
+   "count": 180
+  },
+  {
+   "name": "Carex argyrolepis Maxim. ex Franch. & Sav.",
+   "key": "2725152",
+   "count": 180
+  },
+  {
+   "name": "Cirsium matsumurae Nakai",
+   "key": "3113681",
+   "count": 180
+  },
+  {
+   "name": "Aconitum senanense Nakai",
+   "key": "7276617",
+   "count": 180
+  },
+  {
+   "name": "Gymnosphaera denticulata (Baker) Copel.",
+   "key": "5530140",
+   "count": 179
+  },
+  {
+   "name": "Persicaria posumbu (Buch.-Ham. ex D.Don) H.Gross",
+   "key": "6391007",
+   "count": 179
+  },
+  {
+   "name": "Cystopteris fragilis (L.) Bernh.",
+   "key": "2650818",
+   "count": 178
+  },
+  {
+   "name": "Juniperus taxifolia Hook. & Arn.",
+   "key": "2684561",
+   "count": 178
+  },
+  {
+   "name": "Carex grallatoria Maxim.",
+   "key": "2727551",
+   "count": 178
+  },
+  {
+   "name": "Kitamuria glehnii (F.Schmidt) G.L.Nesom",
+   "key": "10802982",
+   "count": 177
+  },
+  {
+   "name": "Polystichum microchlamys (Christ) Matsum.",
+   "key": "2651095",
+   "count": 177
+  },
+  {
+   "name": "Aletris foliata (Maxim.) Makino & Nemoto",
+   "key": "2756109",
+   "count": 177
+  },
+  {
+   "name": "Parasenecio nikomontanus (Matsum.) H.Koyama",
+   "key": "4246731",
+   "count": 177
+  },
+  {
+   "name": "Pteris kiuschiuensis Hieron.",
+   "key": "7310149",
+   "count": 177
+  },
+  {
+   "name": "Ophiopogon planiscapus Nakai",
+   "key": "2774115",
+   "count": 176
+  },
+  {
+   "name": "Calamagrostis gigas Takeda",
+   "key": "4120231",
+   "count": 176
+  },
+  {
+   "name": "Arisaema thunbergii Blume",
+   "key": "2867087",
+   "count": 175
+  },
+  {
+   "name": "Polystichum balansae Christ",
+   "key": "4040566",
+   "count": 175
+  },
+  {
+   "name": "Lycopodium clavatum L.",
+   "key": "2688393",
+   "count": 174
+  },
+  {
+   "name": "Geranium thunbergii Siebold & Zucc. ex Lindl. & Paxton",
+   "key": "2891266",
+   "count": 174
+  },
+  {
+   "name": "Adenophora triphylla (Thunb.) A.DC.",
+   "key": "5409255",
+   "count": 174
+  },
+  {
+   "name": "Chamaenerion angustifolium (L.) Scop.",
+   "key": "6428353",
+   "count": 174
+  },
+  {
+   "name": "Salix vulpina Andersson",
+   "key": "7266799",
+   "count": 174
+  },
+  {
+   "name": "Carex omiana Franch. & Sav.",
+   "key": "2725008",
+   "count": 173
+  },
+  {
+   "name": "Aucuba japonica Thunb.",
+   "key": "3033077",
+   "count": 173
+  },
+  {
+   "name": "Persicaria japonica (Meisn.) Nakai",
+   "key": "4035107",
+   "count": 173
+  },
+  {
+   "name": "Equisetum fluviatile L.",
+   "key": "2687937",
+   "count": 172
+  },
+  {
+   "name": "Rhododendron stenopetalum (R.Hogg) Mabb.",
+   "key": "4164677",
+   "count": 172
+  },
+  {
+   "name": "Histiopteris incisa (Thunb.) J.Sm.",
+   "key": "2650774",
+   "count": 171
+  },
+  {
+   "name": "Pleioblastus argenteostriatus (Regel) Nakai",
+   "key": "4132188",
+   "count": 171
+  },
+  {
+   "name": "Rosa luciae Franch. & Rochebr. ex Crép.",
+   "key": "7354625",
+   "count": 171
+  },
+  {
+   "name": "Carex blepharicarpa Franch.",
+   "key": "2728825",
+   "count": 170
+  },
+  {
+   "name": "Berberis thunbergii DC.",
+   "key": "3033896",
+   "count": 170
+  },
+  {
+   "name": "Cirsium aomorense Nakai",
+   "key": "3112963",
+   "count": 170
+  },
+  {
+   "name": "Hydrangea luteovenosa Koidz.",
+   "key": "4937732",
+   "count": 170
+  },
+  {
+   "name": "Stellaria ruscifolia Pall. ex D.F.K.Schltdl.",
+   "key": "5384645",
+   "count": 170
+  },
+  {
+   "name": "Saussurea yanagisawae Takeda",
+   "key": "5404364",
+   "count": 170
+  },
+  {
+   "name": "Cerastium holosteoides Fr.",
+   "key": "6364031",
+   "count": 170
+  },
+  {
+   "name": "Corydalis incisa (Thunb.) Pers.",
+   "key": "7314981",
+   "count": 170
+  },
+  {
+   "name": "Azolla filiculoides Lam.",
+   "key": "2650107",
+   "count": 169
+  },
+  {
+   "name": "Polystichum ×kiyozumianum Sa.Kurata",
+   "key": "4046940",
+   "count": 169
+  },
+  {
+   "name": "Nepeta subsessilis Maxim.",
+   "key": "5609603",
+   "count": 169
+  },
+  {
+   "name": "Taimingasa yatabei (Matsum. & Koidz.) C.Ren & Q.E.Yang",
+   "key": "9252387",
+   "count": 169
+  },
+  {
+   "name": "Lespedeza buergeri Miq.",
+   "key": "2955693",
+   "count": 168
+  },
+  {
+   "name": "Viburnum japonicum (Thunb.) Spreng.",
+   "key": "3856771",
+   "count": 168
+  },
+  {
+   "name": "Asplenium boreale (Ohwi ex Sa.Kurata) Nakaike",
+   "key": "4258393",
+   "count": 168
+  },
+  {
+   "name": "Carex filipes Franch. & Sav.",
+   "key": "2729119",
+   "count": 167
+  },
+  {
+   "name": "Sorbus commixta Hedl.",
+   "key": "3012906",
+   "count": 167
+  },
+  {
+   "name": "Diabelia ionostachya (Nakai) Landrein & R.L.Barrett",
+   "key": "11791366",
+   "count": 166
+  },
+  {
+   "name": "Tricyrtis hirta (Thunb.) Hook.",
+   "key": "2752087",
+   "count": 166
+  },
+  {
+   "name": "Elaeagnus umbellata Thunb.",
+   "key": "3039267",
+   "count": 166
+  },
+  {
+   "name": "Pseudophegopteris microstegia (Hook.) Ching",
+   "key": "4081996",
+   "count": 166
+  },
+  {
+   "name": "Carex lenta D.Don",
+   "key": "2723688",
+   "count": 165
+  },
+  {
+   "name": "Zostera caespitosa Miki",
+   "key": "2863964",
+   "count": 165
+  },
+  {
+   "name": "Ilex leucoclada Makino",
+   "key": "5534683",
+   "count": 165
+  },
+  {
+   "name": "Plagiogyria ×sessilifolia Nakaike",
+   "key": "8341491",
+   "count": 165
+  },
+  {
+   "name": "Conandron ramondioides Siebold & Zucc.",
+   "key": "3824001",
+   "count": 164
+  },
+  {
+   "name": "Hosta sieboldiana (Hook.) Engl.",
+   "key": "5303933",
+   "count": 164
+  },
+  {
+   "name": "Veronica miqueliana Nakai",
+   "key": "7332088",
+   "count": 164
+  },
+  {
+   "name": "Cirsium alpicola Nakai",
+   "key": "3113477",
+   "count": 163
+  },
+  {
+   "name": "Metathelypteris hattori (H.Itô) Ching",
+   "key": "4083164",
+   "count": 163
+  },
+  {
+   "name": "Clematis ochotensis (Pall.) Poir.",
+   "key": "7278067",
+   "count": 163
+  },
+  {
+   "name": "Abrodictyum obscurum (Blume) Ebihara & K.Iwats.",
+   "key": "7315514",
+   "count": 163
+  },
+  {
+   "name": "Rhododendron lagopus Nakai",
+   "key": "7328580",
+   "count": 162
+  },
+  {
+   "name": "Trapa natans L.",
+   "key": "3188757",
+   "count": 161
+  },
+  {
+   "name": "Plagiogyria ×wakabae Sa.Kurata ex Nakaike",
+   "key": "4160749",
+   "count": 161
+  },
+  {
+   "name": "Rhododendron semibarbatum Maxim.",
+   "key": "4165414",
+   "count": 161
+  },
+  {
+   "name": "Cirsium pseudosuffultum Kadota",
+   "key": "4219747",
+   "count": 161
+  },
+  {
+   "name": "Lonicera ramosissima Franch. & Sav. ex Maxim.",
+   "key": "5598809",
+   "count": 161
+  },
+  {
+   "name": "Lepisorus kuratae T.Fujiw. & Seriz.",
+   "key": "10726011",
+   "count": 160
+  },
+  {
+   "name": "Hypericum pseudopetiolatum Keller",
+   "key": "3712795",
+   "count": 160
+  },
+  {
+   "name": "Comanthosphace stellipila (Miq.) S.Moore ex Briq.",
+   "key": "3882095",
+   "count": 160
+  },
+  {
+   "name": "Sorbus japonica Sieb.",
+   "key": "8415875",
+   "count": 160
+  },
+  {
+   "name": "Carex miyabei Franch.",
+   "key": "2725863",
+   "count": 159
+  },
+  {
+   "name": "Calamagrostis autumnalis Koidz.",
+   "key": "4126366",
+   "count": 159
+  },
+  {
+   "name": "Iris ensata Thunb.",
+   "key": "5298900",
+   "count": 159
+  },
+  {
+   "name": "Nephrolepis biserrata (Sw.) Desv.",
+   "key": "12262828",
+   "count": 157
+  },
+  {
+   "name": "Prunus maximowiczii Rupr.",
+   "key": "3022725",
+   "count": 157
+  },
+  {
+   "name": "Microlepia pseudostrigosa Makino",
+   "key": "3605328",
+   "count": 157
+  },
+  {
+   "name": "Polystichum ×kurokawae Tagawa",
+   "key": "4046885",
+   "count": 157
+  },
+  {
+   "name": "Carex reinii Franch. & Sav.",
+   "key": "2727504",
+   "count": 156
+  },
+  {
+   "name": "Zostera asiatica Miki",
+   "key": "2863965",
+   "count": 156
+  },
+  {
+   "name": "Acer argutum Maxim.",
+   "key": "3767843",
+   "count": 156
+  },
+  {
+   "name": "Epigaea asiatica Maxim.",
+   "key": "4169508",
+   "count": 156
+  },
+  {
+   "name": "Gaultheria adenothrix (Miq.) Maxim.",
+   "key": "4170761",
+   "count": 156
+  },
+  {
+   "name": "Pseudosasa japonica (Siebold & Zucc. ex Steud.) Makino ex Nakai",
+   "key": "7952471",
+   "count": 156
+  },
+  {
+   "name": "Rhododendron japonicum (A.Gray) Suringar",
+   "key": "2883092",
+   "count": 155
+  },
+  {
+   "name": "Wisteria floribunda (Willd.) DC.",
+   "key": "2977323",
+   "count": 155
+  },
+  {
+   "name": "Hieracium japonicum Franch. & Sav.",
+   "key": "3136263",
+   "count": 155
+  },
+  {
+   "name": "Sasa scytophylla Koidz.",
+   "key": "4129099",
+   "count": 155
+  },
+  {
+   "name": "Asplenium antiquum Makino",
+   "key": "4257299",
+   "count": 155
+  },
+  {
+   "name": "Helwingia japonica (Thunb.) F.Dietr.",
+   "key": "7326897",
+   "count": 155
+  },
+  {
+   "name": "Leptochilus insignis (Blume) Fraser-Jenk.",
+   "key": "8130737",
+   "count": 155
+  },
+  {
+   "name": "Synurus pungens (Franch. & Sav.) Kitam.",
+   "key": "3150728",
+   "count": 154
+  },
+  {
+   "name": "Spuriopimpinella calycina (Maxim.) Kitag.",
+   "key": "3637706",
+   "count": 154
+  },
+  {
+   "name": "Dryopteris pseudolunanensis Tagawa",
+   "key": "5656858",
+   "count": 154
+  },
+  {
+   "name": "Veronica schmidtiana Regel",
+   "key": "7331798",
+   "count": 154
+  },
+  {
+   "name": "Sedum japonicum Siebold ex Miq.",
+   "key": "7334050",
+   "count": 154
+  },
+  {
+   "name": "Buxus microphylla Siebold & Zucc.",
+   "key": "2984672",
+   "count": 153
+  },
+  {
+   "name": "Miyamayomena savatieri (Makino) Kitam.",
+   "key": "3149495",
+   "count": 153
+  },
+  {
+   "name": "Carex wahuensis C.A.Mey.",
+   "key": "2727366",
+   "count": 152
+  },
+  {
+   "name": "Carex insaniae Koidz.",
+   "key": "2729312",
+   "count": 152
+  },
+  {
+   "name": "Cirsium suzukaense Kitam.",
+   "key": "3113730",
+   "count": 152
+  },
+  {
+   "name": "Haplopteris zosterifolia (Willd.) E.H.Crane",
+   "key": "4047917",
+   "count": 152
+  },
+  {
+   "name": "Campanula punctata Lam.",
+   "key": "5411557",
+   "count": 152
+  },
+  {
+   "name": "Gymnosphaera metteniana (Hance) Tagawa",
+   "key": "5530084",
+   "count": 152
+  },
+  {
+   "name": "Carex siderosticta Hance",
+   "key": "2729157",
+   "count": 151
+  },
+  {
+   "name": "Cirsium hachijoense Nakai",
+   "key": "3112961",
+   "count": 151
+  },
+  {
+   "name": "Gentiana nipponica Maxim.",
+   "key": "3840041",
+   "count": 151
+  },
+  {
+   "name": "Anemone pseudoaltaica H.Hara",
+   "key": "7277132",
+   "count": 151
+  },
+  {
+   "name": "Dioscorea tokoro Makino",
+   "key": "7434550",
+   "count": 151
+  },
+  {
+   "name": "Crepidiastrum lanceolatum (Houtt.) Nakai",
+   "key": "3145168",
+   "count": 150
+  },
+  {
+   "name": "Sasa nipponica (Makino) Makino & Shibata",
+   "key": "5675989",
+   "count": 150
+  },
+  {
+   "name": "Phyllodoce nipponica Makino",
+   "key": "5684948",
+   "count": 150
+  },
+  {
+   "name": "Solidago virgaurea L.",
+   "key": "6446462",
+   "count": 150
+  },
+  {
+   "name": "Thalictrum tuberiferum Maxim.",
+   "key": "7277194",
+   "count": 150
+  },
+  {
+   "name": "Scutellaria indica L.",
+   "key": "7308714",
+   "count": 150
+  },
+  {
+   "name": "Piper kadsura (Choisy) Ohwi",
+   "key": "4183601",
+   "count": 149
+  },
+  {
+   "name": "Potamogeton perfoliatus L.",
+   "key": "5301200",
+   "count": 149
+  },
+  {
+   "name": "Dryopteris ×mayebarae Tagawa",
+   "key": "5654725",
+   "count": 149
+  },
+  {
+   "name": "Leptopetalum coreanum (H.Lév.) Naiki & Ohi-Toma",
+   "key": "11302451",
+   "count": 148
+  },
+  {
+   "name": "Carex stenantha Franch. & Sav.",
+   "key": "2727625",
+   "count": 148
+  },
+  {
+   "name": "Euonymus melananthus Franch. & Sav.",
+   "key": "3791380",
+   "count": 148
+  },
+  {
+   "name": "Agrostis tateyamensis Tateoka",
+   "key": "4115512",
+   "count": 148
+  },
+  {
+   "name": "Parasenecio tanakae (Franch. & Sav.) Kadota",
+   "key": "9251319",
+   "count": 148
+  },
+  {
+   "name": "Polygonatum lasianthum Maxim.",
+   "key": "2770112",
+   "count": 147
+  },
+  {
+   "name": "Prunus sargentii Rehder",
+   "key": "3020955",
+   "count": 147
+  },
+  {
+   "name": "Achillea alpina L.",
+   "key": "3120223",
+   "count": 147
+  },
+  {
+   "name": "Persicaria nepalensis (Meisn.) H.Gross",
+   "key": "4034001",
+   "count": 147
+  },
+  {
+   "name": "Muhlenbergia curviaristata (Ohwi) Ohwi",
+   "key": "4120265",
+   "count": 147
+  },
+  {
+   "name": "Diplazium okudairae Makino",
+   "key": "5825724",
+   "count": 147
+  },
+  {
+   "name": "Rhododendron keiskei Miq.",
+   "key": "7328632",
+   "count": 147
+  },
+  {
+   "name": "Aster miyagii Koidz.",
+   "key": "5387527",
+   "count": 146
+  },
+  {
+   "name": "Dryopteris tenuicula Matthew & Christ",
+   "key": "5653893",
+   "count": 146
+  },
+  {
+   "name": "Lespedeza thunbergii (DC.) Nakai",
+   "key": "2955644",
+   "count": 145
+  },
+  {
+   "name": "Acer cissifolium (Siebold & Zucc.) K.Koch",
+   "key": "3768287",
+   "count": 145
+  },
+  {
+   "name": "Persicaria odorata (Lour.) Soják",
+   "key": "4033932",
+   "count": 145
+  },
+  {
+   "name": "Miscanthus oligostachyus Stapf",
+   "key": "4122640",
+   "count": 145
+  },
+  {
+   "name": "Isodon effusus (Maxim.) H.Hara",
+   "key": "8262127",
+   "count": 145
+  },
+  {
+   "name": "Lilium maculatum Thunb.",
+   "key": "2753064",
+   "count": 144
+  },
+  {
+   "name": "Woodsia glabella R.Br.",
+   "key": "7509746",
+   "count": 144
+  },
+  {
+   "name": "Chengiopanax sciadophylloides (Franch. & Sav.) C.B.Shang & J.Y.Huang",
+   "key": "3037361",
+   "count": 143
+  },
+  {
+   "name": "Nabalus acerifolius Maxim.",
+   "key": "3090740",
+   "count": 143
+  },
+  {
+   "name": "Nubelaria diversiflora (Maxim.) M.T.Sharples & E.A.Tripp",
+   "key": "10881183",
+   "count": 142
+  },
+  {
+   "name": "Sorbus matsumurana (Makino) Koehne",
+   "key": "3012256",
+   "count": 142
+  },
+  {
+   "name": "Eleutherococcus spinosus (L.fil.) S.Y.Hu",
+   "key": "3035358",
+   "count": 142
+  },
+  {
+   "name": "Weigela coraeensis Thunb.",
+   "key": "3856535",
+   "count": 142
+  },
+  {
+   "name": "Salvia lutescens (Koidz.) Koidz.",
+   "key": "3897072",
+   "count": 142
+  },
+  {
+   "name": "Elaeagnus montana Makino",
+   "key": "4048261",
+   "count": 142
+  },
+  {
+   "name": "Galium kikumugura Ohwi",
+   "key": "12260463",
+   "count": 141
+  },
+  {
+   "name": "Carex dispalata Boott",
+   "key": "2727349",
+   "count": 141
+  },
+  {
+   "name": "Arnica mallotopus (Franch. & Sav.) Makino",
+   "key": "5405931",
+   "count": 141
+  },
+  {
+   "name": "Glaucidium palmatum Siebold & Zucc.",
+   "key": "5579436",
+   "count": 141
+  },
+  {
+   "name": "Paeonia obovata Maxim.",
+   "key": "7316524",
+   "count": 141
+  },
+  {
+   "name": "Huperzia selago (L.) Bernh.",
+   "key": "8190643",
+   "count": 141
+  },
+  {
+   "name": "Kreidion chinensis (L.) Raf.",
+   "key": "3631470",
+   "count": 140
+  },
+  {
+   "name": "Cyrtomium clivicola (Makino) Tagawa",
+   "key": "4039281",
+   "count": 140
+  },
+  {
+   "name": "Ottelia alismoides (L.) Pers.",
+   "key": "5329515",
+   "count": 140
+  },
+  {
+   "name": "Aster semiamplexicaulis Makino ex Koidz.",
+   "key": "5387366",
+   "count": 140
+  },
+  {
+   "name": "Saussurea sugimurai Honda",
+   "key": "5404412",
+   "count": 140
+  },
+  {
+   "name": "Limonium wrightii (Hance) Kuntze",
+   "key": "7298231",
+   "count": 140
+  },
+  {
+   "name": "Cherleria arctica (Steven ex Ser.) A.J.Moore & Dillenb.",
+   "key": "8218316",
+   "count": 140
+  },
+  {
+   "name": "Asplenium capillipes Makino",
+   "key": "4257611",
+   "count": 139
+  },
+  {
+   "name": "Trigonotis guilielmii A.Gray ex Gürke",
+   "key": "4930400",
+   "count": 139
+  },
+  {
+   "name": "Symplocos nakaharae (Hayata) Masam.",
+   "key": "7475142",
+   "count": 139
+  },
+  {
+   "name": "Clematis tosaensis Makino",
+   "key": "3927402",
+   "count": 138
+  },
+  {
+   "name": "Davallia repens (L.fil.) Kuhn",
+   "key": "4204959",
+   "count": 138
+  },
+  {
+   "name": "Pteridophyllum racemosum Siebold & Zucc.",
+   "key": "5531457",
+   "count": 138
+  },
+  {
+   "name": "Pteris natiensis Tagawa",
+   "key": "5613625",
+   "count": 138
+  },
+  {
+   "name": "Persicaria muricata (Meisn.) Nemoto",
+   "key": "7291406",
+   "count": 138
+  },
+  {
+   "name": "Hydrangea bifida (Maxim.) Y.De Smet & C.Granados",
+   "key": "8564230",
+   "count": 138
+  },
+  {
+   "name": "Fagus japonica Maxim.",
+   "key": "2882368",
+   "count": 137
+  },
+  {
+   "name": "Ligustrum ovalifolium Hassk.",
+   "key": "3172291",
+   "count": 137
+  },
+  {
+   "name": "Diplazium hayatamae N.Ohta & M.Takamiya",
+   "key": "4015053",
+   "count": 137
+  },
+  {
+   "name": "Aconitum sachalinense F.Schmidt",
+   "key": "7276652",
+   "count": 137
+  },
+  {
+   "name": "Carex japonica Thunb.",
+   "key": "2724351",
+   "count": 136
+  },
+  {
+   "name": "Asimitellaria furusei (Ohwi) R.A.Folk & Y.Okuyama",
+   "key": "11163341",
+   "count": 135
+  },
+  {
+   "name": "Lycopodiella inundata (L.) Holub",
+   "key": "2688345",
+   "count": 135
+  },
+  {
+   "name": "Carex scita Maxim.",
+   "key": "2729505",
+   "count": 135
+  },
+  {
+   "name": "Spiraea nipponica Maxim.",
+   "key": "3027341",
+   "count": 135
+  },
+  {
+   "name": "Polystichum rigens Tagawa",
+   "key": "4044704",
+   "count": 135
+  },
+  {
+   "name": "Styrax japonicus Siebold & Zucc.",
+   "key": "5371678",
+   "count": 135
+  },
+  {
+   "name": "Blechnopsis orientalis (L.) C.Presl",
+   "key": "4079429",
+   "count": 134
+  },
+  {
+   "name": "Daphniphyllum macropodum Miq.",
+   "key": "7344634",
+   "count": 134
+  },
+  {
+   "name": "Triantha japonica (Miq.) Baker",
+   "key": "2864312",
+   "count": 133
+  },
+  {
+   "name": "Cirsium oligophyllum (Franch. & Sav.) Matsum.",
+   "key": "3112645",
+   "count": 133
+  },
+  {
+   "name": "Ranunculus ashibetsuensis Wiegleb",
+   "key": "3926007",
+   "count": 133
+  },
+  {
+   "name": "Diplazium lineolatum Blume",
+   "key": "4016931",
+   "count": 133
+  },
+  {
+   "name": "Broussonetia papyrifera (L.) L'Hér. ex Vent.",
+   "key": "5361944",
+   "count": 133
+  },
+  {
+   "name": "Vincetoxicum katoi (Ohwi) Kitag.",
+   "key": "5525559",
+   "count": 133
+  },
+  {
+   "name": "Anaphalis alpicola Makino",
+   "key": "3136914",
+   "count": 132
+  },
+  {
+   "name": "Hydrangea petiolaris Siebold & Zucc.",
+   "key": "3645181",
+   "count": 132
+  },
+  {
+   "name": "Dryopteris namegatae (Sa.Kurata) Sa.Kurata",
+   "key": "5654035",
+   "count": 132
+  },
+  {
+   "name": "Cyclogramma omeiensis (Baker) Tagawa",
+   "key": "5666838",
+   "count": 132
+  },
+  {
+   "name": "Veronica ovata Nakai",
+   "key": "7331998",
+   "count": 132
+  },
+  {
+   "name": "Inula japonica Thunb.",
+   "key": "3148520",
+   "count": 131
+  },
+  {
+   "name": "Cardamine tanakae Franch. & Sav.",
+   "key": "3046069",
+   "count": 130
+  },
+  {
+   "name": "Chrysanthemum japonense (Makino) Nakai",
+   "key": "3091501",
+   "count": 130
+  },
+  {
+   "name": "Poa hakusanensis Hack.",
+   "key": "4121468",
+   "count": 130
+  },
+  {
+   "name": "Athyrium ×austrojaponense Sa.Kurata",
+   "key": "5644707",
+   "count": 130
+  },
+  {
+   "name": "Athyrium spinulosum (Maxim.) Milde",
+   "key": "5644734",
+   "count": 130
+  },
+  {
+   "name": "Dryopteris formosana (Christ) C.Chr.",
+   "key": "5657911",
+   "count": 130
+  },
+  {
+   "name": "Rhododendron quinquefolium Bisset & S.Moore",
+   "key": "7327875",
+   "count": 130
+  },
+  {
+   "name": "Peucedanum multivittatum Maxim.",
+   "key": "8251480",
+   "count": 130
+  },
+  {
+   "name": "Chamaecyparis obtusa (Siebold & Zucc.) Endl.",
+   "key": "2683849",
+   "count": 129
+  },
+  {
+   "name": "Viburnum sieboldii Miq.",
+   "key": "2888597",
+   "count": 129
+  },
+  {
+   "name": "Carex tschonoskii V.I.Krecz.",
+   "key": "3582666",
+   "count": 129
+  },
+  {
+   "name": "Sagittaria trifolia L.",
+   "key": "5328972",
+   "count": 129
+  },
+  {
+   "name": "Cirsium masami-saitoanum Kadota",
+   "key": "4221005",
+   "count": 128
+  },
+  {
+   "name": "Aster viscidulus (Makino) Makino",
+   "key": "5387394",
+   "count": 128
+  },
+  {
+   "name": "Alisma canaliculatum A.Braun & C.D.Bouché",
+   "key": "2865128",
+   "count": 127
+  },
+  {
+   "name": "Haplopteris fudzinoi (Makino) E.H.Crane",
+   "key": "4047655",
+   "count": 127
+  },
+  {
+   "name": "Ribes japonicum Maxim.",
+   "key": "4194580",
+   "count": 127
+  },
+  {
+   "name": "Angelica acutiloba (Siebold & Zucc.) Kitag.",
+   "key": "5537879",
+   "count": 127
+  },
+  {
+   "name": "Silene gracillima Rohrb.",
+   "key": "5587563",
+   "count": 127
+  },
+  {
+   "name": "Eurya japonica Thunb.",
+   "key": "7152601",
+   "count": 127
+  },
+  {
+   "name": "Potamogeton octandrus Poir.",
+   "key": "7289642",
+   "count": 127
+  },
+  {
+   "name": "Scrophularia duplicatoserrata Makino",
+   "key": "7332946",
+   "count": 127
+  },
+  {
+   "name": "Persicaria debilis (Meisn.) H.Gross ex W.Lee",
+   "key": "7445007",
+   "count": 127
+  },
+  {
+   "name": "Cerastium schizopetalum Maxim.",
+   "key": "7485353",
+   "count": 127
+  },
+  {
+   "name": "Allium thunbergii G.Don",
+   "key": "2857811",
+   "count": 126
+  },
+  {
+   "name": "Narthecium asiaticum Maxim.",
+   "key": "5602591",
+   "count": 126
+  },
+  {
+   "name": "Hypericum senanense Maxim.",
+   "key": "7329973",
+   "count": 126
+  },
+  {
+   "name": "Koeleria spicata (L.) Barberá, Quintanar, Soreng & P.M.Peterson",
+   "key": "10720384",
+   "count": 125
+  },
+  {
+   "name": "Carex incisa Boott",
+   "key": "2723833",
+   "count": 125
+  },
+  {
+   "name": "Tofieldia okuboi Makino",
+   "key": "2864385",
+   "count": 125
+  },
+  {
+   "name": "Ixeridium alpicola (Takeda) Pak & Kawano",
+   "key": "4223619",
+   "count": 125
+  },
+  {
+   "name": "Carex podogyna Franch. & Sav.",
+   "key": "2722471",
+   "count": 124
+  },
+  {
+   "name": "Heteropappus hispidus (Thunb.) Less.",
+   "key": "3093945",
+   "count": 124
+  },
+  {
+   "name": "Trollius japonicus Miq.",
+   "key": "3922894",
+   "count": 124
+  },
+  {
+   "name": "Cirsium hanamakiense Kitam.",
+   "key": "4222347",
+   "count": 124
+  },
+  {
+   "name": "Lycoris sanguinea Maxim.",
+   "key": "5326164",
+   "count": 124
+  },
+  {
+   "name": "Caltha palustris L.",
+   "key": "5371685",
+   "count": 124
+  },
+  {
+   "name": "Phyllanthus flexuosus (Siebold & Zucc.) Müll.Arg.",
+   "key": "5381881",
+   "count": 124
+  },
+  {
+   "name": "Angelica pubescens Maxim.",
+   "key": "5537546",
+   "count": 124
+  },
+  {
+   "name": "Vincetoxicum sublanceolatum (Miq.) Maxim.",
+   "key": "7311888",
+   "count": 124
+  },
+  {
+   "name": "Cirsium heiianum Koidz.",
+   "key": "3113378",
+   "count": 123
+  },
+  {
+   "name": "Aesculus turbinata Blume",
+   "key": "3189819",
+   "count": 123
+  },
+  {
+   "name": "Microlepia substrigosa Tagawa",
+   "key": "3605027",
+   "count": 123
+  },
+  {
+   "name": "Diplazium takii Sa.Kurata",
+   "key": "4015888",
+   "count": 123
+  },
+  {
+   "name": "Rhaphiolepis indica (L.) Lindl.",
+   "key": "5371542",
+   "count": 123
+  },
+  {
+   "name": "Elaphoglossum yoshinagae (Yatabe) Makino",
+   "key": "7288647",
+   "count": 123
+  },
+  {
+   "name": "Viola bissetii Maxim.",
+   "key": "7296586",
+   "count": 123
+  },
+  {
+   "name": "Epimedium grandiflorum Morren",
+   "key": "7300218",
+   "count": 123
+  },
+  {
+   "name": "Pogostemon stellatus (Lour.) Kuntze",
+   "key": "7308820",
+   "count": 123
+  },
+  {
+   "name": "Lilium japonicum Thunb. ex Houtt.",
+   "key": "7560022",
+   "count": 123
+  },
+  {
+   "name": "Asarum asperum F.Maek.",
+   "key": "8569283",
+   "count": 123
+  },
+  {
+   "name": "Carex rhizopoda Maxim.",
+   "key": "2723495",
+   "count": 122
+  },
+  {
+   "name": "Dioscorea septemloba Thunb.",
+   "key": "2754473",
+   "count": 122
+  },
+  {
+   "name": "Ajania pacifica (Nakai) K.Bremer & Humphries",
+   "key": "3112282",
+   "count": 122
+  },
+  {
+   "name": "Monachosorum ×arakii Tagawa",
+   "key": "3747311",
+   "count": 122
+  },
+  {
+   "name": "Calamagrostis masamunei Honda",
+   "key": "4106332",
+   "count": 122
+  },
+  {
+   "name": "Tilia maximowicziana Shiras.",
+   "key": "4260916",
+   "count": 122
+  },
+  {
+   "name": "Cryptomeria japonica (Thunb. ex L.f.) D.Don",
+   "key": "5284237",
+   "count": 122
+  },
+  {
+   "name": "Corydalis lineariloba Siebold & Zucc.",
+   "key": "7314870",
+   "count": 122
+  },
+  {
+   "name": "Corydalis heterocarpa Siebold & Zucc.",
+   "key": "8151573",
+   "count": 122
+  },
+  {
+   "name": "Hydrangea macrophylla (Thunb.) Ser.",
+   "key": "2985994",
+   "count": 121
+  },
+  {
+   "name": "Tephroseris flammea (DC.) Holub",
+   "key": "3131052",
+   "count": 121
+  },
+  {
+   "name": "Pyrola alpina Andres",
+   "key": "4171785",
+   "count": 121
+  },
+  {
+   "name": "Pinguicula vulgaris L.",
+   "key": "5415065",
+   "count": 121
+  },
+  {
+   "name": "Peperomia japonica Makino",
+   "key": "7305652",
+   "count": 121
+  },
+  {
+   "name": "Corydalis ambigua Cham. & Schltdl.",
+   "key": "7315083",
+   "count": 121
+  },
+  {
+   "name": "Fraxinus lanuginosa Koidz.",
+   "key": "7325997",
+   "count": 121
+  },
+  {
+   "name": "Rhododendron tashiroi Maxim.",
+   "key": "7327504",
+   "count": 121
+  },
+  {
+   "name": "Osmunda ×intermedia (Honda) Sugim.",
+   "key": "12245686",
+   "count": 120
+  },
+  {
+   "name": "Pertya robusta (Maxim.) Beauverd",
+   "key": "3130277",
+   "count": 120
+  },
+  {
+   "name": "Anemone nikoensis Maxim.",
+   "key": "3924592",
+   "count": 120
+  },
+  {
+   "name": "Polystichum ×okanum Sa.Kurata",
+   "key": "4045531",
+   "count": 120
+  },
+  {
+   "name": "Chelidonium majus L.",
+   "key": "5334186",
+   "count": 120
+  },
+  {
+   "name": "Primula cuneifolia Ledeb.",
+   "key": "5414327",
+   "count": 120
+  },
+  {
+   "name": "Woodwardia unigemmata (Makino) Nakai",
+   "key": "5665840",
+   "count": 120
+  },
+  {
+   "name": "Aconitum nipponicum Nakai",
+   "key": "7276858",
+   "count": 120
+  },
+  {
+   "name": "Pedicularis resupinata L.",
+   "key": "8140157",
+   "count": 120
+  },
+  {
+   "name": "Anemonastrum narcissiflorum (L.) Holub",
+   "key": "8870733",
+   "count": 120
+  },
+  {
+   "name": "Hemerocallis middendorffii Trautv. & C.A.Mey.",
+   "key": "2781057",
+   "count": 119
+  },
+  {
+   "name": "Coptis trifolia (L.) Salisb.",
+   "key": "3033632",
+   "count": 119
+  },
+  {
+   "name": "Euonymus alatus (Thunb.) Siebold",
+   "key": "3169120",
+   "count": 119
+  },
+  {
+   "name": "Fraxinus longicuspis Siebold & Zucc.",
+   "key": "3683082",
+   "count": 119
+  },
+  {
+   "name": "Polystichum deltodon (Baker) Diels",
+   "key": "4039606",
+   "count": 119
+  },
+  {
+   "name": "Polystichum hookerianum (C.Presl) C.Chr.",
+   "key": "4047324",
+   "count": 119
+  },
+  {
+   "name": "Eupatorium luchuense Nakai",
+   "key": "5402970",
+   "count": 119
+  },
+  {
+   "name": "Dichocarpum nipponicum (Franch.) W.T.Wang & P.K.Hsiao",
+   "key": "7277390",
+   "count": 119
+  },
+  {
+   "name": "Ctenitis sinii (Ching) Ohwi",
+   "key": "4040762",
+   "count": 118
+  },
+  {
+   "name": "Saxifraga cortusifolia Siebold & Zucc.",
+   "key": "7339340",
+   "count": 118
+  },
+  {
+   "name": "Hypodematium shingii Li Bing Zhang, X.P.Fan & X.F.Gao",
+   "key": "11158381",
+   "count": 117
+  },
+  {
+   "name": "Ixeridium dentatum (Thunb.) Tzvelev",
+   "key": "3100745",
+   "count": 117
+  },
+  {
+   "name": "Berchemiella berchemiifolia (Makino) Nakai",
+   "key": "3875970",
+   "count": 117
+  },
+  {
+   "name": "Hibiscus makinoi Jôtani & H.Ohba",
+   "key": "3935712",
+   "count": 117
+  },
+  {
+   "name": "Macleaya cordata (Willd.) R.Br.",
+   "key": "5334194",
+   "count": 117
+  },
+  {
+   "name": "Vitis ficifolia Bunge",
+   "key": "7293930",
+   "count": 117
+  },
+  {
+   "name": "Luzula jimboi Miyabe & Kudô",
+   "key": "2700670",
+   "count": 116
+  },
+  {
+   "name": "Carex otaruensis Franch.",
+   "key": "2729747",
+   "count": 116
+  },
+  {
+   "name": "Miscanthus tinctorius (Steud.) Hack.",
+   "key": "4122381",
+   "count": 116
+  },
+  {
+   "name": "Asplenium austrochinense Ching",
+   "key": "4256258",
+   "count": 116
+  },
+  {
+   "name": "Athyrium ×tokashikii Sa.Kurata",
+   "key": "5644546",
+   "count": 116
+  },
+  {
+   "name": "Clinopodium micranthum (Regel) H.Hara",
+   "key": "7307022",
+   "count": 116
+  },
+  {
+   "name": "Rhododendron serpyllifolium (A.Gray) Miq.",
+   "key": "7327677",
+   "count": 116
+  },
+  {
+   "name": "Cirsium dipsacolepis (Maxim.) Matsum.",
+   "key": "3113091",
+   "count": 115
+  },
+  {
+   "name": "Epilobium hornemannii Rchb.",
+   "key": "3189153",
+   "count": 115
+  },
+  {
+   "name": "Vaccinium smallii A.Gray",
+   "key": "4168051",
+   "count": 115
+  },
+  {
+   "name": "Impatiens hypophylla Makino",
+   "key": "4193056",
+   "count": 115
+  },
+  {
+   "name": "Lonicera tschonoskii Maxim.",
+   "key": "5599035",
+   "count": 115
+  },
+  {
+   "name": "Potamogeton fryeri A.Benn.",
+   "key": "5642374",
+   "count": 115
+  },
+  {
+   "name": "Dryopteris handeliana C.Chr.",
+   "key": "5656962",
+   "count": 115
+  },
+  {
+   "name": "Aconitum gigas H.Lév. & Vaniot",
+   "key": "7277294",
+   "count": 115
+  },
+  {
+   "name": "Cephalotaxus harringtonii (Knight ex J.Forbes) K.Koch",
+   "key": "2685280",
+   "count": 114
+  },
+  {
+   "name": "Cladrastis sikokiana (Makino) Makino",
+   "key": "2945526",
+   "count": 114
+  },
+  {
+   "name": "Hypericum ascyron L.",
+   "key": "3189479",
+   "count": 114
+  },
+  {
+   "name": "Pteris vittata L.",
+   "key": "5275398",
+   "count": 114
+  },
+  {
+   "name": "Aster sugimotoi Kitam.",
+   "key": "5387506",
+   "count": 114
+  },
+  {
+   "name": "Chrysosplenium album Maxim.",
+   "key": "5567561",
+   "count": 114
+  },
+  {
+   "name": "Lonicera vidalii Franch. & Sav.",
+   "key": "5598916",
+   "count": 114
+  },
+  {
+   "name": "Cirsium ashiuense S.Yokoy. & T.Shimizu",
+   "key": "3113609",
+   "count": 113
+  },
+  {
+   "name": "Sceptridium atrovirens Sahashi",
+   "key": "3659119",
+   "count": 113
+  },
+  {
+   "name": "Ajuga decumbens Thunb.",
+   "key": "8292939",
+   "count": 113
+  },
+  {
+   "name": "Asarum nipponicum F.Maek.",
+   "key": "8488340",
+   "count": 113
+  },
+  {
+   "name": "Polystichum ×inadae Sa.Kurata",
+   "key": "4047190",
+   "count": 112
+  },
+  {
+   "name": "Najas marina L.",
+   "key": "5329324",
+   "count": 112
+  },
+  {
+   "name": "Ophiorrhiza japonica Blume",
+   "key": "5340994",
+   "count": 112
+  },
+  {
+   "name": "Dryopteris koidzumiana Tagawa",
+   "key": "5655900",
+   "count": 112
+  },
+  {
+   "name": "Acer nipponicum H.Hara",
+   "key": "7262981",
+   "count": 112
+  },
+  {
+   "name": "Nephrophyllidium crista-galli (Menzies ex Hook.) Gilg",
+   "key": "2927471",
+   "count": 111
+  },
+  {
+   "name": "Artemisia monophylla Kitam.",
+   "key": "3121364",
+   "count": 111
+  },
+  {
+   "name": "Lapsanastrum humile (Thunb.) Pak & K.Bremer",
+   "key": "4207660",
+   "count": 111
+  },
+  {
+   "name": "Lonicera japonica Thunb.",
+   "key": "5334240",
+   "count": 111
+  },
+  {
+   "name": "Stellaria nipponica Ohwi",
+   "key": "5584173",
+   "count": 111
+  },
+  {
+   "name": "Primula modesta Bisset & Moore",
+   "key": "7127341",
+   "count": 111
+  },
+  {
+   "name": "Epipactis helleborine (L.) Crantz",
+   "key": "8998684",
+   "count": 111
+  },
+  {
+   "name": "Carex maximowiczii Miq.",
+   "key": "2723298",
+   "count": 110
+  },
+  {
+   "name": "Polygonatum macranthum (Maxim.) Koidz.",
+   "key": "2770173",
+   "count": 110
+  },
+  {
+   "name": "Cirsium norikurense Nakai",
+   "key": "3113069",
+   "count": 110
+  },
+  {
+   "name": "Pedicularis apodochila Maxim.",
+   "key": "3726561",
+   "count": 110
+  },
+  {
+   "name": "Polypodium sibiricum Sipliv.",
+   "key": "5274947",
+   "count": 110
+  },
+  {
+   "name": "Rhododendron japonoheptamerum Kitam.",
+   "key": "7328685",
+   "count": 110
+  },
+  {
+   "name": "Lindera triloba (Siebold & Zucc.) Blume",
+   "key": "8041138",
+   "count": 110
+  },
+  {
+   "name": "Picris japonica Thunb.",
+   "key": "3093276",
+   "count": 109
+  },
+  {
+   "name": "Cystopteris sudetica A.Braun & Milde",
+   "key": "4016963",
+   "count": 109
+  },
+  {
+   "name": "Leucothoe keiskei Miq.",
+   "key": "5684671",
+   "count": 109
+  },
+  {
+   "name": "Asplenium ruta-muraria L.",
+   "key": "2650625",
+   "count": 108
+  },
+  {
+   "name": "Scirpus maximowiczii C.B.Clarke",
+   "key": "2720241",
+   "count": 108
+  },
+  {
+   "name": "Crepidomanes thysanostomum (Makino) Ebihara & K.Iwats.",
+   "key": "3608162",
+   "count": 108
+  },
+  {
+   "name": "Marsilea quadrifolia L.",
+   "key": "5274875",
+   "count": 108
+  },
+  {
+   "name": "Euphrasia matsumurae Nakai",
+   "key": "7332920",
+   "count": 108
+  },
+  {
+   "name": "Aster yomena Makino",
+   "key": "7536079",
+   "count": 108
+  },
+  {
+   "name": "Azolla pinnata R.Br.",
+   "key": "2650106",
+   "count": 107
+  },
+  {
+   "name": "Leontopodium fauriei (Beauverd) Hand.-Mazz.",
+   "key": "3140749",
+   "count": 107
+  },
+  {
+   "name": "Acer distylum Siebold & Zucc.",
+   "key": "3768631",
+   "count": 107
+  },
+  {
+   "name": "Polystichum ×ongataense Sa.Kurata",
+   "key": "4045508",
+   "count": 107
+  },
+  {
+   "name": "Asplenium oligophlebium Baker",
+   "key": "4258769",
+   "count": 107
+  },
+  {
+   "name": "Scutellaria laeteviolacea Koidz.",
+   "key": "7308654",
+   "count": 107
+  },
+  {
+   "name": "Asarum fauriei Franch.",
+   "key": "7313592",
+   "count": 107
+  },
+  {
+   "name": "Coryphopteris angulariloba (Ching) L.J.He & X.C.Zhang",
+   "key": "7620135",
+   "count": 107
+  },
+  {
+   "name": "Cirsium ito-kojianum Kadota",
+   "key": "9274000",
+   "count": 107
+  },
+  {
+   "name": "Microsorum scolopendria (Burm.fil.) Copel.",
+   "key": "2650532",
+   "count": 106
+  },
+  {
+   "name": "Carex lasiolepis Franch.",
+   "key": "2727904",
+   "count": 106
+  },
+  {
+   "name": "Calanthe discolor Lindl.",
+   "key": "2795312",
+   "count": 106
+  },
+  {
+   "name": "Allium maximowiczii Regel",
+   "key": "2856527",
+   "count": 106
+  },
+  {
+   "name": "Gaultheria miqueliana Takeda",
+   "key": "2882752",
+   "count": 106
+  },
+  {
+   "name": "Neillia tanakae Franch. & Sav.",
+   "key": "2987948",
+   "count": 106
+  },
+  {
+   "name": "Crepidiastrum keiskeanum (Maxim.) Nakai",
+   "key": "3145160",
+   "count": 106
+  },
+  {
+   "name": "Coptis quinquefolia Miq.",
+   "key": "7277301",
+   "count": 106
+  },
+  {
+   "name": "Actaea simplex (DC.) Wormsk. ex Fisch. & C.A.Mey.",
+   "key": "8386523",
+   "count": 106
+  },
+  {
+   "name": "Arisaema angustatum Franch. & Sav.",
+   "key": "2866986",
+   "count": 105
+  },
+  {
+   "name": "Rosa paniculigera (Makino ex Koidz.) Momiy.",
+   "key": "3005026",
+   "count": 105
+  },
+  {
+   "name": "Crepidiastrum denticulatum (Houtt.) Pak & Kawano",
+   "key": "3094819",
+   "count": 105
+  },
+  {
+   "name": "Portulaca okinawensis E.Walker & Tawada",
+   "key": "4022569",
+   "count": 105
+  },
+  {
+   "name": "Boehmeria splitgerbera Koidz.",
+   "key": "4101039",
+   "count": 105
+  },
+  {
+   "name": "Ardisia pusilla A.DC.",
+   "key": "5558312",
+   "count": 105
+  },
+  {
+   "name": "Acer ukurunduense Trautv. & C.A.Mey.",
+   "key": "7262970",
+   "count": 105
+  },
+  {
+   "name": "Pittosporum boninense Koidz.",
+   "key": "7303855",
+   "count": 105
+  },
+  {
+   "name": "Dryopteris saxifragivaria Nakai",
+   "key": "8234719",
+   "count": 105
+  },
+  {
+   "name": "Cirsium shimae Kadota",
+   "key": "9484654",
+   "count": 105
+  },
+  {
+   "name": "Abies firma Siebold & Zucc.",
+   "key": "2685414",
+   "count": 104
+  },
+  {
+   "name": "Fimbristylis dichotoma (L.) Vahl",
+   "key": "2708808",
+   "count": 104
+  },
+  {
+   "name": "Halodule uninervis (Forssk.) Boiss.",
+   "key": "2864102",
+   "count": 104
+  },
+  {
+   "name": "Alnus matsumurae Callier",
+   "key": "2876592",
+   "count": 104
+  },
+  {
+   "name": "Gardneria nutans Siebold & Zucc.",
+   "key": "4020356",
+   "count": 104
+  },
+  {
+   "name": "Persicaria chinensis (L.) H.Gross",
+   "key": "4036385",
+   "count": 104
+  },
+  {
+   "name": "Arachniodes ×sasamotoi Sa.Kurata",
+   "key": "4039669",
+   "count": 104
+  },
+  {
+   "name": "Sasa veitchii (Carrière) Rehder",
+   "key": "4128359",
+   "count": 104
+  },
+  {
+   "name": "Alpinia japonica (Thunb.) Miq.",
+   "key": "5302050",
+   "count": 104
+  },
+  {
+   "name": "Athyrium ×pseudoiseanum Sa.Kurata",
+   "key": "5643790",
+   "count": 104
+  },
+  {
+   "name": "Viola maximowicziana Makino",
+   "key": "5663898",
+   "count": 104
+  },
+  {
+   "name": "Hepatica asiatica Nakai",
+   "key": "7276984",
+   "count": 104
+  },
+  {
+   "name": "Pedicularis keiskei Franch. & Sav.",
+   "key": "3742142",
+   "count": 103
+  },
+  {
+   "name": "Berchemia longiracemosa Okuyama",
+   "key": "3876259",
+   "count": 103
+  },
+  {
+   "name": "Vandenboschia striata (D.Don) Ebihara",
+   "key": "8068501",
+   "count": 103
+  },
+  {
+   "name": "Carex ischnostachya Steud.",
+   "key": "2726323",
+   "count": 102
+  },
+  {
+   "name": "Hylodesmum podocarpum (DC.) H.Ohashi & R.R.Mill",
+   "key": "2971272",
+   "count": 102
+  },
+  {
+   "name": "Deparia viridifrons (Makino) M.Kato",
+   "key": "4016126",
+   "count": 102
+  },
+  {
+   "name": "Polystichum ohmurae Sa.Kurata",
+   "key": "4045543",
+   "count": 102
+  },
+  {
+   "name": "Menyanthes trifoliata L.",
+   "key": "5341511",
+   "count": 102
+  },
+  {
+   "name": "Gymnosphaera podophylla (Hook.) Copel.",
+   "key": "5530066",
+   "count": 102
+  },
+  {
+   "name": "Dianthus shinanensis (Yatabe) Makino",
+   "key": "7267062",
+   "count": 102
+  },
+  {
+   "name": "Dichocarpum trachyspermum (Maxim.) W.T.Wang & P.K.Hsiao",
+   "key": "7277381",
+   "count": 102
+  },
+  {
+   "name": "Microtropis japonica (Fr. & Sav.) Hall.fil.",
+   "key": "8378552",
+   "count": 102
+  },
+  {
+   "name": "Dioscorea japonica Thunb.",
+   "key": "2755706",
+   "count": 101
+  },
+  {
+   "name": "Rhynchospora fujiiana Makino",
+   "key": "3583048",
+   "count": 101
+  },
+  {
+   "name": "Phlegmariurus sieboldii (Miq.) Ching",
+   "key": "3990857",
+   "count": 101
+  },
+  {
+   "name": "Rhododendron pentandrum (Maxim.) Craven",
+   "key": "6711545",
+   "count": 101
+  },
+  {
+   "name": "Salvia glabrescens Makino",
+   "key": "7309085",
+   "count": 101
+  },
+  {
+   "name": "Oeosporangium chusanum (Hook.) Fraser-Jenk.",
+   "key": "9705079",
+   "count": 101
+  },
+  {
+   "name": "Dryopteris subhikonensis K.Hori & N.Murak.",
+   "key": "9918120",
+   "count": 101
+  },
+  {
+   "name": "Carex thunbergii Steud.",
+   "key": "2725429",
+   "count": 100
+  },
+  {
+   "name": "Malus tschonoskii (Maxim.) C.K.Schneid.",
+   "key": "3001232",
+   "count": 100
+  },
+  {
+   "name": "Elaphoglossum tosaense (Yatabe) Makino",
+   "key": "4012214",
+   "count": 100
+  },
+  {
+   "name": "Hakonechloa macra (Munro) Honda",
+   "key": "4125185",
+   "count": 100
+  },
+  {
+   "name": "Dryopteris kinokuniensis Sa.Kurata",
+   "key": "5655936",
+   "count": 100
+  },
+  {
+   "name": "Potamogeton pusillus L.",
+   "key": "8351789",
+   "count": 100
+  },
+  {
+   "name": "Thujopsis dolabrata (Thunb. ex L.f.) Siebold & Zucc.",
+   "key": "2684102",
+   "count": 99
+  },
+  {
+   "name": "Rubus illecebrosus Focke",
+   "key": "2995508",
+   "count": 99
+  },
+  {
+   "name": "Trichosanthes kirilowii Maxim.",
+   "key": "3624240",
+   "count": 99
+  },
+  {
+   "name": "Symplocos myrtacea Siebold & Zucc.",
+   "key": "3644048",
+   "count": 99
+  },
+  {
+   "name": "Setaria viridis (L.) P.Beauv.",
+   "key": "5289684",
+   "count": 99
+  },
+  {
+   "name": "Cercidiphyllum magnificum (Nakai) Nakai",
+   "key": "7262157",
+   "count": 99
+  },
+  {
+   "name": "Clematis patens C.Mooren & Decne.",
+   "key": "7277969",
+   "count": 99
+  },
+  {
+   "name": "Euphorbia pekinensis Rupr.",
+   "key": "3067750",
+   "count": 98
+  },
+  {
+   "name": "Crepidomanes liukiuense (Y.Yabe) K.Iwats.",
+   "key": "3608421",
+   "count": 98
+  },
+  {
+   "name": "Anemonopsis macrophylla Siebold & Zucc.",
+   "key": "3921650",
+   "count": 98
+  },
+  {
+   "name": "Thalictrum actaeifolium Siebold & Zucc.",
+   "key": "3926869",
+   "count": 98
+  },
+  {
+   "name": "Pogonia japonica Rchb.f.",
+   "key": "5308784",
+   "count": 98
+  },
+  {
+   "name": "Primula reinii Franch. & Sav.",
+   "key": "5640857",
+   "count": 98
+  },
+  {
+   "name": "Scirpus fuirenoides Maxim.",
+   "key": "2720132",
+   "count": 97
+  },
+  {
+   "name": "Veratrum stamineum Maxim.",
+   "key": "2742055",
+   "count": 97
+  },
+  {
+   "name": "Elaeagnus multiflora Thunb.",
+   "key": "3039272",
+   "count": 97
+  },
+  {
+   "name": "Glochidion obovatum Siebold & Zucc.",
+   "key": "3080932",
+   "count": 97
+  },
+  {
+   "name": "Cirsium buergeri Miq.",
+   "key": "3112944",
+   "count": 97
+  },
+  {
+   "name": "Cirsium purpuratum (Maxim.) Matsum.",
+   "key": "3113351",
+   "count": 97
+  },
+  {
+   "name": "Pyrola nephrophylla (Andres) Andres",
+   "key": "4170681",
+   "count": 97
+  },
+  {
+   "name": "Hydrilla verticillata (L.f.) Royle",
+   "key": "5329570",
+   "count": 97
+  },
+  {
+   "name": "Solidago decurrens Lour.",
+   "key": "5388989",
+   "count": 97
+  },
+  {
+   "name": "Wikstroemia sikokiana Franch. & Sav.",
+   "key": "5524177",
+   "count": 97
+  },
+  {
+   "name": "Potamogeton maackianus A.Benn.",
+   "key": "5642407",
+   "count": 97
+  },
+  {
+   "name": "Sedum formosanum N.E.Br.",
+   "key": "5688942",
+   "count": 97
+  },
+  {
+   "name": "Salix jessoensis Seemen",
+   "key": "7266857",
+   "count": 97
+  },
+  {
+   "name": "Maianthemum yesoense (Franch. & Sav.) LaFrankie",
+   "key": "2769387",
+   "count": 96
+  },
+  {
+   "name": "Cephalanthera falcata (Thunb.) Blume",
+   "key": "2795943",
+   "count": 96
+  },
+  {
+   "name": "Cirsium grandirosuliferum Kadota",
+   "key": "3113774",
+   "count": 96
+  },
+  {
+   "name": "Lysimachia mauritiana Lam.",
+   "key": "3169368",
+   "count": 96
+  },
+  {
+   "name": "Boykinia lycoctonifolia (Maxim.) Engl.",
+   "key": "3754029",
+   "count": 96
+  },
+  {
+   "name": "Zabelia integrifolia (Koidz.) Makino ex Ikuse & Kuros.",
+   "key": "3857365",
+   "count": 96
+  },
+  {
+   "name": "Viola rostrata Pursh",
+   "key": "5331225",
+   "count": 96
+  },
+  {
+   "name": "Ficus erecta Thunb.",
+   "key": "5571945",
+   "count": 96
+  },
+  {
+   "name": "Prunella prunelliformis (Maxim.) Makino",
+   "key": "5607843",
+   "count": 96
+  },
+  {
+   "name": "Dryopteris amurensis (Milde) Christ",
+   "key": "5656840",
+   "count": 96
+  },
+  {
+   "name": "Chimaphila japonica Miq.",
+   "key": "7327658",
+   "count": 96
+  },
+  {
+   "name": "Rhododendron weyrichii Maxim.",
+   "key": "7328791",
+   "count": 96
+  },
+  {
+   "name": "Artemisia pedunculosa Miq.",
+   "key": "3121143",
+   "count": 95
+  },
+  {
+   "name": "Ajuga yesoensis Maxim. ex Franch. & Sav.",
+   "key": "3886370",
+   "count": 95
+  },
+  {
+   "name": "Antrophyum obovatum Baker",
+   "key": "4047850",
+   "count": 95
+  },
+  {
+   "name": "Alpinia intermedia Gagnep.",
+   "key": "5302174",
+   "count": 95
+  },
+  {
+   "name": "Lonicera chamissoi Bunge",
+   "key": "5599161",
+   "count": 95
+  },
+  {
+   "name": "Lonicera strophiophora Franch.",
+   "key": "7272457",
+   "count": 95
+  },
+  {
+   "name": "Pulsatilla cernua (Thunb.) Bercht. & J.Presl",
+   "key": "7278021",
+   "count": 95
+  },
+  {
+   "name": "Carex tristachya Thunb.",
+   "key": "2725219",
+   "count": 94
+  },
+  {
+   "name": "Ainsliaea macroclinidioides Hayata",
+   "key": "3133784",
+   "count": 94
+  },
+  {
+   "name": "Polystichum ×izuense Sa.Kurata",
+   "key": "4047086",
+   "count": 94
+  },
+  {
+   "name": "Rhododendron diversipilosum (Nakai) Harmaja",
+   "key": "4164838",
+   "count": 94
+  },
+  {
+   "name": "Penthorum chinense Pursh",
+   "key": "4256028",
+   "count": 94
+  },
+  {
+   "name": "Persicaria thunbergii (Siebold & Zucc.) H.Gross",
+   "key": "7291143",
+   "count": 94
+  },
+  {
+   "name": "Deparia ×birii Fraser-Jenk.",
+   "key": "7577455",
+   "count": 94
+  },
+  {
+   "name": "Hymenasplenium obliquissimum (Hayata) Sugim.",
+   "key": "8272922",
+   "count": 94
+  },
+  {
+   "name": "Carex gibba Wahlenb.",
+   "key": "2729235",
+   "count": 93
+  },
+  {
+   "name": "Maianthemum viridiflorum (Nakai ex Makino & Nemoto) H.Li",
+   "key": "2769389",
+   "count": 93
+  },
+  {
+   "name": "Spiraea nervosa Franch. & Sav.",
+   "key": "3027239",
+   "count": 93
+  },
+  {
+   "name": "Sanguisorba albiflora Makino",
+   "key": "3029391",
+   "count": 93
+  },
+  {
+   "name": "Parasenecio hastatus (L.) H.Koyama",
+   "key": "3090393",
+   "count": 93
+  },
+  {
+   "name": "Cirsium kagamontanum Nakai",
+   "key": "3112768",
+   "count": 93
+  },
+  {
+   "name": "Lysimachia japonica Thunb.",
+   "key": "3169390",
+   "count": 93
+  },
+  {
+   "name": "Acer tataricum L.",
+   "key": "3189843",
+   "count": 93
+  },
+  {
+   "name": "Hymenophyllum riukiuense Christ",
+   "key": "3608925",
+   "count": 93
+  },
+  {
+   "name": "Acer maximowiczianum Miq.",
+   "key": "3768422",
+   "count": 93
+  },
+  {
+   "name": "Gentiana thunbergii (G.Don) Griseb.",
+   "key": "3840095",
+   "count": 93
+  },
+  {
+   "name": "Spodiopogon depauperatus Hack.",
+   "key": "4152802",
+   "count": 93
+  },
+  {
+   "name": "Athyrium atkinsonii Bedd.",
+   "key": "5644756",
+   "count": 93
+  },
+  {
+   "name": "Gentiana makinoi Kusn.",
+   "key": "8225259",
+   "count": 93
+  },
+  {
+   "name": "Pleioblastus simonii (Carrière) Nakai",
+   "key": "2705962",
+   "count": 92
+  },
+  {
+   "name": "Alnus serrulatoides Callier",
+   "key": "2876509",
+   "count": 92
+  },
+  {
+   "name": "Magnolia obovata Thunb.",
+   "key": "3153160",
+   "count": 92
+  },
+  {
+   "name": "Diplazium deciduum N.Ohta & M.Takamiya",
+   "key": "4016466",
+   "count": 92
+  },
+  {
+   "name": "Aconitum pterocaule Koidz.",
+   "key": "7276738",
+   "count": 92
+  },
+  {
+   "name": "Skimmia japonica Thunb.",
+   "key": "7740617",
+   "count": 92
+  },
+  {
+   "name": "Persicaria extremiorientalis (Vorosch.) Tzvelev",
+   "key": "8629566",
+   "count": 92
+  },
+  {
+   "name": "Asplenium viride Huds.",
+   "key": "2650716",
+   "count": 91
+  },
+  {
+   "name": "Carex lanceolata Boott",
+   "key": "2729588",
+   "count": 91
+  },
+  {
+   "name": "Lilium auratum Lindl.",
+   "key": "2753106",
+   "count": 91
+  },
+  {
+   "name": "Arisaema yamatense (Nakai) Nakai",
+   "key": "2867057",
+   "count": 91
+  },
+  {
+   "name": "Helonias breviscapa (Maxim.) N.Tanaka",
+   "key": "5295788",
+   "count": 91
+  }
+ ],
+ "provinces": [
+  {
+   "name": "Kagoshima Pref.",
+   "count": 40870
+  },
+  {
+   "name": "Shizuoka Pref.",
+   "count": 38275
+  },
+  {
+   "name": "Nagano Pref.",
+   "count": 31874
+  },
+  {
+   "name": "Tokyo Pref.",
+   "count": 28969
+  },
+  {
+   "name": "Hokkaido Pref.",
+   "count": 27125
+  },
+  {
+   "name": "Okinawa Pref.",
+   "count": 22199
+  },
+  {
+   "name": "Saitama Pref.",
+   "count": 18730
+  },
+  {
+   "name": "Chiba Pref.",
+   "count": 15438
+  },
+  {
+   "name": "Gifu Pref.",
+   "count": 14806
+  },
+  {
+   "name": "Mie Pref.",
+   "count": 13761
+  },
+  {
+   "name": "Kumamoto Pref.",
+   "count": 13213
+  },
+  {
+   "name": "Hyogo Pref.",
+   "count": 12983
+  },
+  {
+   "name": "Kochi Pref.",
+   "count": 12725
+  },
+  {
+   "name": "Kyoto Pref.",
+   "count": 12571
+  },
+  {
+   "name": "Niigata Pref.",
+   "count": 12206
+  },
+  {
+   "name": "Kanagawa Pref.",
+   "count": 11857
+  },
+  {
+   "name": "Yamagata Pref.",
+   "count": 11736
+  },
+  {
+   "name": "Wakayama Pref.",
+   "count": 11472
+  },
+  {
+   "name": "Gunma Pref.",
+   "count": 11349
+  },
+  {
+   "name": "Miyazaki Pref.",
+   "count": 11247
+  },
+  {
+   "name": "Yamanashi Pref.",
+   "count": 10439
+  },
+  {
+   "name": "Aichi Pref.",
+   "count": 10130
+  },
+  {
+   "name": "Tochigi Pref.",
+   "count": 9898
+  },
+  {
+   "name": "Hiroshima Pref.",
+   "count": 9521
+  },
+  {
+   "name": "Fukushima Pref.",
+   "count": 9325
+  },
+  {
+   "name": "Iwate Pref.",
+   "count": 8986
+  },
+  {
+   "name": "Okayama Pref.",
+   "count": 8964
+  },
+  {
+   "name": "Ibaraki Pref.",
+   "count": 8659
+  },
+  {
+   "name": "Fukuoka Pref.",
+   "count": 7759
+  },
+  {
+   "name": "Ehime Pref.",
+   "count": 7681
+  },
+  {
+   "name": "Aomori Pref.",
+   "count": 7462
+  },
+  {
+   "name": "Yamaguchi Pref.",
+   "count": 7287
+  },
+  {
+   "name": "Tokushima Pref.",
+   "count": 6664
+  },
+  {
+   "name": "Akita Pref.",
+   "count": 6327
+  },
+  {
+   "name": "Nagasaki Pref.",
+   "count": 6284
+  },
+  {
+   "name": "Nara Pref.",
+   "count": 6163
+  },
+  {
+   "name": "Miyagi Pref.",
+   "count": 6115
+  },
+  {
+   "name": "Ishikawa Pref.",
+   "count": 5915
+  },
+  {
+   "name": "Oita Pref.",
+   "count": 5721
+  },
+  {
+   "name": "Shiga Pref.",
+   "count": 5660
+  },
+  {
+   "name": "Fukui Pref.",
+   "count": 5527
+  },
+  {
+   "name": "Toyama Pref.",
+   "count": 4849
+  },
+  {
+   "name": "Shimane Pref.",
+   "count": 4733
+  },
+  {
+   "name": "Tottori Pref.",
+   "count": 4157
+  },
+  {
+   "name": "Saga Pref.",
+   "count": 3132
+  },
+  {
+   "name": "Kagawa Pref.",
+   "count": 2875
+  },
+  {
+   "name": "Osaka Pref.",
+   "count": 2822
+  }
+ ],
+ "top_species_by_prefecture": [
+  {
+   "species": "Zostera marina L.",
+   "species_key": "2863967",
+   "total": 4837,
+   "prefectures": [
+    {
+     "name": "Hokkaido Pref.",
+     "count": 377
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 293
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 246
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 245
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 235
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 228
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 218
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 196
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 181
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 179
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 178
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 178
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 176
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 158
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 156
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 146
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 141
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 135
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 130
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 120
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 116
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 112
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 111
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 110
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 99
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 92
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 65
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 64
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 51
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 40
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 30
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 30
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "species": "Athyrium vidalii (Franch. & Sav.) Nakai",
+   "species_key": "7289194",
+   "total": 4513,
+   "prefectures": [
+    {
+     "name": "Hokkaido Pref.",
+     "count": 308
+    },
+    {
+     "name": "Saitama Pref.",
+     "count": 304
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 273
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 265
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 180
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 175
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 171
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 165
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 161
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 133
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 131
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 125
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 124
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 114
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 107
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 105
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 95
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 92
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 91
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 80
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 80
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 79
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 75
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 75
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 70
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 69
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 63
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 61
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 59
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 58
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 57
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 57
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 56
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 53
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 51
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 49
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 48
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 47
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 46
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 36
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 33
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 25
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 20
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 18
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 15
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 14
+    }
+   ]
+  },
+  {
+   "species": "Cyrtomium fortunei J.Sm.",
+   "species_key": "2650827",
+   "total": 4069,
+   "prefectures": [
+    {
+     "name": "Shizuoka Pref.",
+     "count": 277
+    },
+    {
+     "name": "Saitama Pref.",
+     "count": 271
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 222
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 173
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 157
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 150
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 132
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 131
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 118
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 106
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 106
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 103
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 102
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 100
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 98
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 97
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 94
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 92
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 92
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 91
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 88
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 86
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 81
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 75
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 73
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 73
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 73
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 70
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 69
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 61
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 59
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 57
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 56
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 51
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 50
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 44
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 42
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 40
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 34
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 34
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 33
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 33
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 29
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 26
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 19
+    },
+    {
+     "name": "Hokkaido Pref.",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "species": "Leptogramma mollissima (Fisch. ex Kunze) Ching",
+   "species_key": "7321222",
+   "total": 3774,
+   "prefectures": [
+    {
+     "name": "Shizuoka Pref.",
+     "count": 278
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 211
+    },
+    {
+     "name": "Saitama Pref.",
+     "count": 183
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 168
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 163
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 113
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 112
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 109
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 103
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 103
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 99
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 96
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 96
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 94
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 93
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 91
+    },
+    {
+     "name": "Hokkaido Pref.",
+     "count": 90
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 90
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 89
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 88
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 87
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 83
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 81
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 79
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 76
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 75
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 67
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 58
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 58
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 55
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 54
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 53
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 50
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 49
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 49
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 48
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 40
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 35
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 35
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 34
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 29
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 25
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 24
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 23
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 17
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 16
+    },
+    {
+     "name": "Okinawa Pref.",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "species": "Dryopteris erythrosora (D.C.Eaton) Kuntze",
+   "species_key": "7157952",
+   "total": 3506,
+   "prefectures": [
+    {
+     "name": "Shizuoka Pref.",
+     "count": 355
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 279
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 199
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 154
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 144
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 134
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 127
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 117
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 114
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 111
+    },
+    {
+     "name": "Saitama Pref.",
+     "count": 108
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 97
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 95
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 92
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 92
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 91
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 87
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 80
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 73
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 72
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 70
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 68
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 61
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 53
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 52
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 50
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 46
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 41
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 39
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 39
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 39
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 38
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 35
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 35
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 35
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 33
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 31
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 27
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 23
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 19
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 16
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 15
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 9
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 7
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "species": "Spicantopsis niponica (Kunze) Nakai",
+   "species_key": "4078653",
+   "total": 3504,
+   "prefectures": [
+    {
+     "name": "Hokkaido Pref.",
+     "count": 234
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 211
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 176
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 167
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 160
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 155
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 142
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 126
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 109
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 107
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 96
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 94
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 91
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 87
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 84
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 76
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 71
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 71
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 70
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 69
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 68
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 68
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 67
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 66
+    },
+    {
+     "name": "Saitama Pref.",
+     "count": 65
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 62
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 55
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 50
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 49
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 49
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 48
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 47
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 46
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 45
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 42
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 42
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 40
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 35
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 31
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 29
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 25
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 22
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 20
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 18
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 11
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "species": "Pteridium aquilinum (L.) Kuhn",
+   "species_key": "5275012",
+   "total": 3469,
+   "prefectures": [
+    {
+     "name": "Hokkaido Pref.",
+     "count": 396
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 179
+    },
+    {
+     "name": "Saitama Pref.",
+     "count": 166
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 156
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 139
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 118
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 113
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 107
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 99
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 93
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 92
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 89
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 87
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 83
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 77
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 73
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 72
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 72
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 71
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 67
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 62
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 61
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 59
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 55
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 55
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 55
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 54
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 54
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 51
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 46
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 45
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 44
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 44
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 41
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 37
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 36
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 36
+    },
+    {
+     "name": "Okinawa Pref.",
+     "count": 35
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 34
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 33
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 32
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 30
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 29
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 27
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 25
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 22
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 18
+    }
+   ]
+  },
+  {
+   "species": "Deparia pycnosora (Christ) M.Kato",
+   "species_key": "7125851",
+   "total": 3466,
+   "prefectures": [
+    {
+     "name": "Hokkaido Pref.",
+     "count": 625
+    },
+    {
+     "name": "Saitama Pref.",
+     "count": 281
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 253
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 175
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 137
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 129
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 123
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 122
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 106
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 104
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 85
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 84
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 80
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 74
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 73
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 72
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 62
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 57
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 50
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 49
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 48
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 43
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 43
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 42
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 39
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 39
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 37
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 37
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 36
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 36
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 35
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 34
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 33
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 31
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 27
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 26
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 24
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 23
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 22
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 15
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 14
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 11
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 10
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 9
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 7
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "species": "Huperzia serrata (Thunb.) Trevis.",
+   "species_key": "2688470",
+   "total": 3463,
+   "prefectures": [
+    {
+     "name": "Kagoshima Pref.",
+     "count": 272
+    },
+    {
+     "name": "Hokkaido Pref.",
+     "count": 269
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 199
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 123
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 118
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 115
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 111
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 110
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 106
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 105
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 104
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 98
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 96
+    },
+    {
+     "name": "Saitama Pref.",
+     "count": 89
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 86
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 85
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 84
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 77
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 75
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 75
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 64
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 62
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 62
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 58
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 57
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 54
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 53
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 51
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 50
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 48
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 48
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 43
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 42
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 40
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 40
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 38
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 38
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 35
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 34
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 28
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 26
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 21
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 21
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 20
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 18
+    },
+    {
+     "name": "Okinawa Pref.",
+     "count": 9
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "species": "Equisetum arvense L.",
+   "species_key": "7924597",
+   "total": 3412,
+   "prefectures": [
+    {
+     "name": "Hokkaido Pref.",
+     "count": 417
+    },
+    {
+     "name": "Saitama Pref.",
+     "count": 195
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 129
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 124
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 106
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 105
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 101
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 99
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 98
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 98
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 90
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 89
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 88
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 88
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 80
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 78
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 78
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 77
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 74
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 72
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 71
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 70
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 67
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 67
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 56
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 55
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 54
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 52
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 51
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 50
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 49
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 46
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 44
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 44
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 43
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 42
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 37
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 36
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 33
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 31
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 28
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 25
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 20
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 20
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 19
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "species": "Polystichum polyblepharon (Roem. ex Kunze) C.Presl",
+   "species_key": "7158449",
+   "total": 3324,
+   "prefectures": [
+    {
+     "name": "Kanagawa Pref.",
+     "count": 287
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 274
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 204
+    },
+    {
+     "name": "Saitama Pref.",
+     "count": 201
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 127
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 124
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 109
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 104
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 103
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 101
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 98
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 95
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 94
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 91
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 89
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 88
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 74
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 74
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 73
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 72
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 68
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 66
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 66
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 64
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 59
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 56
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 54
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 48
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 41
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 37
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 35
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 29
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 29
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 26
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 26
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 25
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 22
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 20
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 20
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 17
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 14
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 13
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 4
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "species": "Athyrium yokoscense (Franch. & Sav.) Christ",
+   "species_key": "5644228",
+   "total": 3280,
+   "prefectures": [
+    {
+     "name": "Saitama Pref.",
+     "count": 344
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 326
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 251
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 200
+    },
+    {
+     "name": "Hokkaido Pref.",
+     "count": 178
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 145
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 137
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 134
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 121
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 118
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 108
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 107
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 96
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 88
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 83
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 81
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 65
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 60
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 48
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 48
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 40
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 39
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 37
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 37
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 36
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 31
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 29
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 28
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 26
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 25
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 24
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 23
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 23
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 23
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 22
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 21
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 18
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 12
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 9
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 8
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 7
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 7
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 5
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 5
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 4
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "species": "Osmunda japonica Thunb.",
+   "species_key": "3645928",
+   "total": 3275,
+   "prefectures": [
+    {
+     "name": "Saitama Pref.",
+     "count": 213
+    },
+    {
+     "name": "Hokkaido Pref.",
+     "count": 189
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 152
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 151
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 130
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 110
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 102
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 93
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 93
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 89
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 87
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 86
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 85
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 85
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 81
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 79
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 78
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 74
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 71
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 70
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 69
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 69
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 69
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 68
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 66
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 65
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 61
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 58
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 50
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 48
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 44
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 42
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 41
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 41
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 36
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 35
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 34
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 32
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 32
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 32
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 30
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 30
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 30
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 28
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 28
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 19
+    }
+   ]
+  },
+  {
+   "species": "Asplenium incisum Thunb.",
+   "species_key": "7751805",
+   "total": 2898,
+   "prefectures": [
+    {
+     "name": "Nagano Pref.",
+     "count": 164
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 139
+    },
+    {
+     "name": "Saitama Pref.",
+     "count": 127
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 126
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 104
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 103
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 101
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 86
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 83
+    },
+    {
+     "name": "Hokkaido Pref.",
+     "count": 77
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 77
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 74
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 73
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 73
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 68
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 67
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 65
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 61
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 60
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 60
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 58
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 55
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 53
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 53
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 52
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 51
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 50
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 49
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 48
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 48
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 47
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 47
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 46
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 46
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 45
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 44
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 40
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 38
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 38
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 34
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 33
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 31
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 29
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 27
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 26
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 22
+    }
+   ]
+  },
+  {
+   "species": "Sitobolium hirsutum (Sw.) L.A.Triana & Sundue",
+   "species_key": "12243617",
+   "total": 2847,
+   "prefectures": [
+    {
+     "name": "Saitama Pref.",
+     "count": 187
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 184
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 134
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 133
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 124
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 101
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 95
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 95
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 85
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 78
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 70
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 70
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 70
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 69
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 66
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 65
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 62
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 60
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 57
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 56
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 56
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 55
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 51
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 50
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 50
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 49
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 49
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 49
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 48
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 47
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 43
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 39
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 38
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 37
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 35
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 32
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 32
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 31
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 30
+    },
+    {
+     "name": "Hokkaido Pref.",
+     "count": 30
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 30
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 29
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 28
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 20
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 15
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 13
+    }
+   ]
+  },
+  {
+   "species": "Anisocampium niponicum (Mett.) Yea C.Liu, W.L.Chiou & M.Kato",
+   "species_key": "8241853",
+   "total": 2724,
+   "prefectures": [
+    {
+     "name": "Saitama Pref.",
+     "count": 262
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 173
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 156
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 144
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 114
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 99
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 94
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 89
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 84
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 83
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 76
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 72
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 72
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 69
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 67
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 65
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 59
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 58
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 57
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 56
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 55
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 55
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 53
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 50
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 46
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 39
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 39
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 38
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 35
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 34
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 34
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 34
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 30
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 29
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 29
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 28
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 26
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 19
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 19
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 19
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 16
+    },
+    {
+     "name": "Hokkaido Pref.",
+     "count": 13
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 11
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 9
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 8
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "species": "Arachniodes miqueliana (Maxim. ex Franch. & Sav.) Ohwi",
+   "species_key": "4039940",
+   "total": 2655,
+   "prefectures": [
+    {
+     "name": "Hokkaido Pref.",
+     "count": 265
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 217
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 169
+    },
+    {
+     "name": "Saitama Pref.",
+     "count": 167
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 139
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 126
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 115
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 110
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 105
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 99
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 97
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 94
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 82
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 65
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 61
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 57
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 55
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 52
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 44
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 44
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 44
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 41
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 41
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 38
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 34
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 32
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 31
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 27
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 25
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 23
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 23
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 22
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 17
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 16
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 13
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 11
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 11
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 8
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 8
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 8
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 7
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 5
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 3
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 3
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "species": "Dryopteris uniformis (Makino) Makino",
+   "species_key": "7319140",
+   "total": 2616,
+   "prefectures": [
+    {
+     "name": "Saitama Pref.",
+     "count": 248
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 180
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 99
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 94
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 92
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 89
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 88
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 87
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 85
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 79
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 75
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 75
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 74
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 66
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 64
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 63
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 63
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 62
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 61
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 60
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 60
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 59
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 53
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 49
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 48
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 46
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 43
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 43
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 41
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 40
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 32
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 31
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 29
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 28
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 27
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 25
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 25
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 24
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 23
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 22
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 20
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 16
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 15
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 7
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "species": "Coniogramme intermedia Hieron.",
+   "species_key": "7335657",
+   "total": 2616,
+   "prefectures": [
+    {
+     "name": "Saitama Pref.",
+     "count": 263
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 175
+    },
+    {
+     "name": "Hokkaido Pref.",
+     "count": 172
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 119
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 101
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 82
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 81
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 71
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 70
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 69
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 66
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 63
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 62
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 60
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 60
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 57
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 56
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 55
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 53
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 53
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 52
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 50
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 49
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 48
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 44
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 43
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 41
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 39
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 37
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 36
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 35
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 32
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 31
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 29
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 28
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 27
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 27
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 26
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 24
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 22
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 21
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 21
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 20
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 19
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 14
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 13
+    }
+   ]
+  },
+  {
+   "species": "Odontosoria chinensis (L.) J.Sm.",
+   "species_key": "2650747",
+   "total": 2615,
+   "prefectures": [
+    {
+     "name": "Kagoshima Pref.",
+     "count": 255
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 184
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 167
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 114
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 108
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 101
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 100
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 99
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 99
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 89
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 86
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 84
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 82
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 78
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 77
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 77
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 69
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 68
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 63
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 63
+    },
+    {
+     "name": "Okinawa Pref.",
+     "count": 62
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 55
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 46
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 45
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 40
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 39
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 36
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 35
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 32
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 30
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 29
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 24
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 20
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 18
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 15
+    },
+    {
+     "name": "Saitama Pref.",
+     "count": 9
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 8
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 5
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 2
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "species": "Adiantum pedatum L.",
+   "species_key": "2651832",
+   "total": 2533,
+   "prefectures": [
+    {
+     "name": "Hokkaido Pref.",
+     "count": 447
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 179
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 159
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 139
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 128
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 110
+    },
+    {
+     "name": "Saitama Pref.",
+     "count": 99
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 97
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 95
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 94
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 92
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 85
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 67
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 64
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 46
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 46
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 44
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 43
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 40
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 37
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 36
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 36
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 35
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 34
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 34
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 34
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 33
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 29
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 25
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 22
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 20
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 19
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 17
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 15
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 9
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 8
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 6
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 6
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "species": "Arachniodes standishii (T.Moore) Ohwi",
+   "species_key": "4039547",
+   "total": 2477,
+   "prefectures": [
+    {
+     "name": "Hokkaido Pref.",
+     "count": 219
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 121
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 119
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 115
+    },
+    {
+     "name": "Saitama Pref.",
+     "count": 98
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 92
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 91
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 87
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 84
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 79
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 78
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 72
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 70
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 70
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 64
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 64
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 60
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 56
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 54
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 52
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 51
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 49
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 48
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 48
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 47
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 46
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 45
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 39
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 36
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 36
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 35
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 29
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 27
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 26
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 24
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 23
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 23
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 21
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 20
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 15
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 13
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 12
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 7
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 7
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 3
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "species": "Diplopterygium glaucum (Thunb. ex Houtt.) Nakai",
+   "species_key": "2651567",
+   "total": 2476,
+   "prefectures": [
+    {
+     "name": "Shizuoka Pref.",
+     "count": 197
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 174
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 115
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 107
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 106
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 97
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 97
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 95
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 90
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 83
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 82
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 82
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 73
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 71
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 69
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 68
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 64
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 63
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 59
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 56
+    },
+    {
+     "name": "Saitama Pref.",
+     "count": 55
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 54
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 50
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 47
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 44
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 42
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 42
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 40
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 39
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 36
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 36
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 33
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 33
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 24
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 12
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 11
+    },
+    {
+     "name": "Okinawa Pref.",
+     "count": 9
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 8
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 6
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 5
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "species": "Microlepia marginata (Houtt.) C.Chr.",
+   "species_key": "7265907",
+   "total": 2474,
+   "prefectures": [
+    {
+     "name": "Shizuoka Pref.",
+     "count": 232
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 217
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 139
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 117
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 108
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 102
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 97
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 95
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 87
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 87
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 82
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 79
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 68
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 68
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 66
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 64
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 64
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 54
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 53
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 49
+    },
+    {
+     "name": "Saitama Pref.",
+     "count": 49
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 45
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 44
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 42
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 41
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 41
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 39
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 38
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 36
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 28
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 24
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 22
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 20
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 19
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 18
+    },
+    {
+     "name": "Okinawa Pref.",
+     "count": 16
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 9
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 8
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 4
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "species": "Deparia japonica (Thunb.) M.Kato",
+   "species_key": "2650993",
+   "total": 2421,
+   "prefectures": [
+    {
+     "name": "Saitama Pref.",
+     "count": 217
+    },
+    {
+     "name": "Shizuoka Pref.",
+     "count": 137
+    },
+    {
+     "name": "Niigata Pref.",
+     "count": 102
+    },
+    {
+     "name": "Okayama Pref.",
+     "count": 95
+    },
+    {
+     "name": "Hiroshima Pref.",
+     "count": 91
+    },
+    {
+     "name": "Aichi Pref.",
+     "count": 85
+    },
+    {
+     "name": "Gifu Pref.",
+     "count": 77
+    },
+    {
+     "name": "Hyogo Pref.",
+     "count": 74
+    },
+    {
+     "name": "Miyazaki Pref.",
+     "count": 73
+    },
+    {
+     "name": "Yamagata Pref.",
+     "count": 73
+    },
+    {
+     "name": "Nagano Pref.",
+     "count": 70
+    },
+    {
+     "name": "Wakayama Pref.",
+     "count": 66
+    },
+    {
+     "name": "Chiba Pref.",
+     "count": 65
+    },
+    {
+     "name": "Tokyo Pref.",
+     "count": 65
+    },
+    {
+     "name": "Kanagawa Pref.",
+     "count": 60
+    },
+    {
+     "name": "Kumamoto Pref.",
+     "count": 60
+    },
+    {
+     "name": "Akita Pref.",
+     "count": 58
+    },
+    {
+     "name": "Ishikawa Pref.",
+     "count": 55
+    },
+    {
+     "name": "Kagoshima Pref.",
+     "count": 52
+    },
+    {
+     "name": "Kyoto Pref.",
+     "count": 51
+    },
+    {
+     "name": "Mie Pref.",
+     "count": 49
+    },
+    {
+     "name": "Ibaraki Pref.",
+     "count": 47
+    },
+    {
+     "name": "Ehime Pref.",
+     "count": 43
+    },
+    {
+     "name": "Miyagi Pref.",
+     "count": 41
+    },
+    {
+     "name": "Aomori Pref.",
+     "count": 40
+    },
+    {
+     "name": "Fukuoka Pref.",
+     "count": 40
+    },
+    {
+     "name": "Tottori Pref.",
+     "count": 40
+    },
+    {
+     "name": "Kochi Pref.",
+     "count": 38
+    },
+    {
+     "name": "Iwate Pref.",
+     "count": 37
+    },
+    {
+     "name": "Gunma Pref.",
+     "count": 36
+    },
+    {
+     "name": "Oita Pref.",
+     "count": 34
+    },
+    {
+     "name": "Fukui Pref.",
+     "count": 33
+    },
+    {
+     "name": "Nagasaki Pref.",
+     "count": 31
+    },
+    {
+     "name": "Shiga Pref.",
+     "count": 31
+    },
+    {
+     "name": "Toyama Pref.",
+     "count": 31
+    },
+    {
+     "name": "Tochigi Pref.",
+     "count": 30
+    },
+    {
+     "name": "Yamanashi Pref.",
+     "count": 29
+    },
+    {
+     "name": "Kagawa Pref.",
+     "count": 27
+    },
+    {
+     "name": "Nara Pref.",
+     "count": 27
+    },
+    {
+     "name": "Fukushima Pref.",
+     "count": 26
+    },
+    {
+     "name": "Tokushima Pref.",
+     "count": 22
+    },
+    {
+     "name": "Osaka Pref.",
+     "count": 20
+    },
+    {
+     "name": "Saga Pref.",
+     "count": 19
+    },
+    {
+     "name": "Shimane Pref.",
+     "count": 14
+    },
+    {
+     "name": "Yamaguchi Pref.",
+     "count": 10
+    }
+   ]
+  }
+ ]
+}

@@ -67,8 +67,11 @@ pub fn lookup_for_query(query: &str, max_results: usize) -> Vec<&'static StrongE
             }
         }
     }
-    // 2. Transliteration / lemma / exact keyword match
-    let stop = ["the", "and", "for", "with", "what", "does", "mean", "this", "that", "from", "greek", "hebrew", "english", "explain", "verse", "word", "each", "strong", "strongs", "john", "psalm", "genesis", "give", "definition", "about", "into", "your"];
+    // 2. Transliteration / lemma match (and English definition match ONLY when explicitly asking lexical/Strong's questions)
+    let is_lexical_intent = ["greek", "hebrew", "aramaic", "strong", "lexicon", "transliterat", "root", "original word", "ギリシャ語", "ヘブライ語"]
+        .iter()
+        .any(|kw| ql.contains(kw));
+    let stop = ["the", "and", "for", "with", "what", "does", "mean", "this", "that", "from", "greek", "hebrew", "english", "explain", "verse", "word", "each", "strong", "strongs", "john", "psalm", "genesis", "give", "definition", "about", "into", "your", "replace"];
     for tok in &tokens {
         if stop.contains(&tok.as_str()) {
             continue;
@@ -79,7 +82,7 @@ pub fn lookup_for_query(query: &str, max_results: usize) -> Vec<&'static StrongE
             }
             let tl = e.transliteration.to_lowercase();
             let dl = e.definition.to_lowercase();
-            if tl == *tok || (!e.lemma.is_empty() && query.contains(&e.lemma)) || (tok.len() >= 5 && dl.contains(tok.as_str())) {
+            if tl == *tok || (!e.lemma.is_empty() && query.contains(&e.lemma)) || (is_lexical_intent && tok.len() >= 5 && dl.contains(tok.as_str())) {
                 out.push(e);
                 if out.len() >= max_results {
                     return out;

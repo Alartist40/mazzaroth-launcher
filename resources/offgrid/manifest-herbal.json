@@ -1,0 +1,221 @@
+{
+ "workstream": "herbal",
+ "generated": "2026-12-18",
+ "base_path": "documentation/data/work/herbal/",
+ "summary": {
+  "documents": 9,
+  "redistributable_docs": 5,
+  "personal_use_only_docs": 4,
+  "chapters": 1576,
+  "sections": 4467,
+  "chars": 9926684,
+  "doc_bytes": 10621886,
+  "structured_files": 10
+ },
+ "documents": [
+  {
+   "id": "kings-american-dispensatory-a-c",
+   "title": "King's American Dispensatory (1898) — A–C",
+   "category": "herbal",
+   "language": "en",
+   "license": "public-domain",
+   "personal_use_only": false,
+   "tier": "redistributable",
+   "source": "King's American Dispensatory, 1898, by Harvey Wickes Felter, M.D. and John Uri Lloyd, Phr.M., Ph.D. Scanned and transcribed by Henriette Kress (henriettes-herb.com).",
+   "publisher": "Henriette's Herbal Homepage",
+   "license_url": "https://henriettes-herb.com/eclectic/copyright.html",
+   "retrieved_date": "2026-12-18",
+   "path": "docs/kings-american-dispensatory-a-c.json",
+   "chapters": 204,
+   "sections": 1183,
+   "chars": 1780070,
+   "bytes": 1928152
+  },
+  {
+   "id": "kings-american-dispensatory-d-h",
+   "title": "King's American Dispensatory (1898) — D–H",
+   "category": "herbal",
+   "language": "en",
+   "license": "public-domain",
+   "personal_use_only": false,
+   "tier": "redistributable",
+   "source": "King's American Dispensatory, 1898, by Harvey Wickes Felter, M.D. and John Uri Lloyd, Phr.M., Ph.D. Scanned and transcribed by Henriette Kress (henriettes-herb.com).",
+   "publisher": "Henriette's Herbal Homepage",
+   "license_url": "https://henriettes-herb.com/eclectic/copyright.html",
+   "retrieved_date": "2026-12-18",
+   "path": "docs/kings-american-dispensatory-d-h.json",
+   "chapters": 105,
+   "sections": 548,
+   "chars": 928114,
+   "bytes": 999762
+  },
+  {
+   "id": "kings-american-dispensatory-i-o",
+   "title": "King's American Dispensatory (1898) — I–O",
+   "category": "herbal",
+   "language": "en",
+   "license": "public-domain",
+   "personal_use_only": false,
+   "tier": "redistributable",
+   "source": "King's American Dispensatory, 1898, by Harvey Wickes Felter, M.D. and John Uri Lloyd, Phr.M., Ph.D. Scanned and transcribed by Henriette Kress (henriettes-herb.com).",
+   "publisher": "Henriette's Herbal Homepage",
+   "license_url": "https://henriettes-herb.com/eclectic/copyright.html",
+   "retrieved_date": "2026-12-18",
+   "path": "docs/kings-american-dispensatory-i-o.json",
+   "chapters": 103,
+   "sections": 532,
+   "chars": 793692,
+   "bytes": 862616
+  },
+  {
+   "id": "kings-american-dispensatory-p-s",
+   "title": "King's American Dispensatory (1898) — P–S",
+   "category": "herbal",
+   "language": "en",
+   "license": "public-domain",
+   "personal_use_only": false,
+   "tier": "redistributable",
+   "source": "King's American Dispensatory, 1898, by Harvey Wickes Felter, M.D. and John Uri Lloyd, Phr.M., Ph.D. Scanned and transcribed by Henriette Kress (henriettes-herb.com).",
+   "publisher": "Henriette's Herbal Homepage",
+   "license_url": "https://henriettes-herb.com/eclectic/copyright.html",
+   "retrieved_date": "2026-12-18",
+   "path": "docs/kings-american-dispensatory-p-s.json",
+   "chapters": 125,
+   "sections": 654,
+   "chars": 1084296,
+   "bytes": 1170056
+  },
+  {
+   "id": "kings-american-dispensatory-t-z",
+   "title": "King's American Dispensatory (1898) — T–Z",
+   "category": "herbal",
+   "language": "en",
+   "license": "public-domain",
+   "personal_use_only": false,
+   "tier": "redistributable",
+   "source": "King's American Dispensatory, 1898, by Harvey Wickes Felter, M.D. and John Uri Lloyd, Phr.M., Ph.D. Scanned and transcribed by Henriette Kress (henriettes-herb.com).",
+   "publisher": "Henriette's Herbal Homepage",
+   "license_url": "https://henriettes-herb.com/eclectic/copyright.html",
+   "retrieved_date": "2026-12-18",
+   "path": "docs/kings-american-dispensatory-t-z.json",
+   "chapters": 58,
+   "sections": 288,
+   "chars": 459819,
+   "bytes": 498876
+  },
+  {
+   "id": "grieve-modern-herbal-1931",
+   "title": "A Modern Herbal (Maud Grieve, 1931)",
+   "category": "herbal",
+   "language": "en",
+   "license": "personal-use-only",
+   "personal_use_only": true,
+   "tier": "personal-use-only",
+   "source": "A Modern Herbal, Maud Grieve, 1931; OCR text from Internet Archive item herbal-dictionary (Herbal dictionary_djvu.txt).",
+   "publisher": "Internet Archive / original 1931 publisher",
+   "license_url": "https://archive.org/details/herbal-dictionary",
+   "retrieved_date": "2026-12-18",
+   "path": "personal-use/grieve-modern-herbal-1931.json",
+   "chapters": 594,
+   "sections": 688,
+   "chars": 1932365,
+   "bytes": 2051692
+  },
+  {
+   "id": "jp18-crude-drugs-and-related-drugs",
+   "title": "Japanese Pharmacopoeia 18th Edition — Crude Drugs and Related Drugs",
+   "category": "herbal",
+   "language": "en",
+   "license": "personal-use-only",
+   "personal_use_only": true,
+   "tier": "personal-use-only",
+   "source": "Official English JP18 text, Crude Drugs and Related Drugs (MHLW PDF https://www.mhlw.go.jp/content/11120000/000904450.pdf), linked from PMDA JP18 page.",
+   "publisher": "Ministry of Health, Labour and Welfare, Japan (MHLW) / Pharmaceuticals and Medical Devices Agency (PMDA)",
+   "license_url": "https://www.pmda.go.jp/english/rs-sb-std/standards-development/jp/0029.html",
+   "retrieved_date": "2026-12-18",
+   "path": "personal-use/jp18-crude-drugs-and-related-drugs.json",
+   "chapters": 327,
+   "sections": 371,
+   "chars": 1468288,
+   "bytes": 1575949
+  },
+  {
+   "id": "who-monographs-medicinal-plants-v1",
+   "title": "WHO Monographs on Selected Medicinal Plants, Volume 1 (1999)",
+   "category": "herbal",
+   "language": "en",
+   "license": "personal-use-only",
+   "personal_use_only": true,
+   "tier": "personal-use-only",
+   "source": "WHO publication, ISBN 92 4 154517 8; PDF text extracted from the official WHO/IRIS copy.",
+   "publisher": "World Health Organization",
+   "license_url": "https://www.who.int/about/policies/publishing/copyright",
+   "retrieved_date": "2026-12-18",
+   "path": "personal-use/who-monographs-medicinal-plants-v1.json",
+   "chapters": 29,
+   "sections": 90,
+   "chars": 654389,
+   "bytes": 679178
+  },
+  {
+   "id": "who-monographs-medicinal-plants-v2",
+   "title": "WHO Monographs on Selected Medicinal Plants, Volume 2 (2002)",
+   "category": "herbal",
+   "language": "en",
+   "license": "personal-use-only",
+   "personal_use_only": true,
+   "tier": "personal-use-only",
+   "source": "WHO publication, ISBN 92 4 154537 2; PDF text extracted from the official WHO/IRIS copy.",
+   "publisher": "World Health Organization",
+   "license_url": "https://www.who.int/about/policies/publishing/copyright",
+   "retrieved_date": "2026-12-18",
+   "path": "personal-use/who-monographs-medicinal-plants-v2.json",
+   "chapters": 31,
+   "sections": 113,
+   "chars": 825651,
+   "bytes": 855605
+  }
+ ],
+ "structured": [
+  {
+   "path": "json/dr-dukes/activities.json",
+   "title": "activities.json"
+  },
+  {
+   "path": "json/dr-dukes/chemicals.json",
+   "title": "chemicals.json"
+  },
+  {
+   "path": "json/dr-dukes/common-names.json",
+   "title": "common-names.json"
+  },
+  {
+   "path": "json/dr-dukes/ethnobotany.json",
+   "title": "ethnobotany.json"
+  },
+  {
+   "path": "json/dr-dukes/phytochemistry.json",
+   "title": "phytochemistry.json"
+  },
+  {
+   "path": "json/dr-dukes/references.json",
+   "title": "references.json"
+  },
+  {
+   "path": "json/dr-dukes/taxa.json",
+   "title": "taxa.json"
+  },
+  {
+   "path": "json/kampo/compounds.json",
+   "title": "compounds.json"
+  },
+  {
+   "path": "json/kampo/crude-drugs.json",
+   "title": "crude-drugs.json"
+  },
+  {
+   "path": "json/kampo/formulas.json",
+   "title": "formulas.json"
+  }
+ ]
+}

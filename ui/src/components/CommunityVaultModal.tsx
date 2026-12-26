@@ -126,6 +126,13 @@ export const CommunityLauncherCards: React.FC<{
   useEffect(() => {
     refresh();
     api.getCommunityDirectory().then(setDirectory).catch(() => {});
+    // Follow-up poll after non-blocking remote git ls-remote finishes, then every 10 min
+    const quick = window.setTimeout(refresh, 2800);
+    const periodic = window.setInterval(refresh, 600000);
+    return () => {
+      window.clearTimeout(quick);
+      window.clearInterval(periodic);
+    };
   }, []);
 
   useEffect(() => {
@@ -237,16 +244,34 @@ export const CommunityLauncherCards: React.FC<{
                 </div>
                 {isManaged ? (
                   status?.gods_eye_installed ? (
-                    <button
-                      onClick={async () => {
-                        const res = await api.launchGodsEye().catch(() => null);
-                        if (res?.url) window.open(res.url, '_blank', 'noopener,noreferrer');
-                        refresh();
-                      }}
-                      className={`px-3 py-1.5 border text-[10.5px] font-mono font-semibold uppercase shrink-0 ${btnCls}`}
-                    >
-                      {status.gods_eye_running ? 'OPEN ↗' : 'LAUNCH'}
-                    </button>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        onClick={async () => {
+                          const res = await api.launchGodsEye().catch(() => null);
+                          if (res?.url) window.open(res.url, '_blank', 'noopener,noreferrer');
+                          refresh();
+                        }}
+                        className={`px-3 py-1.5 border text-[10.5px] font-mono font-semibold uppercase ${btnCls}`}
+                      >
+                        {status.gods_eye_running ? 'OPEN ↗' : 'LAUNCH'}
+                      </button>
+                      {status.gods_eye_update_available && (
+                        <button
+                          disabled={isInstalling}
+                          onClick={() => {
+                            setBusy(true);
+                            api.syncGodsEye().then(refresh).catch(() => setBusy(false));
+                          }}
+                          className={`px-2.5 py-1.5 border text-[10px] font-mono font-bold uppercase ${
+                            isDark
+                              ? 'border-[#4ECDC4] bg-[#4ECDC4]/15 text-[#4ECDC4] hover:bg-[#4ECDC4] hover:text-[#141218]'
+                              : 'border-[#2F6F4E] bg-[#2F6F4E]/15 text-[#2F6F4E] hover:bg-[#2F6F4E] hover:text-white'
+                          }`}
+                        >
+                          UPDATE
+                        </button>
+                      )}
+                    </div>
                   ) : (
                     <button
                       disabled={isInstalling || Boolean(missingDeps)}
@@ -342,8 +367,12 @@ export const CommunityLauncherCards: React.FC<{
                       msg
                     ) : status?.gods_eye_running ? (
                       'Status: ● RUNNING (:5179)'
+                    ) : status?.gods_eye_update_available ? (
+                      <span className="text-[#4ECDC4] font-semibold">
+                        Update ready: {status.gods_eye_sha} → {status.gods_eye_remote_sha}
+                      </span>
                     ) : status?.gods_eye_installed ? (
-                      `Installed: ${status.gods_eye_sha || 'main'}`
+                      `Installed: ${status.gods_eye_sha || 'main'} · Up to date`
                     ) : (
                       'Status: Ready to install'
                     )
@@ -424,10 +453,20 @@ export const CommunityLauncherCards: React.FC<{
                             setBusy(false);
                           }
                         }}
-                        className={`p-1.5 border font-mono text-xs leading-none flex items-center justify-center ${isDark ? 'border-[#EBE4D6]/25 hover:border-[#6FE0A4]' : 'border-[#2B241C]/45'}`}
-                        title="Update from GitHub"
+                        className={
+                          status.gods_eye_update_available
+                            ? `px-2.5 py-1.5 border font-mono text-[10px] font-bold tracking-wider uppercase ${
+                                isDark
+                                  ? 'border-[#4ECDC4] bg-[#4ECDC4]/15 text-[#4ECDC4] hover:bg-[#4ECDC4] hover:text-[#141218]'
+                                  : 'border-[#2F6F4E] bg-[#2F6F4E]/15 text-[#2F6F4E] hover:bg-[#2F6F4E] hover:text-white'
+                              }`
+                            : `p-1.5 border font-mono text-xs leading-none flex items-center justify-center ${
+                                isDark ? 'border-[#EBE4D6]/25 hover:border-[#6FE0A4]' : 'border-[#2B241C]/45'
+                              }`
+                        }
+                        title={status.gods_eye_update_available ? `Update to ${status.gods_eye_remote_sha}` : 'Sync latest from GitHub'}
                       >
-                        ↻
+                        {status.gods_eye_update_available ? 'UPDATE' : '↻'}
                       </button>
                     </div>
                   ) : missingDeps ? (

@@ -10,10 +10,11 @@ import { playClick, playSuccess, playToggle } from '../utils/sfx';
 import { EXPANDED_STUDY_CARDS as STUDY_CARDS, getRankForXp } from '../utils/orionData';
 import { SpeakOnBeatGame } from '../components/SpeakOnBeatGame';
 import { HabiticaRpgBoard } from '../components/HabiticaRpgBoard';
+import { OrionPictureGames } from '../components/OrionPictureGames';
 
 const HabitsWorkspace = lazy(() => import('./HabitsWorkspace'));
 
-type GameTab = 'crossword' | 'speedread' | 'beat' | 'armory' | 'binder' | 'more' | 'habits';
+type GameTab = 'crossword' | 'speedread' | 'beat' | 'picture' | 'armory' | 'binder' | 'more' | 'habits';
 type Difficulty = 'easy' | 'medium' | 'hard' | 'extreme';
 type Subject = 'bible' | 'egw' | 'jym' | 'botany' | 'astronomy';
 
@@ -297,12 +298,12 @@ export const GamesWorkspace: React.FC<{ initialTab?: GameTab }> = ({ initialTab 
   const [tab, setTab] = useState<GameTab>(initialTab);
   useEffect(() => { if (initialTab) setTab(initialTab); }, [initialTab]);
   const trOr = {
-    en: { t1: '01 · BATTLE CROSSWORD', t2: '02 · SPEED READER', t3: '03 · SPEAK TO BEAT', t4: '04 · HERO ARMORY', t5: '05 · CARD BINDER', t6: '06 · ARCADE (8 GAMES)' },
-    ja: { t1: '01 · クロスワード戦', t2: '02 · 速読', t3: '03 · ビート発声', t4: '04 · 英雄武器庫', t5: '05 · カード図鑑', t6: '06 · アーケード (8種)' },
-    es: { t1: '01 · CRUCIGRAMA RPG', t2: '02 · LECTURA RÁPIDA', t3: '03 · HABLA AL RITMO', t4: '04 · ARMERÍA', t5: '05 · ÁLBUM CARTAS', t6: '06 · ARCADE (8 JUEGOS)' },
-    fr: { t1: '01 · MOTS CROISÉS RPG', t2: '02 · LECTURE RAPIDE', t3: '03 · RYTHME VOCAL', t4: '04 · ARMURERIE', t5: '05 · CLASSEUR', t6: '06 · ARCADE (8 JEUX)' },
-    pt: { t1: '01 · CRUZADA RPG', t2: '02 · LEITURA RÁPIDA', t3: '03 · FALE NO RITMO', t4: '04 · ARSENAL', t5: '05 · ÁLBUM CARTAS', t6: '06 · ARCADE (8 JOGOS)' },
-  }[lang] || { t1: '01 · BATTLE CROSSWORD', t2: '02 · SPEED READER', t3: '03 · SPEAK TO BEAT', t4: '04 · HERO ARMORY', t5: '05 · CARD BINDER', t6: '06 · ARCADE (8 GAMES)' };
+    en: { t1: '01 · CROSSWORD', t2: '02 · SPEED READ', t3: '03 · SPEAK BEAT', tp: '04 · PICTURE GAMES', t4: '05 · ARMORY', t5: '06 · BINDER', t6: '07 · ARCADE (10)', t7: '08 · HABIT RPG' },
+    ja: { t1: '01 · クロスワード', t2: '02 · 速読', t3: '03 · ビート発声', tp: '04 · 間違い探し＆探索', t4: '05 · 武器庫', t5: '06 · カード図鑑', t6: '07 · アーケード', t7: '08 · 習慣RPG' },
+    es: { t1: '01 · CRUCIGRAMA', t2: '02 · LECTURA RÁPIDA', t3: '03 · RITMO VOCAL', tp: '04 · JUEGOS VISUALES', t4: '05 · ARMERÍA', t5: '06 · ÁLBUM', t6: '07 · ARCADE (10)', t7: '08 · HÁBITOS RPG' },
+    fr: { t1: '01 · MOTS CROISÉS', t2: '02 · LECTURE RAPIDE', t3: '03 · RYTHME VOCAL', tp: '04 · JEUX D’IMAGES', t4: '05 · ARMURERIE', t5: '06 · CLASSEUR', t6: '07 · ARCADE (10)', t7: '08 · HABITUDES RPG' },
+    pt: { t1: '01 · CRUZADA', t2: '02 · LEITURA RÁPIDA', t3: '03 · RITMO VOCAL', tp: '04 · JOGOS VISUAIS', t4: '05 · ARSENAL', t5: '06 · ÁLBUM', t6: '07 · ARCADE (10)', t7: '08 · HÁBITOS RPG' },
+  }[lang] || { t1: '01 · CROSSWORD', t2: '02 · SPEED READ', t3: '03 · SPEAK BEAT', tp: '04 · PICTURE GAMES', t4: '05 · ARMORY', t5: '06 · BINDER', t6: '07 · ARCADE (10)', t7: '08 · HABIT RPG' };
   const [difficulty, setDifficulty] = useState<Difficulty>('easy');
   const [subject, setSubject] = useState<Subject>('bible');
   const [cwSeed, setCwSeed] = useState(1);
@@ -604,10 +605,11 @@ export const GamesWorkspace: React.FC<{ initialTab?: GameTab }> = ({ initialTab 
           { id: 'crossword', label: trOr.t1 },
           { id: 'speedread', label: trOr.t2 },
           { id: 'beat', label: trOr.t3 },
+          { id: 'picture', label: trOr.tp },
           { id: 'armory', label: trOr.t4 },
           { id: 'binder', label: `${trOr.t5} (${cardAlbum.length}/${STUDY_CARDS.length})` },
           { id: 'more', label: trOr.t6 },
-          { id: 'habits', label: '07 · HABIT & CHARACTER' },
+          { id: 'habits', label: trOr.t7 },
         ] as const}
         activeTab={tab}
         onSelect={setTab}
@@ -945,8 +947,25 @@ export const GamesWorkspace: React.FC<{ initialTab?: GameTab }> = ({ initialTab 
           </div>
         )}
 
+        {tab === 'picture' && (
+          <OrionPictureGames
+            isCream={isCream}
+            onReward={(sub, xp, label, unlock) => {
+              recordSubjectXp(sub, xp, label);
+              if (unlock) unlockRandomCard(sub);
+            }}
+          />
+        )}
+
         {tab === 'more' && (
           <div className="space-y-4 pb-4">
+            <OrionPictureGames
+              isCream={isCream}
+              onReward={(sub, xp, label, unlock) => {
+                recordSubjectXp(sub, xp, label);
+                if (unlock) unlockRandomCard(sub);
+              }}
+            />
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {/* Mini-Game 4: Verse Scramble */}
               <div className={`border p-5 space-y-3 ${cardCls}`}>

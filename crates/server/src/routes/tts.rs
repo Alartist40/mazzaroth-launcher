@@ -352,7 +352,10 @@ pub async fn handle_stt_transcribe(Json(req): Json<SttRequest>) -> Response {
     if tokio::fs::write(&tmp_wav, &wav_bytes).await.is_err() {
         return (StatusCode::INTERNAL_SERVER_ERROR, "Failed to buffer audio").into_response();
     }
-    let lang = req.lang.as_deref().unwrap_or("en");
+    let lang = match req.lang.as_deref().unwrap_or("en") {
+        "en" | "ja" | "es" | "fr" | "pt" | "de" | "auto" => req.lang.as_deref().unwrap_or("en"),
+        _ => return (StatusCode::BAD_REQUEST, "Unsupported STT language code").into_response(),
+    };
     let out = Command::new(&bin)
         .arg("-m")
         .arg(&model)

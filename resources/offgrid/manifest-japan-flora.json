@@ -1,0 +1,95 @@
+{
+ "workstream": "japan-flora",
+ "generated": "2026-12-18",
+ "base_path": "documentation/data/work/japan-flora/",
+ "summary": {
+  "documents": 0,
+  "redistributable_docs": 0,
+  "personal_use_only_docs": 0,
+  "chapters": 0,
+  "sections": 0,
+  "chars": 0,
+  "doc_bytes": 0,
+  "structured_files": 11
+ },
+ "documents": [],
+ "structured": [
+  {
+   "path": "json/gbif/greenlist-checklist.json",
+   "title": "GreenList ver. 2.02rc — checklist of wild flowering plants in Japan",
+   "license": "CC BY 4.0",
+   "tier": "redistributable",
+   "record_count": 8944
+  },
+  {
+   "path": "json/gbif/moe-vegetation.json",
+   "title": "The 2nd and 3rd National Survey on the Natural Environment: Vegetation Survey (common species)",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "tier": "unknown",
+   "record_count": null
+  },
+  {
+   "path": "json/gbif/plant-distribution.json",
+   "title": "Plant distribution data with photograph",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "tier": "unknown",
+   "record_count": null
+  },
+  {
+   "path": "json/gbif/tns.json",
+   "title": "Vascular plant specimens of National Museum of Nature and Science (TNS)",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "tier": "unknown",
+   "record_count": null
+  },
+  {
+   "path": "json/inaturalist/japan-plants.json",
+   "title": "iNaturalist research-grade Japan plants with open-licensed photos (sample)",
+   "license": "Per-photo: CC0 / CC BY / CC BY-SA (see each photo's license and attribution; observation license recorded separately in source data)",
+   "tier": "personal-use-only",
+   "record_count": null
+  },
+  {
+   "path": "json/redlist-japan-5th-vascular.json",
+   "title": "環境省第５次レッドリスト（維管束植物） / MOE Japan 5th Red List (Vascular Plants)",
+   "license": "CC BY 4.0 compatible — Japanese Government Public Data License (PDL 1.0)",
+   "tier": "redistributable",
+   "record_count": 2222
+  },
+  {
+   "path": "json/wfo/japan-subset.json",
+   "title": "World Flora Online Plant List 2026-06 (Japan-relevant subset)",
+   "license": "cc0",
+   "tier": "redistributable",
+   "record_count": 15821
+  },
+  {
+   "path": "personal-use/ethnobotany-wild-food-japan.json",
+   "title": "Ethnobotanical review of traditional use of wild food plants in Japan",
+   "license": "CC BY-NC-ND 4.0 (article states Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License)",
+   "tier": "personal-use-only",
+   "record_count": 268
+  },
+  {
+   "path": "personal-use/flora-japan-combined.json",
+   "title": "flora-japan combined species dataset",
+   "license": null,
+   "tier": "personal-use-only",
+   "record_count": 21186
+  },
+  {
+   "path": "personal-use/gbif/flora-of-japan.json",
+   "title": "Flora of Japan Specimen Database",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "tier": "personal-use-only",
+   "record_count": null
+  },
+  {
+   "path": "personal-use/ylist.json",
+   "title": "YList / BG Plants 和名−学名インデックス",
+   "license": "No explicit license stated on site",
+   "tier": "personal-use-only",
+   "record_count": 39713
+  }
+ ]
+}

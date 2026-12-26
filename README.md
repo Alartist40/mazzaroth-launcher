@@ -6,7 +6,7 @@ Mazzaroth is a local-first, offline-capable knowledge daemon and modular workspa
 
 ## 1. Download & Launch (End Users)
 
-Download the build for your computer from [**GitHub Releases**](https://github.com/Alartist40/mazzaroth-harness/releases/latest):
+Download the build for your computer from [**Aegis Official Portal**](https://github.com/Alartist40/aegis) or [**Mazzaroth Launcher Releases (`v0.0.1`)**](https://github.com/Alartist40/mazzaroth-launcher/releases/latest):
 
 | Platform | File | How to Launch |
 | --- | --- | --- |
@@ -20,9 +20,9 @@ Download the build for your computer from [**GitHub Releases**](https://github.c
 
 ## 2. In-App Updates (Launcher & Modules)
 
-Mazzaroth includes an ArtCraft-style, SHA-256-verified manifest updater:
-1. Open the Mazzaroth Launcher and click the **`ALL UP TO DATE`** / **`UPDATE`** button in the toolbar.
-2. Mazzaroth fetches `manifest.json` from GitHub Releases, compares your Launcher and module versions, verifies every downloaded package's **SHA-256 checksum**, and stages updates atomically in `data/updates/`.
+Mazzaroth includes an ArtCraft-style, SHA-256-verified **automatic background updater** (`v0.0.1`, strict base-10 stepping `0.0.0 → 0.0.1 .. 0.0.9 → 0.1.0`):
+1. On startup (and every 10 minutes), Mazzaroth automatically checks `manifest.json` from `Alartist40/mazzaroth-launcher` plus upstream Git commits for managed Community tools (such as `God's Eye View`).
+2. Whenever an individual pillar has a new release, its card displays **`OPEN`** and **`UPDATE`** side-by-side with a live progress bar, followed by an ArtCraft-style **`APPS UPDATED`** version changelog summary modal.
 
 ### Publishing a New Release (Maintainer)
 Push a version tag to build Linux `x86_64` AppImage, Linux `aarch64` AppImage, Windows `.exe`, and signed `manifest.json` automatically via GitHub Actions:
@@ -66,17 +66,17 @@ cargo run --release --bin mazzaroth -- ingest content/egw
 
 ## 5. Consolidated 9-Pillar Sovereign Ecosystem + Community Launcher
 
-Mazzaroth consolidates the suite into **9 core pillars** (`v0.0.0`, trial status explicitly badged on modules in active development) plus **7 opt-in open-source Community apps**:
+Mazzaroth consolidates the suite into **9 core pillars** (`v0.0.1`, distributed across [`mazzaroth-launcher`](https://github.com/Alartist40/mazzaroth-launcher), [`mazzaroth-apps`](https://github.com/Alartist40/mazzaroth-apps), and [`mazzaroth-data`](https://github.com/Alartist40/mazzaroth-data), with trial status explicitly badged on modules in active development) plus **7 opt-in open-source Community apps**:
 
-### Core Pillars (`Alartist40/mazzaroth-harness`)
-- **`Nebula`** — 3D Galaxy/Neuron Vault (projects thousands of SQLite + structured Herbal, Kampo, Terra Silvae, Japan Flora & GC Youth nodes), Librarian AI (5-Room Office), Discover News, Drop-to-Wiki (`TRIAL`) & Athenaeum Library (wooden shelf + balanced 2-page PDF/book reader, Herbal/Pathfinder aisles, auto-layout)
-- **`Terra`** — Offline/Online/Bible Cartography (`Orbis` maps with layered-blue vector styling & gold arterial highways, **Satellite 3D Story Trail Player** with 10 narrated journeys incl. Jesus, Paul, Exodus, Abraham, Elijah, David, Nehemiah, Seven Churches & Reformation, 1-click Scripture badge → Sanctuary deep-link, opt-in `3D MTNS` Terrarium DEM elevation proxy cached offline at `/api/maps/tile/dem/`, curved trails, God's Eye View callout pins, Study Tabs + Printable Study Cards, PMTiles regional packs, GPS/GPX tools), **Silvae** Botany Atlas (`TRIAL`, 305 species / 846 photos + Kampo/King's lookup), & **Ledger** Pantry (`TRIAL`)
-- **`Sanctuary`** — 66-Book Bible (interactive shelf + Strong's Lexicon + 21 EGW Daily Devotionals / 7,699 readings + 8 EGW Bible Commentaries / 574 sections + 3D Tabernacle), 122-Book EGW Archive (shelf + linked PDFs), & **Cadence** Hymnal (`TRIAL`, 10 hymnals / 5,397 hymns + Rust OMR)
-- **`Spectra`** (`TRIAL`) — Bible Cross-Reference Chord, Prophecy Time-Wheel, Kinship Genealogy, 14-Era Chronicle Timeline & Reactive SQLite/Python Data Science Workstation (5 verified live SQL analytics presets + `.CSV` export over `mazzaroth.db`)
-- **`Academy`** (`TRIAL`) — Consolidated learning & evaluation suite: 30-Day **Pyxis** Python Tracer, **12 JYM / Pathfinder Courses** (36 full lessons + live vault lookup + 151 Official GC Youth PDFs + 1:1 knot diagrams), **Helios** Off-Grid Solar, **10 Evaluation Quiz/Flashcard Decks** (with 100% offline SQLite deck synthesis when no LLM is running) & **Loom** `.mzpack` Authoring
-- **`Studio`** (`TRIAL`) — Procedural 3D Mesh Synthesizer (Nephron/Sculta `/api/cad/generate` + 6 offline multi-part recipes, `.OBJ`/`.PNG` export) & **Lyra** offline voice/STT studio
+### Core Pillars (`v0.0.1`)
+- **`Nebula`** — 3D Galaxy/Neuron Vault (`23,733+` stars incl. Herbal, Kampo, Terra Silvae, Japan Flora & GC Youth), 5-Room Librarian AI (with WebP-compressed `craft_teacher` & `master_guide` animated sprite agents), Discover News, Drop-to-Wiki (`TRIAL`), Athenaeum 2-Page Library (`TRIAL`), & **06 · Curated Web Directory**
+- **`Terra`** — Offline/Online/Bible Cartography (`Orbis` maps with layered-blue vector styling & gold arterial highways, **Satellite 3D Story Trail Player** with 10 narrated journeys, 1-click Scripture badge → Sanctuary deep-link, opt-in `3D MTNS` Terrarium DEM elevation proxy cached offline at `/api/maps/tile/dem/`, curved trails, God's Eye View callout pins, Study Tabs + Printable Study Cards, PMTiles regional packs, GPS/GPX tools), **Silvae** Botany Atlas (`TRIAL`, 305 species / 846 photos + Kampo/King's lookup), & **Ledger** Pantry (`TRIAL`)
+- **`Sanctuary`** — 66-Book Bible (interactive wooden shelf + Strong's Lexicon + 21 EGW Daily Devotionals / 7,699 readings + 8 EGW Bible Commentaries / 574 sections + **Sculpted 3D Tabernacle [6 sacred vessels + fire pillar] & Daniel 2 Statue**), 122-Book EGW Archive (shelf + linked PDFs), & **Cadence** Hymnal (`TRIAL`, 10 hymnals / 5,397 hymns + Rust OMR)
+- **`Spectra`** (`TRIAL`) — Bible Cross-Reference Chord, Prophecy Time-Wheel, **3D Daniel 2 Statue Explorer**, Kinship Genealogy, 20-Era Chronos Timeline & Hardened Read-Only SQLite/Python Workstation (`PRAGMA query_only`, 5 verified live SQL analytics presets + `.CSV` export over `mazzaroth.db`)
+- **`Academy`** (`TRIAL`) — Consolidated learning & evaluation suite: 30-Day **Pyxis** Python Tracer, **12 JYM / Pathfinder Courses** (36 full lessons + live vault lookup + 151 Official GC Youth PDFs + 1:1 knot diagrams), **Helios** Off-Grid Solar, **Curated Web Directory**, **SourceBook Evaluation Studio** (SM-2 Flashcards, Quizzes, FTS5 Passage & Claim Inspector, SVG Mind Map, 2-Host Offline Audio Overview & Sortable CSV Comparison Table) & **Loom** `.mzpack` Authoring
+- **`Studio`** (`TRIAL`) — Procedural 3D Mesh Synthesizer (Nephron/Sculta `/api/cad/generate` + 6 offline multi-part recipes + **3D Tabernacle & Daniel 2 Statue** mesh explorer, `.OBJ`/`.PNG` export), Sprite-Sheet Cropper, & **Lyra** offline voice/STT studio
 - **`Pharos`** (`TRIAL`) — Field Ops: `01 · Chronos` Encrypted AES-256-GCM Journal + Off-Grid Triage Lookup, `02 · Hermes` 2-Way Morse Keyer + Reticulum/LoRa Bridge, & `03 · Ops & Waypoints` (72-Hour Readiness SOP Checklist + live synced Terra Orbis GPS waypoints)
-- **`Orion`** (`TRIAL`) — Kids & Family Hub: **6 Biblical Hero Classes** (`Prophet`, `Crusader`, `Samaritan`, `Berean Scribe`, `Shepherd`, `Pathfinder`), **4-Column Habitica RPG Board** (`Habits`, `Dailies`, `Boss Quests`, `Gold Market & Stables` with 8 Eggs / 5 Elixirs / 8 Boss Chapters), Battle Crossword, Speed Reader, Speak to Beat, Verse Scramble & **8-Game Arcade** (incl. *Scripture Book Order Sprint* & *Pathfinder Survival Blitz*)
+- **`Orion`** (`TRIAL`) — Kids & Family Hub: **6 Biblical RPG Classes** (`Prophet` Caster, `Crusader` Tank, `Samaritan` Healer, `Berean` Scholar, `Shepherd` Ranger, `Pathfinder` Scout), **Minimised 5-Tab Habitica RPG Board** (`Daily Board`, `18 Boss & Expedition Missions`, `28-Item Grand Market & Parent Coupons`, `Hero & Stables`, `28D Streaks`), **Biblical Picture Games** (*Spot the Difference* & *Seek & Find Hidden Objects*), Battle Crossword, Speed Reader, Speak to Beat, Verse Scramble & **8-Game Arcade**
 - **`Caelum`** — Interactive 2D/3D Celestial Dome, Keplerian Planetary Orrery, 8-Planet Vector Atlas, Eclipse Time-Scrubber & Messier/Meteor Catalogs
 
 ### Community Open-Source Apps (Opt-In, Pro/Casual)

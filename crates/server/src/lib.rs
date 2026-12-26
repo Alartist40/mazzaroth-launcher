@@ -106,6 +106,7 @@ pub fn create_app(state: ServerState) -> Router {
         .route("/updates/import-bundle", post(routes::updater::handle_import_bundle))
         .route("/apps/status", get(routes::updater::handle_apps_status))
         .route("/apps/install", post(routes::updater::handle_app_install))
+        .route("/apps/update", post(routes::updater::handle_app_update))
         .route("/apps/uninstall", post(routes::updater::handle_app_uninstall))
         .route("/apps/verify", post(routes::updater::handle_app_verify))
         .route("/lan/catalog", get(routes::updater::handle_lan_catalog))

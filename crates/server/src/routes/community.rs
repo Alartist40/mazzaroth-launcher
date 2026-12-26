@@ -116,6 +116,8 @@ pub struct CommunityStatus {
     pub gods_eye_installed: bool,
     pub gods_eye_running: bool,
     pub gods_eye_sha: String,
+    pub gods_eye_remote_sha: String,
+    pub gods_eye_update_available: bool,
     pub git_available: bool,
     pub npm_available: bool,
     pub podman_available: bool,
@@ -127,6 +129,57 @@ pub struct CommunityStatus {
     pub gods_eye_progress_pct: u8,
     pub gods_eye_downloaded_mb: f32,
     pub gods_eye_error: Option<String>,
+}
+
+static GODS_EYE_REMOTE_SHA: OnceLock<Mutex<(String, std::time::Instant, bool)>> = OnceLock::new();
+
+fn cached_gods_eye_remote_sha() -> String {
+    let slot = GODS_EYE_REMOTE_SHA.get_or_init(|| {
+        Mutex::new((
+            String::new(),
+            std::time::Instant::now() - std::time::Duration::from_secs(3600),
+            false,
+        ))
+    });
+    let mut should_refresh = false;
+    let current = if let Ok(mut g) = slot.lock() {
+        if !g.2 && g.1.elapsed() > std::time::Duration::from_secs(600) {
+            g.2 = true;
+            should_refresh = true;
+        }
+        g.0.clone()
+    } else {
+        String::new()
+    };
+    if should_refresh {
+        tokio::task::spawn_blocking(move || {
+            let remote = Command::new("git")
+                .args([
+                    "ls-remote",
+                    "https://github.com/bilawalsidhu/gods-eye-view.git",
+                    "HEAD",
+                ])
+                .env("GIT_TERMINAL_PROMPT", "0")
+                .output()
+                .ok()
+                .filter(|o| o.status.success())
+                .and_then(|o| {
+                    String::from_utf8_lossy(&o.stdout)
+                        .split_whitespace()
+                        .next()
+                        .map(|h| h.chars().take(7).collect::<String>())
+                })
+                .unwrap_or_default();
+            if let Ok(mut g) = slot.lock() {
+                if !remote.is_empty() {
+                    g.0 = remote;
+                }
+                g.1 = std::time::Instant::now();
+                g.2 = false;
+            }
+        });
+    }
+    current
 }
 
 static LOCAL_SERVICES: OnceLock<Mutex<std::collections::HashMap<String, Child>>> = OnceLock::new();
@@ -176,11 +229,23 @@ pub async fn handle_community_status(State(state): State<ServerState>) -> Json<C
         String::new()
     };
     let (git_ok, npm_ok, podman_ok, qbit_ok) = host_tools_available();
+    let remote_sha = if installed && git_ok {
+        cached_gods_eye_remote_sha()
+    } else {
+        String::new()
+    };
+    let update_avail = installed
+        && !sha.is_empty()
+        && !remote_sha.is_empty()
+        && !sha.starts_with(&remote_sha)
+        && !remote_sha.starts_with(&sha);
     let prog = gods_eye_progress().lock().map(|g| g.clone()).unwrap_or_default();
     Json(CommunityStatus {
         gods_eye_installed: installed,
         gods_eye_running: is_gods_eye_running(),
         gods_eye_sha: sha,
+        gods_eye_remote_sha: remote_sha,
+        gods_eye_update_available: update_avail,
         git_available: git_ok,
         npm_available: npm_ok,
         podman_available: podman_ok,
@@ -249,6 +314,11 @@ pub async fn handle_gods_eye_sync(State(state): State<ServerState>) -> Result<Js
                             return;
                         }
                         set_progress(true, "Repository up to date.", 85, initial_mb, None);
+                        if let Some(slot) = GODS_EYE_REMOTE_SHA.get() {
+                            if let Ok(mut g) = slot.lock() {
+                                g.1 = std::time::Instant::now() - std::time::Duration::from_secs(3600);
+                            }
+                        }
                         break;
                     }
                     Ok(None) => {

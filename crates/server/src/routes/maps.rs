@@ -290,6 +290,19 @@ pub async fn handle_delete_map(
     if !path.exists() {
         return Err((StatusCode::NOT_FOUND, "region not found".into()));
     }
+    if let Ok(meta) = std::fs::symlink_metadata(&path) {
+        if meta.file_type().is_symlink() {
+            return Err((StatusCode::FORBIDDEN, "refusing to delete symlinked map file".into()));
+        }
+    }
+    if let (Ok(maps_root), Ok(canon_file)) = (
+        std::fs::canonicalize(&state.config.maps_dir),
+        std::fs::canonicalize(&path),
+    ) {
+        if !canon_file.starts_with(&maps_root) {
+            return Err((StatusCode::FORBIDDEN, "path outside maps directory".into()));
+        }
+    }
     std::fs::remove_file(&path).map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
     Ok(StatusCode::NO_CONTENT)
 }

@@ -123,11 +123,17 @@ const LibrarianWorkspace: React.FC = () => {
     };
 
     const SPRITE_SHEETS: Record<string, [number, number, number, number][]> = {
-      '/resources/office/craft_teacher.svg': [
+      '/resources/office/craft_teacher.webp': [
         [0, 0, 393, 519],
         [413, 0, 395, 519],
         [827, 0, 394, 517],
         [1242, 0, 393, 518],
+      ],
+      '/resources/office/master_guide.webp': [
+        [0, 0, 395, 515],
+        [413, 0, 395, 516],
+        [826, 0, 398, 515],
+        [1240, 0, 396, 516],
       ],
     };
 
@@ -146,10 +152,10 @@ const LibrarianWorkspace: React.FC = () => {
       facingLeft: boolean;
       nextRoom?: RoomId;
     }[] = [
-      { id: 'archivist', name: 'CRAFT TEACHER', dataset: 'Bible / EGW', sprite: '/resources/office/craft_teacher.svg', color: '#facc15', room: 'corridor', x: 48, y: 66, destX: 48, destY: 66, waitUntil: 0, facingLeft: false },
-      { id: 'vector', name: 'VECTOR', dataset: 'Nebula Vault', sprite: '/resources/office/reviewer.png', color: '#38bdf8', room: 'server-room', x: 52, y: 58, destX: 52, destY: 58, waitUntil: 1500, facingLeft: true },
-      { id: 'field', name: 'FIELD', dataset: 'JYM / Maps', sprite: '/resources/office/tester.png', color: '#c084fc', room: 'meeting-room', x: 44, y: 62, destX: 44, destY: 62, waitUntil: 2500, facingLeft: false },
-      { id: 'synth', name: 'SYNTH', dataset: 'Local LLM', sprite: '/resources/office/fullstack.png', color: '#34d399', room: 'main-office', x: 54, y: 66, destX: 54, destY: 66, waitUntil: 3200, facingLeft: true },
+      { id: 'archivist', name: 'CRAFT TEACHER', dataset: 'Bible / EGW', sprite: '/resources/office/craft_teacher.webp', color: '#facc15', room: 'corridor', x: 48, y: 66, destX: 48, destY: 66, waitUntil: 0, facingLeft: false },
+      { id: 'vector', name: 'VECTOR', dataset: 'Nebula Vault', sprite: '/resources/office/reviewer.webp', color: '#38bdf8', room: 'server-room', x: 52, y: 58, destX: 52, destY: 58, waitUntil: 1500, facingLeft: true },
+      { id: 'field', name: 'MASTER GUIDE', dataset: 'JYM / Maps', sprite: '/resources/office/master_guide.webp', color: '#c084fc', room: 'meeting-room', x: 44, y: 62, destX: 44, destY: 62, waitUntil: 2500, facingLeft: false },
+      { id: 'synth', name: 'SYNTH', dataset: 'Local LLM', sprite: '/resources/office/fullstack.webp', color: '#34d399', room: 'main-office', x: 54, y: 66, destX: 54, destY: 66, waitUntil: 3200, facingLeft: true },
     ];
 
     const ROOM_WALK_BOUNDS: Record<RoomId, { minX: number; maxX: number; minY: number; maxY: number }> = {
@@ -440,7 +446,7 @@ const LibrarianWorkspace: React.FC = () => {
       let cits: string[] = [];
       await api.askVaultStream(q, {
         model: 'ecliptic-2b:latest',
-        worker: 'coordinator',
+        worker: selectedAgentId,
         onCitations: (list) => {
           cits = list.slice(0, 4).map((c) => `${c.title} · ${c.title_path}`);
           setMessages((prev) => {
@@ -532,7 +538,12 @@ const LibrarianWorkspace: React.FC = () => {
             CLICK A DOOR OR AGENT · {activeRoom.toUpperCase()}
           </div>
           <div className="flex flex-wrap items-center gap-1 font-mono text-[9px]">
-            {(['archivist', 'vector', 'field', 'synth'] as const).map((aid) => (
+            {([
+              ['archivist', 'TEACHER'],
+              ['field', 'MASTER GUIDE'],
+              ['vector', 'VECTOR'],
+              ['synth', 'SYNTH'],
+            ] as const).map(([aid, albl]) => (
               <button
                 key={aid}
                 onClick={() => setSelectedAgentId(aid)}
@@ -540,7 +551,7 @@ const LibrarianWorkspace: React.FC = () => {
                   selectedAgentId === aid ? 'border-[#4ECDC4] bg-[#4ECDC4] text-[#141218] font-bold' : 'border-current/25 opacity-70 hover:opacity-100'
                 }`}
               >
-                {aid}
+                {albl}
               </button>
             ))}
             <select
@@ -555,19 +566,20 @@ const LibrarianWorkspace: React.FC = () => {
               title="Send selected agent to room"
             >
               <option value="" className="bg-[#18161E]">SEND →</option>
-              <option value="server-room" className="bg-[#18161E]">SERVER ROOM</option>
-              <option value="main-office" className="bg-[#18161E]">MAIN OFFICE</option>
-              <option value="meeting-room" className="bg-[#18161E]">MEETING ROOM</option>
-              <option value="lunch-room" className="bg-[#18161E]">LUNCH ROOM</option>
+              <option value="corridor" className="bg-[#18161E]">LIBRARIAN</option>
+              <option value="meeting-room" className="bg-[#18161E]">PATHFINDER</option>
+              <option value="server-room" className="bg-[#18161E]">ASTRONOMY</option>
+              <option value="main-office" className="bg-[#18161E]">PRAYER ROOM</option>
+              <option value="lunch-room" className="bg-[#18161E]">STUDY</option>
             </select>
           </div>
           <div className="flex flex-wrap gap-1 font-mono text-[9px]">
             {([
-              ['corridor', 'CORRIDOR'],
-              ['main-office', 'OFFICE'],
-              ['meeting-room', 'MEETING'],
-              ['server-room', 'SERVERS'],
-              ['lunch-room', 'LUNCH'],
+              ['corridor', 'LIBRARIAN'],
+              ['meeting-room', 'PATHFINDER'],
+              ['server-room', 'ASTRONOMY'],
+              ['main-office', 'PRAYER'],
+              ['lunch-room', 'STUDY'],
             ] as const).map(([rid, lbl]) => (
               <button
                 key={rid}

@@ -169,6 +169,8 @@ export interface CommunityStatusResponse {
   gods_eye_installed: boolean;
   gods_eye_running: boolean;
   gods_eye_sha: string;
+  gods_eye_remote_sha?: string;
+  gods_eye_update_available?: boolean;
   git_available: boolean;
   npm_available: boolean;
   podman_available?: boolean;
@@ -247,13 +249,27 @@ export interface InstalledAppState {
   sha256: string;
   size_mb: number;
 }
+export interface UpdatedAppRecord {
+  id: string;
+  name: string;
+  from_version: string;
+  to_version: string;
+  notes: string;
+}
+
 export const getAppsStatus = () =>
   fetchJson<Record<string, InstalledAppState>>('/api/apps/status');
 export const installAppModule = (app_id: string) =>
-  fetchJson<{ ok: boolean; app_id: string; installed: boolean }>('/api/apps/install', {
+  fetchJson<{ ok: boolean; app_id: string; version?: string; installed: boolean }>('/api/apps/install', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ app_id }),
+  });
+export const updateAppModule = (app_id: string, target_version?: string) =>
+  fetchJson<{ ok: boolean; updated: UpdatedAppRecord[] }>('/api/apps/update', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ app_id, target_version }),
   });
 export const uninstallAppModule = (app_id: string) =>
   fetchJson<{ ok: boolean; app_id: string; installed: boolean }>('/api/apps/uninstall', {

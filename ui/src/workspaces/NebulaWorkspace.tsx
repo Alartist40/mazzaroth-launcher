@@ -9,8 +9,9 @@ const DatabaseWorkspace = lazy(() => import('./DatabaseWorkspace'));
 const LibrarianWorkspace = lazy(() => import('./LibrarianWorkspace'));
 const ResearchWorkspace = lazy(() => import('./ResearchWorkspace'));
 const LibraryWorkspace = lazy(() => import('./LibraryWorkspace'));
+const ResourceDirectoryWorkspace = lazy(() => import('./ResourceDirectoryWorkspace'));
 
-const NebulaWorkspace: React.FC<{ initialQuery?: string; initialTab?: 'galaxy' | 'librarian' | 'research' | 'wiki' | 'library' }> = ({
+const NebulaWorkspace: React.FC<{ initialQuery?: string; initialTab?: 'galaxy' | 'librarian' | 'research' | 'wiki' | 'library' | 'directory' }> = ({
   initialQuery = '',
   initialTab = 'galaxy',
 }) => {
@@ -21,8 +22,14 @@ const NebulaWorkspace: React.FC<{ initialQuery?: string; initialTab?: 'galaxy' |
     : lang === 'fr' ? '05 · BIBLIOTHÈQUE ATHÉNÉE'
     : lang === 'pt' ? '05 · BIBLIOTECA ATENEU'
     : '05 · ATHENAEUM LIBRARY';
+  const dirTabLabel =
+    lang === 'ja' ? '06 · Web学習リンク集'
+    : lang === 'es' ? '06 · DIRECTORIO WEB'
+    : lang === 'fr' ? '06 · RÉPERTOIRE WEB'
+    : lang === 'pt' ? '06 · DIRETÓRIO WEB'
+    : '06 · WEB DIRECTORY';
   const isCream = theme === 'cream';
-  const [sub, setSub] = useState<'galaxy' | 'librarian' | 'research' | 'wiki' | 'library'>(initialTab);
+  const [sub, setSub] = useState<'galaxy' | 'librarian' | 'research' | 'wiki' | 'library' | 'directory'>(initialTab);
   const [wikiTitle, setWikiTitle] = useState('');
   const [wikiCat, setWikiCat] = useState('wiki');
   const [wikiText, setWikiText] = useState('');
@@ -79,6 +86,7 @@ const NebulaWorkspace: React.FC<{ initialQuery?: string; initialTab?: 'galaxy' |
             ['research', tr('nebulaTab3')],
             ['wiki', tr('nebulaTab4')],
             ['library', libTabLabel],
+            ['directory', dirTabLabel],
           ] as const).map(([k, lbl]) => (
             <button
               key={k}
@@ -106,6 +114,7 @@ const NebulaWorkspace: React.FC<{ initialQuery?: string; initialTab?: 'galaxy' |
         {sub === 'librarian' && <LibrarianWorkspace />}
         {sub === 'research' && <ResearchWorkspace />}
         {sub === 'library' && <LibraryWorkspace />}
+        {sub === 'directory' && <ResourceDirectoryWorkspace />}
         {sub === 'wiki' && (
           <div className={`flex-1 overflow-y-auto p-6 ${isCream ? 'bg-[#EFE1C6] text-[#221C16]' : 'bg-[#141218] text-[#F2ECE1]'}`}>
             <form onSubmit={handleWikiSubmit} className={`relative max-w-3xl mx-auto p-6 border space-y-4 ${isCream ? 'border-[#2B241C]/50 bg-[#F3E5C8]/85' : 'border-[#EBE4D6]/25 bg-[#18161E]/90'}`}>

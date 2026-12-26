@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import * as THREE from 'three';
 import { useSuite } from '../context/SuiteContext';
 import { ArchitecturalCrosshairs } from '../components/ArchitecturalFrame';
@@ -6,6 +6,8 @@ import { SttMicButton } from '../components/VoiceControls';
 import { SpriteCropper } from '../components/SpriteCropper';
 import { awardHabitsXp, recordMasterySeal } from '../utils/habitsReward';
 import { playClick, playSuccess, playToggle } from '../utils/sfx';
+
+const Tabernacle3DExplorer = lazy(() => import('../components/Tabernacle3DExplorer'));
 
 interface MeshNode {
   id: string;
@@ -78,7 +80,7 @@ const NovaWorkspace: React.FC = () => {
   const [autoSpin, setAutoSpin] = useState(true);
   const [activeChallengeIdx, setActiveChallengeIdx] = useState(0);
   const [claimedChallenges, setClaimedChallenges] = useState<string[]>([]);
-  const [novaTab, setNovaTab] = useState<'3d' | 'sprite'>('3d');
+  const [novaTab, setNovaTab] = useState<'3d' | 'sacred' | 'sprite'>('3d');
   const [prompt, setPrompt] = useState('');
   const [status, setStatus] = useState('Real-Time 3D WebGL Studio — Drag to orbit, Scroll to zoom, Click part to select');
 
@@ -669,6 +671,9 @@ const NovaWorkspace: React.FC = () => {
           <button onClick={() => { playClick(); setNovaTab('3d'); }} className={`px-3 py-1 border font-bold ${novaTab === '3d' ? 'border-[#F0CC66] bg-[#F0CC66] text-[#141218]' : btnCls}`}>
             3D STUDIO
           </button>
+          <button onClick={() => { playClick(); setNovaTab('sacred'); }} className={`px-3 py-1 border font-bold ${novaTab === 'sacred' ? 'border-[#a78bfa] bg-[#a78bfa] text-[#141218]' : btnCls}`}>
+            TABERNACLE &amp; DANIEL 2 (3D)
+          </button>
           <button onClick={() => { playClick(); setNovaTab('sprite'); }} className={`px-3 py-1 border font-bold ${novaTab === 'sprite' ? 'border-[#4ECDC4] bg-[#4ECDC4] text-[#141218]' : btnCls}`}>
             SPRITE CROPPER
           </button>
@@ -677,6 +682,12 @@ const NovaWorkspace: React.FC = () => {
 
       {novaTab === 'sprite' ? (
         <SpriteCropper isCream={isCream} />
+      ) : novaTab === 'sacred' ? (
+        <div className="flex-1 min-h-0 relative overflow-hidden">
+          <Suspense fallback={<div className="h-full flex items-center justify-center font-mono text-xs opacity-70">Loading 3D Biblical Exhibits...</div>}>
+            <Tabernacle3DExplorer />
+          </Suspense>
+        </div>
       ) : (
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0 overflow-hidden">
           {/* LEFT: Clean Build & Scene Tree */}

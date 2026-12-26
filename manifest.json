@@ -1,6 +1,6 @@
 {
-  "launcher_version": "0.2.0",
-  "published_at": "2026-12-20",
+  "launcher_version": "0.0.1",
+  "published_at": "2026-12-26",
   "repos": {
     "launcher": "https://github.com/Alartist40/mazzaroth-launcher",
     "apps": "https://github.com/Alartist40/mazzaroth-apps",
@@ -21,15 +21,15 @@
     }
   },
   "modules": [
-    { "id": "nebula", "name": "Nebula", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/nebula", "notes": "3D Galaxy/Neuron Vault (23,733+ nodes), Librarian AI, Drop-to-Wiki & Athenaeum" },
-    { "id": "astrolabe", "name": "Terra", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/astrolabe", "notes": "Orbis PMTiles Maps, 3D Biblical Story Trails, Silvae Botany & Ledger Pantry" },
-    { "id": "vesper", "name": "Sanctuary", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/vesper", "notes": "66-Book Bible + Strong's, 122 EGW Books, 3D Tabernacle & Cadence Hymnal" },
-    { "id": "spectra", "name": "Spectra", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/spectra", "notes": "Bible Diagrams, 14-Era Chronicle & Live SQLite/Python Workstation" },
-    { "id": "solstice", "name": "Academy", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/solstice", "notes": "12 JYM/Tiro Courses, Pyxis 30-Day Python, Loom, Helios & Offline Evaluation" },
-    { "id": "nova", "name": "Studio", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/nova", "notes": "Nova 3D CAD (/api/cad/generate), Sprite Cropper & Lyra Voice Studio" },
-    { "id": "field", "name": "Pharos", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/field", "notes": "Chronos AES-256 Journal, Hermes Morse/LoRa & 72h Ops/Waypoints" },
-    { "id": "orion", "name": "Orion", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/orion", "notes": "6 Biblical RPG Classes, 4-Column Habitica Board & 8-Game Arcade" },
-    { "id": "almanac", "name": "Caelum", "version": "0.0.0", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/almanac", "notes": "2D/3D Celestial Dome, Keplerian Orrery, 8 Planets & Eclipses" }
+    { "id": "nebula", "name": "Nebula", "version": "0.0.1", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/nebula", "notes": "23,733-node Galaxy/Neuron Vault, WebP Craft Teacher & Master Guide sprites, Curated Web Directory & Athenaeum" },
+    { "id": "astrolabe", "name": "Terra", "version": "0.0.1", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/astrolabe", "notes": "Orbis PMTiles Maps, z16 Adaptive 3D Story Trails, DEM LRU Cache, Silvae Botany & Ledger Pantry" },
+    { "id": "vesper", "name": "Sanctuary", "version": "0.0.1", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/vesper", "notes": "66-Book Bible + 8,674 Strong's RAG Engine, 122 EGW Books + PDFs, 21 Devotionals & Cadence Hymnal" },
+    { "id": "spectra", "name": "Spectra", "version": "0.0.1", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/spectra", "notes": "Bible Cross-Ref Chord, 20-Era Chronicle Scrubber & Verified Read-Only SQLite Workstation" },
+    { "id": "solstice", "name": "Academy", "version": "0.0.1", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/solstice", "notes": "12 JYM/Tiro Courses, Pyxis 30-Day Python, SourceBook Evaluation Studio & Curated Web Resources" },
+    { "id": "nova", "name": "Studio", "version": "0.0.1", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/nova", "notes": "Nova 3D CAD (/api/cad/generate SLM deterministic parser), Sprite Cropper & Lyra Voice Studio" },
+    { "id": "field", "name": "Pharos", "version": "0.0.1", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/field", "notes": "Chronos AES-256 Journal + Triage, Hermes 650Hz Morse/LoRa & Synced Terra Waypoints" },
+    { "id": "orion", "name": "Orion", "version": "0.0.1", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/orion", "notes": "Minimised Biblical Habitica RPG, 24+ Grand Market & Missions, Spot-the-Difference & Hidden Object Picture Games" },
+    { "id": "almanac", "name": "Caelum", "version": "0.0.1", "repo": "https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/almanac", "notes": "2D/3D Celestial Dome, Keplerian Orrery, 8-Planet Vector Atlas & Eclipse Scrubber" }
   ],
   "data_packs": [
     { "id": "core-db", "name": "Core SQLite FTS5 Vault (776 docs / 88,764 chunks)", "size": "777 MB", "source": "https://github.com/Alartist40/mazzaroth-data/releases" },

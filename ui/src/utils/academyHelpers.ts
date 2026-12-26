@@ -69,14 +69,25 @@ export function sm2NextDue(rating: 'again' | 'hard' | 'good' | 'easy', prevDays 
   return { dueTs: now + d * 86_400_000, intervalDays: d, label: `${d}d` };
 }
 
+function escapeHtml(raw: string): string {
+  return String(raw)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export function openPrintableStudySheet(title: string, content: string, cards: StudyCard[]) {
+  const safeTitle = escapeHtml(title);
+  const safeContent = escapeHtml(content).replace(/\n/g, '<br/>');
   const qRows = cards
-    .map((c, i) => `<div class="q"><strong>${i + 1}.</strong> ${c.front}<div class="line"></div></div>`)
+    .map((c, i) => `<div class="q"><strong>${i + 1}.</strong> ${escapeHtml(c.front)}<div class="line"></div></div>`)
     .join('');
-  const aRows = cards.map((c, i) => `<li><strong>${i + 1}.</strong> ${c.back}</li>`).join('');
-  const html = `<!doctype html><html><head><meta charset="utf-8"><title>${title}</title>
+  const aRows = cards.map((c, i) => `<li><strong>${i + 1}.</strong> ${escapeHtml(c.back)}</li>`).join('');
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>${safeTitle}</title>
 <style>body{font-family:system-ui,sans-serif;max-width:740px;margin:28px auto;color:#111;line-height:1.5}h1{font-size:18px;border-bottom:2px solid #111;padding-bottom:6px}.q{margin:14px 0}.line{border-bottom:1px dashed #666;height:22px;margin-top:6px}.key{margin-top:28px;border-top:2px solid #111;padding-top:10px;font-size:13px}@media print{button{display:none}}</style></head>
-<body><h1>MAZZAROTH ACADEMY // ${title}</h1><p>${content}</p>
+<body><h1>MAZZAROTH ACADEMY // ${safeTitle}</h1><p>${safeContent}</p>
 ${qRows || '<p>No structured questions.</p>'}
 <div class="key"><strong>ANSWER KEY</strong><ol>${aRows}</ol></div>
 <p><button onclick="window.print()">PRINT / SAVE PDF</button></p></body></html>`;

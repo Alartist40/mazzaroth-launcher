@@ -2,7 +2,14 @@
 
 Companion ledger to `PLAN.md` and `docs/AUDIT.md`.
 
-## Latest Verified Gate (2026-12-20)
+## Latest Verified Gate (2026-12-27 · `v0.0.1`)
+
+- [x] L11_V001_UPDATER_3D_TABERNACLE_STATUE_ORION_SOURCEBOOK_SLM_SECURITY: ArtCraft-style per-app `v0.0.1` auto-updater (`OPEN` + `UPDATE` side-by-side + post-update changelog modal + non-blocking `God's Eye View` upstream SHA check), Aegis drafting-ruler portal (`aegis/index.html` + `cynapse-tui.webp`), WebP-compressed 4-frame `craft_teacher.webp` (103 KB) & `master_guide.webp` (86 KB), sculpted Three.js **3D Tabernacle (6 sacred vessels + fire column) & Daniel 2 Statue** (`resources/3d/statue-mesh.json`), Orion minimised 5-tab Biblical RPG (28 Market items, 18 Missions) + **Spot the Difference & Seek & Find Picture Games**, SourceBook Evaluation Studio (Passages, SVG Mind Map, 2-Host Offline Audio, CSV Table), Curated Web Directory (8 links), 26-prompt live Ecliptic-2B/1B benchmark ledger (`docs/MODEL_RAG_FAILURES_AND_TRAINING_LOG.md`), and 8 security patches verified live.
+  CHECK: cargo test --workspace --release && cd ui && ./node_modules/.bin/tsc --noEmit --noUnusedLocals && npm run build
+  EXPECT: 0 exit code (all workspace test suites ok; 0 unused locals; clean Vite bundle in `web/dist/`)
+  EVIDENCE: 2026-12-27 — `cargo test --workspace --release` all test suites green; `tsc --noEmit --noUnusedLocals` 0 errors; Vite production build clean in `web/dist/`; live security probes on `127.0.0.1:18089` verified (`self-replace` traversal → `403`, writable `PRAGMA` & multi-stmt SQL → `400`, map traversal → `400`, external `llm_endpoint` SSRF blocked to loopback, `/api/updates/check` + `/resources/3d/statue-mesh.json` + `/resources/office/master_guide.webp` → `200`); 26 live Ecliptic-2B/1B RAG & CAD tests recorded in `docs/MODEL_RAG_FAILURES_AND_TRAINING_LOG.md`.
+
+## Prior Verified Gate (2026-12-20)
 
 - [x] L10_NEBULA_23K_TERRA_3D_ACADEMY_ORION_PHAROS_CLEANUP: Nebula `/api/galaxy` projecting `23,733` nodes across SQLite + Terra Silvae + Kampo + MOE Japan Flora + GC Youth (`herbal` & `flora-japan` worker buckets), Terra Satellite 3D Story Trail Player (10 journeys + `/api/maps/tile/dem/` + Scripture → Sanctuary deep-link), Nova `/api/cad/generate`, Academy 12 Tiro courses / 36 lessons + 10 Evaluation decks + offline SQLite deck synthesis, Orion 6 Biblical Classes + 4-column Habitica RPG + 8-game Arcade, Spectra 5 verified live SQL queries + `.CSV` export, Pharos `03 · Ops & Waypoints`, zero `tsc --noUnusedLocals` dead code, and `target/` debug artifact cleanup.
   CHECK: cargo test --workspace --release && cd ui && ./node_modules/.bin/tsc --noEmit --noUnusedLocals && npm run build

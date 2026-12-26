@@ -1,6 +1,7 @@
 import React, { Suspense, lazy, useState } from 'react';
 import { playClick } from '../utils/sfx';
 import { useSuite } from '../context/SuiteContext';
+import type { Biblical3DExhibit } from './Tabernacle3DExplorer';
 
 const Tabernacle3DExplorer = lazy(() => import('./Tabernacle3DExplorer'));
 
@@ -56,16 +57,19 @@ const SANCTUARY_MEDIA = [
   },
 ];
 
-export const SanctuaryWalkthrough: React.FC<{ isCream: boolean }> = ({ isCream }) => {
+export const SanctuaryWalkthrough: React.FC<{ isCream: boolean; initialExhibit?: Biblical3DExhibit }> = ({
+  isCream,
+  initialExhibit = 'tabernacle',
+}) => {
   const { lang } = useSuite();
   const [tab, setTab] = useState<'3d' | 'media'>('3d');
   const st = {
-    en: { hdr: 'SANCTUARY 3D & PARCHMENT ATLAS', tab3d: '3D TABERNACLE & OBJECTS', tabMedia: 'VIDEOS & DIAGRAMS' },
-    ja: { hdr: '聖所3D・羊皮紙図解アトラス', tab3d: '3D 幕屋＆聖具', tabMedia: '動画＆図解' },
-    es: { hdr: 'SANTUARIO 3D Y ATLAS', tab3d: 'TABERNÁCULO Y OBJETOS 3D', tabMedia: 'VIDEOS Y DIAGRAMAS' },
-    fr: { hdr: 'SANCTUAIRE 3D & ATLAS', tab3d: 'TABERNACLE & OBJETS 3D', tabMedia: 'VIDÉOS & SCHÉMAS' },
-    pt: { hdr: 'SANTUÁRIO 3D E ATLAS', tab3d: 'TABERNÁCULO E OBJETOS 3D', tabMedia: 'VÍDEOS E DIAGRAMAS' },
-  }[lang] || { hdr: 'SANCTUARY 3D & PARCHMENT ATLAS', tab3d: '3D TABERNACLE & OBJECTS', tabMedia: 'VIDEOS & DIAGRAMS' };
+    en: { hdr: 'SANCTUARY 3D & PARCHMENT ATLAS', tab3d: '3D TABERNACLE & DANIEL 2 STATUE', tabMedia: 'VIDEOS & DIAGRAMS' },
+    ja: { hdr: '聖所3D・羊皮紙図解アトラス', tab3d: '3D 幕屋＆ダニエル2章の像', tabMedia: '動画＆図解' },
+    es: { hdr: 'SANTUARIO 3D Y ATLAS', tab3d: 'TABERNÁCULO Y ESTATUA 3D', tabMedia: 'VIDEOS Y DIAGRAMAS' },
+    fr: { hdr: 'SANCTUAIRE 3D & ATLAS', tab3d: 'TABERNACLE & STATUE 3D', tabMedia: 'VIDÉOS & SCHÉMAS' },
+    pt: { hdr: 'SANTUÁRIO 3D E ATLAS', tab3d: 'TABERNÁCULO E ESTÁTUA 3D', tabMedia: 'VÍDEOS E DIAGRAMAS' },
+  }[lang] || { hdr: 'SANCTUARY 3D & PARCHMENT ATLAS', tab3d: '3D TABERNACLE & DANIEL 2 STATUE', tabMedia: 'VIDEOS & DIAGRAMS' };
 
   return (
     <div className="flex flex-col h-full min-h-[540px] relative">
@@ -106,7 +110,7 @@ export const SanctuaryWalkthrough: React.FC<{ isCream: boolean }> = ({ isCream }
               </div>
             }
           >
-            <Tabernacle3DExplorer />
+            <Tabernacle3DExplorer key={initialExhibit} initialExhibit={initialExhibit} />
           </Suspense>
         </div>
       ) : (

@@ -1455,29 +1455,38 @@ impl LibrarianDb {
         }
 
         let conn = self.conn.lock().unwrap();
-        let mut stmt = conn.prepare(trimmed)?;
-        let cols: Vec<String> = stmt.column_names().into_iter().map(|s| s.to_string()).collect();
-        let col_count = cols.len();
-        let mut rows_out = Vec::new();
-        let mut rows = stmt.query([])?;
-        while let Some(row) = rows.next()? {
-            if rows_out.len() >= max_rows {
-                break;
+        // Enforce SQLite engine-level query_only during user SQL execution so PRAGMA/CTE tricks cannot mutate state
+        let _ = conn.execute_batch("PRAGMA query_only = ON;");
+        let query_res = (|| -> Result<(Vec<String>, Vec<Vec<serde_json::Value>>)> {
+            let mut stmt = conn.prepare(trimmed)?;
+            if !stmt.readonly() {
+                anyhow::bail!("Statement is not strictly read-only at SQLite bytecode level");
             }
-            let mut vals = Vec::with_capacity(col_count);
-            for i in 0..col_count {
-                let v = match row.get_ref(i)? {
-                    rusqlite::types::ValueRef::Null => serde_json::Value::Null,
-                    rusqlite::types::ValueRef::Integer(n) => serde_json::json!(n),
-                    rusqlite::types::ValueRef::Real(f) => serde_json::json!(f),
-                    rusqlite::types::ValueRef::Text(t) => serde_json::json!(String::from_utf8_lossy(t)),
-                    rusqlite::types::ValueRef::Blob(b) => serde_json::json!(format!("<blob {} bytes>", b.len())),
-                };
-                vals.push(v);
+            let cols: Vec<String> = stmt.column_names().into_iter().map(|s| s.to_string()).collect();
+            let col_count = cols.len();
+            let mut rows_out = Vec::new();
+            let mut rows = stmt.query([])?;
+            while let Some(row) = rows.next()? {
+                if rows_out.len() >= max_rows {
+                    break;
+                }
+                let mut vals = Vec::with_capacity(col_count);
+                for i in 0..col_count {
+                    let v = match row.get_ref(i)? {
+                        rusqlite::types::ValueRef::Null => serde_json::Value::Null,
+                        rusqlite::types::ValueRef::Integer(n) => serde_json::json!(n),
+                        rusqlite::types::ValueRef::Real(f) => serde_json::json!(f),
+                        rusqlite::types::ValueRef::Text(t) => serde_json::json!(String::from_utf8_lossy(t)),
+                        rusqlite::types::ValueRef::Blob(b) => serde_json::json!(format!("<blob {} bytes>", b.len())),
+                    };
+                    vals.push(v);
+                }
+                rows_out.push(vals);
             }
-            rows_out.push(vals);
-        }
-        Ok((cols, rows_out))
+            Ok((cols, rows_out))
+        })();
+        let _ = conn.execute_batch("PRAGMA query_only = OFF;");
+        query_res
     }
 
     /// Cap SQLite cache to 4 MB and disable mmap for 2 GB RAM SBCs / older PCs.

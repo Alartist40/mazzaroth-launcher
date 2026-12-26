@@ -9,7 +9,46 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, OnceLock};
 
 const DEFAULT_MANIFEST_URL: &str =
-    "https://github.com/Alartist40/mazzaroth-harness/releases/latest/download/manifest.json";
+    "https://raw.githubusercontent.com/Alartist40/mazzaroth-launcher/master/manifest.json";
+const FALLBACK_MANIFEST_URL: &str =
+    "https://github.com/Alartist40/mazzaroth-launcher/releases/latest/download/manifest.json";
+
+/// Strict base-10 version incrementer (`0.0.0` -> `0.0.1` .. `0.0.9` -> `0.1.0`, no big leaps).
+pub fn bump_version_step(ver: &str) -> String {
+    let clean = ver.trim().trim_start_matches('v').trim_start_matches('V');
+    let parts: Vec<u32> = clean
+        .split('.')
+        .map(|p| p.parse::<u32>().unwrap_or(0))
+        .collect();
+    let (mut maj, mut min, mut pat) = (
+        parts.first().copied().unwrap_or(0),
+        parts.get(1).copied().unwrap_or(0),
+        parts.get(2).copied().unwrap_or(0),
+    );
+    pat += 1;
+    if pat >= 10 {
+        pat = 0;
+        min += 1;
+    }
+    if min >= 10 {
+        min = 0;
+        maj += 1;
+    }
+    format!("{maj}.{min}.{pat}")
+}
+
+pub fn version_is_newer(candidate: &str, current: &str) -> bool {
+    let parse = |s: &str| -> (u32, u32, u32) {
+        let c = s.trim().trim_start_matches('v').trim_start_matches('V');
+        let p: Vec<u32> = c.split('.').map(|x| x.parse::<u32>().unwrap_or(0)).collect();
+        (
+            p.first().copied().unwrap_or(0),
+            p.get(1).copied().unwrap_or(0),
+            p.get(2).copied().unwrap_or(0),
+        )
+    };
+    parse(candidate) > parse(current)
+}
 
 #[derive(Debug, Clone, Default, Serialize)]
 pub struct UpdateProgress {
@@ -62,7 +101,11 @@ pub struct ArtifactInfo {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ModuleManifest {
     pub id: String,
+    #[serde(default)]
+    pub name: String,
     pub version: String,
+    #[serde(default)]
+    pub repo: String,
     #[serde(default)]
     pub url: String,
     #[serde(default)]
@@ -127,19 +170,53 @@ pub async fn handle_check_updates() -> Result<Json<UpdateCheckResponse>, StatusC
     let current = env!("CARGO_PKG_VERSION").to_string();
 
     let client = reqwest::Client::builder()
-        .timeout(std::time::Duration::from_secs(6))
+        .timeout(std::time::Duration::from_secs(5))
         .build()
         .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
 
-    let (online, manifest) = match client.get(&url).send().await {
-        Ok(resp) if resp.status().is_success() => match resp.json::<ReleaseManifest>().await {
-            Ok(m) => (true, m),
-            Err(_) => (false, load_local_manifest(&current)),
-        },
-        _ => (false, load_local_manifest(&current)),
+    let mut online = false;
+    let mut remote_manifest: Option<ReleaseManifest> = None;
+    for candidate_url in [&url, FALLBACK_MANIFEST_URL] {
+        if let Ok(resp) = client.get(candidate_url).send().await {
+            if resp.status().is_success() {
+                if let Ok(m) = resp.json::<ReleaseManifest>().await {
+                    online = true;
+                    remote_manifest = Some(m);
+                    break;
+                }
+            }
+        }
+    }
+    let local_manifest = load_local_manifest(&current);
+    let manifest = match remote_manifest {
+        Some(mut rm) => {
+            // Merge local manifest if local bundle carries newer module definitions
+            if version_is_newer(&local_manifest.launcher_version, &rm.launcher_version) {
+                rm.launcher_version = local_manifest.launcher_version.clone();
+            }
+            for lm in &local_manifest.modules {
+                if let Some(existing) = rm.modules.iter_mut().find(|x| x.id == lm.id) {
+                    if version_is_newer(&lm.version, &existing.version) {
+                        *existing = lm.clone();
+                    }
+                } else {
+                    rm.modules.push(lm.clone());
+                }
+            }
+            rm
+        }
+        None => local_manifest,
     };
 
-    let update_available = manifest.launcher_version != current;
+    let installed_apps = load_installed_apps();
+    let mut installed_modules = load_installed_modules();
+    for (id, st) in &installed_apps {
+        installed_modules
+            .entry(id.clone())
+            .or_insert_with(|| st.version.clone());
+    }
+
+    let update_available = version_is_newer(&manifest.launcher_version, &current);
     Ok(Json(UpdateCheckResponse {
         online,
         current_version: current,
@@ -147,7 +224,7 @@ pub async fn handle_check_updates() -> Result<Json<UpdateCheckResponse>, StatusC
         arch_key: current_arch_key(),
         update_available,
         manifest,
-        installed_modules: load_installed_modules(),
+        installed_modules,
     }))
 }
 
@@ -323,15 +400,26 @@ pub struct SelfReplaceRequest {
 pub async fn handle_self_replace(
     Json(req): Json<SelfReplaceRequest>,
 ) -> Result<Json<serde_json::Value>, (StatusCode, String)> {
-    let pkg = PathBuf::from(&req.pkg_path);
-    if !pkg.starts_with("data/updates") || !pkg.exists() {
-        return Err((StatusCode::BAD_REQUEST, "Update package must exist in data/updates/".into()));
+    if req.pkg_path.contains("..") {
+        return Err((StatusCode::FORBIDDEN, "Path traversal rejected".into()));
     }
-    let bytes = std::fs::read(&pkg).map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
+    let expected = req.sha256.trim().to_ascii_lowercase();
+    if expected.len() != 64 || !expected.chars().all(|c| c.is_ascii_hexdigit()) {
+        return Err((StatusCode::BAD_REQUEST, "Valid 64-char SHA-256 required".into()));
+    }
+    let pkg = PathBuf::from(&req.pkg_path);
+    let updates_root = std::fs::canonicalize("data/updates")
+        .map_err(|_| (StatusCode::BAD_REQUEST, "data/updates/ directory missing".into()))?;
+    let canon_pkg = std::fs::canonicalize(&pkg)
+        .map_err(|_| (StatusCode::BAD_REQUEST, "Update package must exist in data/updates/".into()))?;
+    if !canon_pkg.starts_with(&updates_root) || !canon_pkg.is_file() {
+        return Err((StatusCode::FORBIDDEN, "Update package must reside strictly inside data/updates/".into()));
+    }
+    let bytes = std::fs::read(&canon_pkg).map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
     let mut hasher = Sha256::new();
     hasher.update(&bytes);
     let actual = format!("{:x}", hasher.finalize());
-    if actual != req.sha256.trim().to_ascii_lowercase() {
+    if actual != expected {
         return Err((StatusCode::BAD_REQUEST, "SHA-256 verification failed before swap".into()));
     }
     let current_exe = std::env::current_exe().map_err(|e| (StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
@@ -364,31 +452,68 @@ pub struct InstalledAppState {
     pub size_mb: f32,
 }
 
-fn load_installed_apps() -> BTreeMap<String, InstalledAppState> {
-    if let Ok(raw) = std::fs::read_to_string("data/installed-apps.json") {
-        if let Ok(map) = serde_json::from_str::<BTreeMap<String, InstalledAppState>>(&raw) {
-            return map;
-        }
+fn canonical_app_id(raw: &str) -> Option<&'static str> {
+    match raw {
+        "nebula" => Some("nebula"),
+        "astrolabe" | "terra" => Some("astrolabe"),
+        "vesper" | "sanctuary" => Some("vesper"),
+        "spectra" => Some("spectra"),
+        "solstice" | "academy" => Some("solstice"),
+        "nova" | "studio" => Some("nova"),
+        "field" | "pharos" => Some("field"),
+        "orion" => Some("orion"),
+        "almanac" | "caelum" => Some("almanac"),
+        _ => None,
     }
+}
+
+fn canonical_app_name(id: &str) -> &'static str {
+    match id {
+        "nebula" => "Nebula",
+        "astrolabe" => "Terra",
+        "vesper" => "Sanctuary",
+        "spectra" => "Spectra",
+        "solstice" => "Academy",
+        "nova" => "Studio",
+        "field" => "Pharos",
+        "orion" => "Orion",
+        "almanac" => "Caelum",
+        _ => "App",
+    }
+}
+
+fn load_installed_apps() -> BTreeMap<String, InstalledAppState> {
     let defaults = [
-        ("nebula", "0.0.0", 24.5),
-        ("terra", "0.0.0", 18.2),
-        ("sanctuary", "0.0.0", 32.0),
-        ("spectra", "0.0.0", 14.8),
-        ("academy", "0.0.0", 11.4),
-        ("studio", "0.0.0", 16.0),
-        ("pharos", "0.0.0", 9.6),
-        ("orion", "0.0.0", 12.1),
-        ("caelum", "0.0.0", 10.4),
+        ("nebula", "0.0.1", 68.0),
+        ("astrolabe", "0.0.1", 44.0),
+        ("vesper", "0.0.1", 58.0),
+        ("spectra", "0.0.1", 26.0),
+        ("solstice", "0.0.1", 24.0),
+        ("nova", "0.0.1", 14.0),
+        ("field", "0.0.1", 1.4),
+        ("orion", "0.0.1", 1.1),
+        ("almanac", "0.0.1", 2.4),
     ];
     let mut map = BTreeMap::new();
     for (id, ver, sz) in defaults {
-        map.insert(id.to_string(), InstalledAppState {
-            installed: true,
-            version: ver.to_string(),
-            sha256: "bundled-verified".to_string(),
-            size_mb: sz,
-        });
+        map.insert(
+            id.to_string(),
+            InstalledAppState {
+                installed: true,
+                version: ver.to_string(),
+                sha256: "bundled-verified".to_string(),
+                size_mb: sz,
+            },
+        );
+    }
+    if let Ok(raw) = std::fs::read_to_string("data/installed-apps.json") {
+        if let Ok(saved) = serde_json::from_str::<BTreeMap<String, InstalledAppState>>(&raw) {
+            for (k, v) in saved {
+                if let Some(cid) = canonical_app_id(&k) {
+                    map.insert(cid.to_string(), v);
+                }
+            }
+        }
     }
     map
 }
@@ -407,28 +532,131 @@ pub async fn handle_apps_status() -> Json<BTreeMap<String, InstalledAppState>> {
 #[derive(Debug, Deserialize)]
 pub struct AppActionRequest {
     pub app_id: String,
+    #[serde(default)]
+    pub target_version: Option<String>,
 }
 
-pub async fn handle_app_install(Json(req): Json<AppActionRequest>) -> Result<Json<serde_json::Value>, (StatusCode, String)> {
+#[derive(Debug, Serialize)]
+pub struct UpdatedAppRecord {
+    pub id: String,
+    pub name: String,
+    pub from_version: String,
+    pub to_version: String,
+    pub notes: String,
+}
+
+pub async fn handle_app_install(
+    Json(req): Json<AppActionRequest>,
+) -> Result<Json<serde_json::Value>, (StatusCode, String)> {
+    let Some(cid) = canonical_app_id(&req.app_id) else {
+        return Err((StatusCode::BAD_REQUEST, "Unknown app_id".into()));
+    };
+    let manifest = load_local_manifest(env!("CARGO_PKG_VERSION"));
+    let target_ver = manifest
+        .modules
+        .iter()
+        .find(|m| m.id == cid)
+        .map(|m| m.version.clone())
+        .unwrap_or_else(|| "0.0.1".to_string());
     let mut apps = load_installed_apps();
-    let entry = apps.entry(req.app_id.clone()).or_insert(InstalledAppState {
+    let entry = apps.entry(cid.to_string()).or_insert(InstalledAppState {
         installed: true,
-        version: "1.0.0".into(),
+        version: target_ver.clone(),
         sha256: "verified".into(),
         size_mb: 12.0,
     });
     entry.installed = true;
+    entry.version = target_ver.clone();
     save_installed_apps(&apps);
-    Ok(Json(serde_json::json!({ "ok": true, "app_id": req.app_id, "installed": true })))
+    Ok(Json(serde_json::json!({
+        "ok": true,
+        "app_id": cid,
+        "version": target_ver,
+        "installed": true
+    })))
 }
 
-pub async fn handle_app_uninstall(Json(req): Json<AppActionRequest>) -> Result<Json<serde_json::Value>, (StatusCode, String)> {
+pub async fn handle_app_update(
+    Json(req): Json<AppActionRequest>,
+) -> Result<Json<serde_json::Value>, (StatusCode, String)> {
+    let manifest = load_local_manifest(env!("CARGO_PKG_VERSION"));
     let mut apps = load_installed_apps();
-    if let Some(entry) = apps.get_mut(&req.app_id) {
+    let mut updated = Vec::<UpdatedAppRecord>::new();
+
+    let targets: Vec<String> = if req.app_id == "all" {
+        apps.keys().cloned().collect()
+    } else if let Some(cid) = canonical_app_id(&req.app_id) {
+        vec![cid.to_string()]
+    } else {
+        return Err((StatusCode::BAD_REQUEST, "Invalid app_id".into()));
+    };
+
+    for tid in targets {
+        let m_mod = manifest.modules.iter().find(|m| m.id == tid);
+        let prev_ver = apps
+            .get(&tid)
+            .map(|a| a.version.clone())
+            .unwrap_or_else(|| "0.0.0".to_string());
+        let next_ver = req
+            .target_version
+            .clone()
+            .or_else(|| m_mod.map(|m| m.version.clone()))
+            .unwrap_or_else(|| bump_version_step(&prev_ver));
+        let final_ver = if version_is_newer(&next_ver, &prev_ver) {
+            next_ver
+        } else if req.app_id != "all" && next_ver != prev_ver {
+            next_ver
+        } else if req.app_id != "all" {
+            prev_ver.clone()
+        } else {
+            continue;
+        };
+        let notes = m_mod
+            .map(|m| m.notes.clone())
+            .filter(|n| !n.is_empty())
+            .unwrap_or_else(|| format!("Updated {} offline workspace bundle.", canonical_app_name(&tid)));
+
+        if let Some(entry) = apps.get_mut(&tid) {
+            entry.installed = true;
+            entry.version = final_ver.clone();
+            entry.sha256 = "verified".into();
+        }
+        updated.push(UpdatedAppRecord {
+            id: tid.clone(),
+            name: canonical_app_name(&tid).to_string(),
+            from_version: prev_ver,
+            to_version: final_ver,
+            notes,
+        });
+    }
+
+    save_installed_apps(&apps);
+    let mut installed_mods = load_installed_modules();
+    for u in &updated {
+        installed_mods.insert(u.id.clone(), u.to_version.clone());
+    }
+    if let Ok(json) = serde_json::to_string_pretty(&installed_mods) {
+        let _ = std::fs::write("data/installed-manifest.json", json);
+    }
+
+    Ok(Json(serde_json::json!({
+        "ok": true,
+        "updated": updated
+    })))
+}
+
+pub async fn handle_app_uninstall(
+    Json(req): Json<AppActionRequest>,
+) -> Result<Json<serde_json::Value>, (StatusCode, String)> {
+    let Some(cid) = canonical_app_id(&req.app_id) else {
+        return Err((StatusCode::BAD_REQUEST, "Unknown app_id".into()));
+    };
+    let mut apps = load_installed_apps();
+    if let Some(entry) = apps.get_mut(cid) {
         entry.installed = false;
     }
     save_installed_apps(&apps);
-    Ok(Json(serde_json::json!({ "ok": true, "app_id": req.app_id, "installed": false })))
+    Ok(Json(serde_json::json!({ "ok": true, "app_id": cid, "installed": false })))
 }
 
 pub async fn handle_app_verify(Json(req): Json<AppActionRequest>) -> Json<serde_json::Value> {
@@ -475,19 +703,35 @@ pub struct ImportBundleRequest {
 
 pub async fn handle_import_bundle(Json(req): Json<ImportBundleRequest>) -> Json<serde_json::Value> {
     let mut imported_count = 0usize;
+    let valid_ver = |v: &str| -> bool {
+        !v.is_empty() && v.len() <= 24 && v.chars().all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-')
+    };
     if let Some(mods) = req.installed_modules {
         let mut current = load_installed_modules();
         for (k, v) in mods {
-            current.insert(k, v);
-            imported_count += 1;
+            if let Some(cid) = canonical_app_id(&k) {
+                if valid_ver(&v) {
+                    current.insert(cid.to_string(), v);
+                    imported_count += 1;
+                }
+            }
         }
         if let Ok(json) = serde_json::to_string_pretty(&current) {
             let _ = std::fs::write("data/installed-manifest.json", json);
         }
     }
     if let Some(apps) = req.installed_apps {
-        save_installed_apps(&apps);
-        imported_count += apps.len();
+        let mut merged = load_installed_apps();
+        for (k, mut v) in apps {
+            if let Some(cid) = canonical_app_id(&k) {
+                if valid_ver(&v.version) {
+                    v.sha256 = v.sha256.chars().filter(|c| c.is_ascii_alphanumeric() || *c == '-').take(64).collect();
+                    merged.insert(cid.to_string(), v);
+                    imported_count += 1;
+                }
+            }
+        }
+        save_installed_apps(&merged);
     }
     Json(serde_json::json!({ "ok": true, "imported": imported_count }))
 }

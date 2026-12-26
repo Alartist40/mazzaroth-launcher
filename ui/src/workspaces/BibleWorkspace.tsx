@@ -257,6 +257,7 @@ const BibleWorkspace: React.FC<{ initialRef?: { book: string; chapter: number; v
   const bt = BIBLE_UI_TR[suite.lang] || BIBLE_UI_TR.en;
   const bName = (canonical: string) => localizeBookName(canonical, suite.lang);
   const [tab, setTab] = useState<'library' | 'read' | 'devotionals' | 'poster' | 'saved' | 'sanctuary'>(initialRef ? 'read' : 'library');
+  const [sanctuaryExhibit, setSanctuaryExhibit] = useState<'tabernacle' | 'statue'>('tabernacle');
   const [sleepTimer, setSleepTimer] = useState<boolean>(false);
   const [dualVoiceBusy, setDualVoiceBusy] = useState<boolean>(false);
   const [reciteResult, setReciteResult] = useState<{ spoken: string; score: number } | null>(null);
@@ -688,7 +689,7 @@ const BibleWorkspace: React.FC<{ initialRef?: { book: string; chapter: number; v
         </div>
       )}
 
-      {tab === 'sanctuary' && <SanctuaryWalkthrough isCream={!isDarkTheme} />}
+      {tab === 'sanctuary' && <SanctuaryWalkthrough isCream={!isDarkTheme} initialExhibit={sanctuaryExhibit} />}
 
       {/* TAB 0: EDITORIAL 66-BOOK COVER LIBRARY (Images 3 & 4 Style) */}
       {tab === 'library' && (() => {
@@ -1350,7 +1351,7 @@ const BibleWorkspace: React.FC<{ initialRef?: { book: string; chapter: number; v
                         bLower === 'genesis' && chapter >= 6 && chapter <= 9
                           ? { title: "Noah's Ark Blueprint", img: '/resources/noah_ark_diagram.jpeg' }
                           : bLower === 'exodus' && chapter >= 25
-                          ? { title: 'Tabernacle & Ark Study', img: '/resources/tabernacle_diagram.jpeg', video: '/resources/tabernacle_clip.mp4' }
+                          ? { title: 'Tabernacle & Ark Study', img: '/resources/tabernacle_diagram.jpeg', video: '/resources/tabernacle_clip.mp4', exhibit3d: 'tabernacle' as const }
                           : bLower === 'numbers' && chapter === 21
                           ? { title: 'The Bronze Serpent', img: '/resources/bronze_serpent_diagram.jpeg' }
                           : bLower === '1 kings' && chapter >= 6 && chapter <= 8
@@ -1358,7 +1359,9 @@ const BibleWorkspace: React.FC<{ initialRef?: { book: string; chapter: number; v
                           : bLower === 'ezekiel' && chapter >= 40
                           ? { title: "Ezekiel's Vision Temple", img: '/resources/ezekiel_temple_diagram.jpeg' }
                           : bLower === 'daniel' && chapter === 2
-                          ? { title: "Nebuchadnezzar's Statue", img: '/resources/nebuchadnezzar_statue_diagram.jpeg' }
+                          ? { title: "Nebuchadnezzar's Statue", img: '/resources/nebuchadnezzar_statue_diagram.jpeg', exhibit3d: 'statue' as const }
+                          : bLower === 'hebrews' && chapter >= 8 && chapter <= 10
+                          ? { title: 'Heavenly & Earthly Sanctuary', img: '/resources/tabernacle_diagram.jpeg', exhibit3d: 'tabernacle' as const }
                           : bLower === 'ephesians' && chapter === 6
                           ? { title: 'The Armor of God', img: '/resources/armor_of_God_diagram.jpeg' }
                           : bLower === 'revelation' && chapter >= 5 && chapter <= 8
@@ -1371,8 +1374,23 @@ const BibleWorkspace: React.FC<{ initialRef?: { book: string; chapter: number; v
                             <img src={matchMedia.img} alt={matchMedia.title} className="w-32 h-20 object-cover border border-current/20" />
                           </a>
                           <div className="flex-1 min-w-0 space-y-1">
-                            <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#F0CC66]">
-                              CHAPTER PARCHMENT DIAGRAM · {matchMedia.title}
+                            <div className="flex flex-wrap items-center gap-2">
+                              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#F0CC66]">
+                                CHAPTER PARCHMENT DIAGRAM · {matchMedia.title}
+                              </div>
+                              {'exhibit3d' in matchMedia && matchMedia.exhibit3d && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    playOpen();
+                                    setSanctuaryExhibit(matchMedia.exhibit3d!);
+                                    setTab('sanctuary');
+                                  }}
+                                  className="px-2.5 py-0.5 border border-[#4ECDC4] bg-[#4ECDC4]/15 text-[#4ECDC4] hover:bg-[#4ECDC4] hover:text-[#141218] font-mono text-[10px] font-bold uppercase transition-colors"
+                                >
+                                  EXPLORE INTERACTIVE 3D MODEL →
+                                </button>
+                              )}
                             </div>
                             {matchMedia.video && (
                               <video src={matchMedia.video} controls playsInline preload="metadata" className="w-full max-w-xs h-24 bg-black border border-current/20" />

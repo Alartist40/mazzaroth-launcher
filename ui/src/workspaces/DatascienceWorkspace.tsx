@@ -1,8 +1,10 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, Suspense, lazy } from 'react';
 import { useSuite } from '../context/SuiteContext';
 import { ArchitecturalCrosshairs } from '../components/ArchitecturalFrame';
 import SpectraWorkstation from '../components/SpectraWorkstation';
 import { TtsReadButton } from '../components/VoiceControls';
+
+const Tabernacle3DExplorer = lazy(() => import('../components/Tabernacle3DExplorer'));
 import {
   PROPHECIES_OF_CHRIST,
   GENEALOGY_SHARED,
@@ -167,7 +169,7 @@ const DatascienceWorkspace: React.FC<{
   const { theme, tr, userTier } = useSuite();
   const isCream = theme === 'cream';
   const [section, setSection] = useState<'bible' | 'notebook'>('bible');
-  const [bibleChart, setBibleChart] = useState<'chord' | 'prophecies' | 'genealogy' | 'chronicle'>(() =>
+  const [bibleChart, setBibleChart] = useState<'chord' | 'prophecies' | 'genealogy' | 'chronicle' | 'statue3d'>(() =>
     initialTab === 'chronos' && userTier === 'pro' ? 'chronicle' : 'chord'
   );
   const [timelineZoom, setTimelineZoom] = useState<number>(1);
@@ -300,6 +302,7 @@ const DatascienceWorkspace: React.FC<{
               {([
                 ['chord', tr('dsChord')],
                 ['prophecies', tr('dsProphecies')],
+                ['statue3d', '3D DANIEL 2 STATUE'],
                 ['genealogy', tr('dsGenealogy')],
                 ...(userTier === 'pro' ? [['chronicle', 'CHRONOS TIMELINE'] as const] : []),
               ] as const).map(([id, lbl]) => (
@@ -1206,6 +1209,21 @@ const DatascienceWorkspace: React.FC<{
           </div>
         );
       })()}
+
+      {/* 4B. 3D DANIEL 2 STATUE & TABERNACLE EXHIBIT */}
+      {section === 'bible' && bibleChart === 'statue3d' && (
+        <div className="flex-1 min-h-0 relative overflow-hidden">
+          <Suspense
+            fallback={
+              <div className="h-full flex items-center justify-center font-mono text-xs opacity-70">
+                Loading 3D Daniel 2 Prophetic Statue &amp; Tabernacle...
+              </div>
+            }
+          >
+            <Tabernacle3DExplorer initialExhibit="statue" />
+          </Suspense>
+        </div>
+      )}
 
       {/* SECTION 2: VAULT NOTEBOOK & TELEMETRY */}
       {section === 'notebook' && <SpectraWorkstation />}

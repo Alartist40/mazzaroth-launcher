@@ -237,9 +237,9 @@ const MAZZAROTH_MODULES: MazzarothModule[] = [
     id: 'nebula',
     name: 'Nebula',
     author: 'ALARTIST40',
-    version: '0.0.0',
+    version: '0.0.1',
     nextVersion: null,
-    updated: 'Dec 13, 2026',
+    updated: 'Dec 26, 2026',
     accent: '#facc15',
     hoverBg: '#1c1812',
     tagline: 'Nebula 3D Vault, Librarian AI, Research & Athenaeum Library',
@@ -261,9 +261,9 @@ const MAZZAROTH_MODULES: MazzarothModule[] = [
     id: 'astrolabe',
     name: 'Terra',
     author: 'ALARTIST40',
-    version: '0.0.0',
+    version: '0.0.1',
     nextVersion: null,
-    updated: 'Dec 13, 2026',
+    updated: 'Dec 26, 2026',
     accent: '#38bdf8',
     hoverBg: '#101b24',
     tagline: 'Orbis Full-Screen Map, Biblical Routes, Silvae & Ledger',
@@ -285,9 +285,9 @@ const MAZZAROTH_MODULES: MazzarothModule[] = [
     id: 'vesper',
     name: 'Sanctuary',
     author: 'ALARTIST40',
-    version: '0.0.0',
+    version: '0.0.1',
     nextVersion: null,
-    updated: 'Dec 13, 2026',
+    updated: 'Dec 26, 2026',
     accent: '#f59e0b',
     hoverBg: '#1e160d',
     tagline: '66-Book Bible + Strong’s, 122 EGW Books & Cadence Hymnal',
@@ -309,9 +309,9 @@ const MAZZAROTH_MODULES: MazzarothModule[] = [
     id: 'spectra',
     name: 'Spectra',
     author: 'ALARTIST40',
-    version: '0.0.0',
+    version: '0.0.1',
     nextVersion: null,
-    updated: 'Dec 9, 2026',
+    updated: 'Dec 26, 2026',
     accent: '#fb923c',
     hoverBg: '#22140d',
     tagline: 'Bible Diagrams & Live Read-Only SQLite SQL Workbench',
@@ -333,9 +333,9 @@ const MAZZAROTH_MODULES: MazzarothModule[] = [
     id: 'solstice',
     name: 'Academy',
     author: 'ALARTIST40',
-    version: '0.0.0',
+    version: '0.0.1',
     nextVersion: null,
-    updated: 'Dec 13, 2026',
+    updated: 'Dec 26, 2026',
     accent: '#a78bfa',
     hoverBg: '#191229',
     tagline: 'Learn (Tiro, Loom, Logica) & Evaluation (.mazzpack Quizzes)',
@@ -357,9 +357,9 @@ const MAZZAROTH_MODULES: MazzarothModule[] = [
     id: 'nova',
     name: 'Studio',
     author: 'ALARTIST40',
-    version: '0.0.0',
+    version: '0.0.1',
     nextVersion: null,
-    updated: 'Dec 13, 2026',
+    updated: 'Dec 26, 2026',
     accent: '#34d399',
     hoverBg: '#0d201a',
     tagline: 'Nova 3D .OBJ Mesh Studio, Sprite Cropper & Lyra Voice Lab',
@@ -405,9 +405,9 @@ const MAZZAROTH_MODULES: MazzarothModule[] = [
     id: 'field',
     name: 'Pharos',
     author: 'ALARTIST40',
-    version: '0.0.0',
+    version: '0.0.1',
     nextVersion: null,
-    updated: 'Dec 13, 2026',
+    updated: 'Dec 26, 2026',
     accent: '#34d399',
     hoverBg: '#0b1814',
     tagline: 'Pharos Field Ops, Encrypted Logbook & Cursus Morse/LoRa Relay',
@@ -429,9 +429,9 @@ const MAZZAROTH_MODULES: MazzarothModule[] = [
     id: 'orion',
     name: 'Orion',
     author: 'ALARTIST40',
-    version: '0.0.0',
+    version: '0.0.1',
     nextVersion: null,
-    updated: 'Dec 13, 2026',
+    updated: 'Dec 26, 2026',
     accent: '#fb923c',
     hoverBg: '#1d140e',
     tagline: 'Battle Games, Speed Reader, Habit Tracker & RPG Character Armory',
@@ -549,9 +549,9 @@ const MAZZAROTH_MODULES: MazzarothModule[] = [
     id: 'almanac',
     name: 'Caelum',
     author: 'ALARTIST40',
-    version: '0.0.0',
+    version: '0.0.1',
     nextVersion: null,
-    updated: 'Dec 13, 2026',
+    updated: 'Dec 26, 2026',
     accent: '#818cf8',
     hoverBg: '#101226',
     tagline: 'Celestial Dome, Planetary Atlas, Eclipse Lab & Horologium',
@@ -805,22 +805,105 @@ export default function App() {
   const [installedModules, setInstalledModules] = usePersistedState<Record<string, boolean>>('mazzaroth_installed_modules', {});
   const [activityLogs, setActivityLogs] = useState<string[]>([]);
   const [appVerifyStatus, setAppVerifyStatus] = useState<Record<string, string>>({});
+  const [updatedSummary, setUpdatedSummary] = useState<api.UpdatedAppRecord[]>([]);
   const pushActivityLog = (msg: string) => {
     const now = new Date();
     const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     setActivityLogs((prev) => [...prev.slice(-24), `[${hhmm}] ${msg}`]);
   };
-  useEffect(() => {
-    api.getAppsStatus().then((apps) => {
-      if (!apps) return;
-      setInstalledModules((prev) => {
-        const next = { ...prev };
-        for (const [id, st] of Object.entries(apps)) {
-          if (prev[id] === undefined) next[id] = st.installed;
+
+  const isSemverNewer = (cand?: string | null, cur?: string | null) => {
+    if (!cand) return false;
+    const parse = (s?: string | null) =>
+      String(s || '0.0.0')
+        .replace(/^[vV]/, '')
+        .split('.')
+        .map((n) => parseInt(n, 10) || 0);
+    const [a0 = 0, a1 = 0, a2 = 0] = parse(cand);
+    const [b0 = 0, b1 = 0, b2 = 0] = parse(cur);
+    if (a0 !== b0) return a0 > b0;
+    if (a1 !== b1) return a1 > b1;
+    return a2 > b2;
+  };
+
+  const triggerModuleUpdate = (modId: ModuleId, targetVer?: string | null) => {
+    const mod = modules.find((x) => x.id === modId);
+    if (!mod || mod.updating) return;
+    const cleanTarget = (targetVer || mod.nextVersion || mod.version).replace(/^[vV]/, '');
+    playToggle();
+    setModules((prev) =>
+      prev.map((x) =>
+        x.id === modId
+          ? { ...x, updating: true, downloadedMb: 0, nextVersion: cleanTarget }
+          : x
+      )
+    );
+    pushActivityLog(`Updating ${mod.name} (v${mod.version} → v${cleanTarget})`);
+    api.updateAppModule(modId, cleanTarget).catch(() => {});
+  };
+
+  const runBackgroundUpdateCheck = async (autoTriggerLauncher = false) => {
+    if (checkingUpdates) return;
+    setCheckingUpdates(true);
+    try {
+      const [apps, res] = await Promise.all([
+        api.getAppsStatus().catch(() => null),
+        api.checkUpdates().catch(() => null),
+      ]);
+      if (apps) {
+        setInstalledModules((prev) => {
+          const next = { ...prev };
+          for (const [id, st] of Object.entries(apps)) {
+            if (prev[id] === undefined) next[id] = Boolean((st as { installed?: boolean })?.installed);
+          }
+          return next;
+        });
+      }
+      const remoteMods: any[] = res?.manifest?.modules || [];
+      let availCount = 0;
+      setModules((prev) =>
+        prev.map((m) => {
+          const localSt = apps?.[m.id];
+          const curVer = (localSt?.version || m.version || '0.0.1').replace(/^[vV]/, '');
+          const rm = remoteMods.find((x) => x.id === m.id);
+          const remVer = rm?.version ? String(rm.version).replace(/^[vV]/, '') : null;
+          const hasNew = remVer && isSemverNewer(remVer, curVer);
+          if (hasNew) availCount += 1;
+          return {
+            ...m,
+            version: curVer,
+            nextVersion: hasNew ? remVer : null,
+            releaseNote: rm?.notes || m.releaseNote,
+          };
+        })
+      );
+      if (res?.update_available) {
+        const art = res?.manifest?.artifacts?.[res.arch_key];
+        if (autoTriggerLauncher && art?.url && art?.sha256) {
+          setUpdateStatus(`DOWNLOADING v${res.latest_version}...`);
+          await api.applyUpdate('launcher', res.latest_version, art.url, art.sha256);
+          setUpdateStatus(`VERIFIED v${res.latest_version} ✓`);
+        } else {
+          setUpdateStatus(`LAUNCHER v${res.latest_version} READY`);
         }
-        return next;
-      });
-    }).catch(() => {});
+      } else if (availCount > 0) {
+        setUpdateStatus(`${availCount} APP UPDATE${availCount === 1 ? '' : 'S'} READY`);
+      } else if (res) {
+        setUpdateStatus(`${I18N[lang].upToDate} · v${res.current_version || '0.0.1'}`);
+      } else {
+        setUpdateStatus(`${I18N[lang].upToDate} · v0.0.1`);
+      }
+    } finally {
+      setCheckingUpdates(false);
+    }
+  };
+
+  useEffect(() => {
+    runBackgroundUpdateCheck(false);
+    const interval = window.setInterval(() => {
+      runBackgroundUpdateCheck(false);
+    }, 600000);
+    return () => window.clearInterval(interval);
   }, []);
   const [showUninstalled, setShowUninstalled] = useState(true);
   const [parentPin, setParentPin] = usePersistedState<{ pin: string; hint: string; recoveryKey: string } | null>('mazzaroth_parent_pin', null);
@@ -956,32 +1039,53 @@ export default function App() {
     document.documentElement.style.fontSize = `${fontScale}%`;
   }, [fontScale]);
 
-  // Smooth non-glitching progress ticker for Librarian update
+  // Smooth non-glitching progress ticker for per-app install & update + ArtCraft summary popup
   useEffect(() => {
     const timer = setInterval(() => {
+      const completedBatch: api.UpdatedAppRecord[] = [];
       setModules((prev) =>
         prev.map((m) => {
           if (!m.updating) return m;
-          const nextMb = m.downloadedMb + 4;
+          const step = Math.max(2, Math.round(m.totalMb * 0.34));
+          const nextMb = m.downloadedMb + step;
           if (nextMb >= m.totalMb) {
-            playInstallCompleteChime(sfxProfile === 'muted');
-            pushActivityLog(`${m.name} ready (v${m.nextVersion || m.version})`);
+            const toVer = (m.nextVersion || m.version).replace(/^[vV]/, '');
+            const fromVer = m.version.replace(/^[vV]/, '');
+            completedBatch.push({
+              id: m.id,
+              name: m.name,
+              from_version: fromVer,
+              to_version: toVer,
+              notes: m.releaseNote,
+            });
             return {
               ...m,
               updating: false,
-              version: m.nextVersion || m.version,
+              version: toVer,
               nextVersion: null,
-              downloadedMb: m.totalMb
+              downloadedMb: m.totalMb,
             };
           }
           return { ...m, downloadedMb: nextMb };
         })
       );
-    }, 1000);
+      if (completedBatch.length > 0) {
+        playInstallCompleteChime(sfxProfile === 'muted');
+        completedBatch.forEach((rec) => {
+          pushActivityLog(`${rec.name} updated (v${rec.from_version} → v${rec.to_version})`);
+        });
+        setUpdatedSummary((cur) => {
+          const map = new Map(cur.map((x) => [x.id, x]));
+          completedBatch.forEach((x) => map.set(x.id, x));
+          return Array.from(map.values());
+        });
+      }
+    }, 650);
     return () => clearInterval(timer);
-  }, []);
+  }, [sfxProfile]);
 
   const updatingCount = modules.filter((m) => m.updating).length;
+  const availableUpdateModules = modules.filter((m) => Boolean(m.nextVersion) && !m.updating);
 
   const localizedModules = useMemo(() => {
     const loc = MODULE_I18N[lang];
@@ -1487,51 +1591,31 @@ export default function App() {
             <div className="flex flex-wrap items-center gap-2.5">
               <button
                 onClick={async () => {
-                  if (checkingUpdates) return;
-                  setCheckingUpdates(true);
-                  setUpdateStatus('CHECKING MANIFEST...');
-                  try {
-                    const res = await api.checkUpdates();
-                    const remoteMods: any[] = res?.manifest?.modules || [];
-                    if (remoteMods.length) {
-                      setModules((prev) =>
-                        prev.map((m) => {
-                          const rm = remoteMods.find((x) => x.id === m.id);
-                          if (rm && rm.version && rm.version !== m.version.replace(/^v/, '')) {
-                            return { ...m, updating: true, nextVersion: `v${rm.version}` };
-                          }
-                          return m;
-                        })
-                      );
-                    }
-                    if (res?.update_available) {
-                      const art = res?.manifest?.artifacts?.[res.arch_key];
-                      if (art?.url && art?.sha256) {
-                        setUpdateStatus(`DOWNLOADING v${res.latest_version}...`);
-                        await api.applyUpdate('launcher', res.latest_version, art.url, art.sha256);
-                        setUpdateStatus(`VERIFIED v${res.latest_version} ✓`);
-                      } else {
-                        setUpdateStatus(`UPDATE v${res.latest_version} READY`);
-                      }
-                    } else {
-                      setUpdateStatus(`${t.upToDate} (v${res?.current_version || '0.1.0'})`);
-                    }
-                  } catch {
-                    setUpdateStatus(`${t.upToDate} (OFFLINE)`);
-                  } finally {
-                    setCheckingUpdates(false);
+                  if (availableUpdateModules.length > 0) {
+                    availableUpdateModules.forEach((m) => triggerModuleUpdate(m.id, m.nextVersion));
+                    return;
                   }
+                  setUpdateStatus('CHECKING MANIFEST...');
+                  await runBackgroundUpdateCheck(true);
                 }}
-                title="Check GitHub Release manifest.json for Launcher & Module updates (SHA-256 verified)"
+                title="Automatic GitHub Manifest Watcher — click to update all pending apps or re-check now"
                 className={`relative px-3 py-1.5 border font-mono text-[10px] tracking-[0.16em] uppercase flex items-center gap-2 transition-colors ${
-                  isCream
+                  availableUpdateModules.length > 0
+                    ? 'border-[#4ECDC4] bg-[#4ECDC4]/15 text-[#4ECDC4] font-bold hover:bg-[#4ECDC4] hover:text-[#141218]'
+                    : isCream
                     ? 'border-[#2B241C]/50 bg-[#EFE0BF]/75 text-[#221C16] hover:bg-[#D7C094]/60'
                     : 'border-[#EBE4D6]/25 bg-[#1C1922] text-[#F2ECE1] hover:border-[#F0CC66]'
                 }`}
               >
                 <ArchitecturalCrosshairs isDark={!isCream} arm={4} />
-                <span className="w-1.5 h-1.5 rounded-full bg-[#3A8F62]" />
-                <span>{updateStatus || (updatingCount > 0 ? t.updateBtn(updatingCount) : t.upToDate)}</span>
+                <span className={`w-1.5 h-1.5 rounded-full ${availableUpdateModules.length > 0 ? 'bg-[#4ECDC4] animate-pulse' : 'bg-[#3A8F62]'}`} />
+                <span>
+                  {updatingCount > 0
+                    ? t.updateBtn(updatingCount)
+                    : availableUpdateModules.length > 0
+                    ? t.updateBtn(availableUpdateModules.length)
+                    : updateStatus || `${t.upToDate} · v0.0.1`}
+                </span>
               </button>
 
               <div className="flex items-center gap-1.5">
@@ -1672,24 +1756,41 @@ export default function App() {
                               <span className="font-bold text-sm truncate">{mod.name}</span>
                             </div>
                             <div className="text-[10.5px] font-mono opacity-65 truncate">
-                              {TRIAL_MODULE_IDS.has(mod.id) ? 'TRIAL' : mod.version === '0.0.0' ? 'READY' : `V${mod.version}`}
+                              v{mod.version}{mod.nextVersion ? ` → v${mod.nextVersion}` : ''}{TRIAL_MODULE_IDS.has(mod.id) ? ' · TRIAL' : ''}
                             </div>
                           </div>
                         </div>
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            playOpen();
-                            setActiveModuleId(mod.id);
-                          }}
-                          className={`px-3 py-1.5 border text-[10.5px] font-mono font-semibold uppercase shrink-0 ${
-                            isDark
-                              ? 'border-[#EBE4D6]/40 bg-[#231F2C]/80 text-[#F2ECE1] hover:bg-[#F2ECE1] hover:text-[#141218]'
-                              : 'border-[#2B241C]/60 bg-[#F4E6C9]/70 text-[#221C16] hover:bg-[#262019] hover:text-[#F6EFE0]'
-                          }`}
-                        >
-                          {modInstalled ? t.openBtn : 'GET'}
-                        </button>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              playOpen();
+                              setActiveModuleId(mod.id);
+                            }}
+                            className={`px-3 py-1.5 border text-[10.5px] font-mono font-semibold uppercase ${
+                              isDark
+                                ? 'border-[#EBE4D6]/40 bg-[#231F2C]/80 text-[#F2ECE1] hover:bg-[#F2ECE1] hover:text-[#141218]'
+                                : 'border-[#2B241C]/60 bg-[#F4E6C9]/70 text-[#221C16] hover:bg-[#262019] hover:text-[#F6EFE0]'
+                            }`}
+                          >
+                            {modInstalled ? t.openBtn : 'GET'}
+                          </button>
+                          {modInstalled && mod.nextVersion && !mod.updating && (
+                            <button
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                triggerModuleUpdate(mod.id, mod.nextVersion);
+                              }}
+                              className={`px-2.5 py-1.5 border text-[10px] font-mono font-bold uppercase ${
+                                isDark
+                                  ? 'border-[#4ECDC4] bg-[#4ECDC4]/15 text-[#4ECDC4] hover:bg-[#4ECDC4] hover:text-[#141218]'
+                                  : 'border-[#2F6F4E] bg-[#2F6F4E]/15 text-[#2F6F4E] hover:bg-[#2F6F4E] hover:text-white'
+                              }`}
+                            >
+                              UPDATE
+                            </button>
+                          )}
+                        </div>
                       </SketchedCard>
                     );
                   }
@@ -1710,7 +1811,7 @@ export default function App() {
                           <div className="flex items-center gap-1.5">
                             <StatusDot tone={dotTone} title={modInstalled ? 'Ready' : 'Not installed'} />
                             <span className="font-semibold tracking-wider" style={{ color: isDark ? pastel.versionDark : pastel.versionLight }}>
-                              {mod.updating ? `${mod.version} → ${mod.nextVersion}` : `V${mod.version}`}
+                              {mod.updating ? `v${mod.version} → v${mod.nextVersion}` : mod.nextVersion ? `v${mod.version} · v${mod.nextVersion} READY` : `v${mod.version}`}
                             </span>
                             {TRIAL_MODULE_IDS.has(mod.id) && (
                               <span className={`px-1.5 py-[1px] border text-[8px] font-mono tracking-widest uppercase ${isDark ? 'border-amber-400/50 bg-amber-400/10 text-amber-300' : 'border-[#9A5B13]/60 bg-[#F59E0B]/15 text-[#78350F]'}`}>
@@ -1718,8 +1819,8 @@ export default function App() {
                               </span>
                             )}
                           </div>
-                          <a
-                            href={`https://github.com/Alartist40/${mod.id}`}
+                            <a
+                            href={`https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/${mod.id}`}
                             target="_blank"
                             rel="noreferrer"
                             onClick={(e) => e.stopPropagation()}
@@ -1809,6 +1910,19 @@ export default function App() {
                             >
                               {t.openBtn}
                             </button>
+                            {mod.nextVersion && (
+                              <button
+                                onClick={() => triggerModuleUpdate(mod.id, mod.nextVersion)}
+                                className={`py-1.5 px-2.5 border text-[10px] font-mono font-bold tracking-[0.14em] uppercase transition-all ${
+                                  isDark
+                                    ? 'border-[#4ECDC4] bg-[#4ECDC4]/15 text-[#4ECDC4] hover:bg-[#4ECDC4] hover:text-[#141218]'
+                                    : 'border-[#2F6F4E] bg-[#2F6F4E]/15 text-[#2F6F4E] hover:bg-[#2F6F4E] hover:text-white'
+                                }`}
+                                title={`Update ${mod.name} to v${mod.nextVersion}`}
+                              >
+                                UPDATE
+                              </button>
+                            )}
                             <button
                               onClick={() => setBookmarked((prev) => ({ ...prev, [mod.id]: !prev[mod.id] }))}
                               style={
@@ -1877,7 +1991,7 @@ export default function App() {
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-sm">{mod.name}</span>
                           <span className="font-mono text-[0.6rem] opacity-75">
-                            {TRIAL_MODULE_IDS.has(mod.id) ? 'TRIAL' : mod.version === '0.0.0' ? 'READY' : `V${mod.version}`}
+                            v{mod.version}{TRIAL_MODULE_IDS.has(mod.id) ? ' · TRIAL' : ''}
                           </span>
                           <span className={`px-1.5 py-0.5 border font-mono text-[0.55rem] opacity-75 ${isCream ? 'border-[#2B241C]/40' : 'border-[#EBE4D6]/25'}`}>
                             BY {mod.author}
@@ -1886,19 +2000,36 @@ export default function App() {
                         <p className="text-xs opacity-70 truncate">{mod.description}</p>
                       </div>
                     </div>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setActiveModuleId(mod.id);
-                      }}
-                      className={`px-5 h-8 border font-mono text-[0.65rem] font-bold uppercase shrink-0 transition-colors ${
-                        isCream
-                          ? 'border-[#2B241C]/60 bg-[#EFE1C6]/80 text-[#221C16] hover:bg-[#262019] hover:text-[#F6EFE0]'
-                          : 'border-[#EBE4D6]/35 bg-[#18161E]/80 text-[#F2ECE1] hover:bg-[#F0CC66] hover:text-[#141218]'
-                      }`}
-                    >
-                      {t.openBtn}
-                    </button>
+                    <div className="flex items-center gap-2 shrink-0">
+                      {mod.nextVersion && !mod.updating && (
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            triggerModuleUpdate(mod.id, mod.nextVersion);
+                          }}
+                          className={`px-3.5 h-8 border font-mono text-[0.62rem] font-bold uppercase transition-colors ${
+                            isCream
+                              ? 'border-[#2F6F4E] bg-[#2F6F4E]/15 text-[#2F6F4E] hover:bg-[#2F6F4E] hover:text-white'
+                              : 'border-[#4ECDC4] bg-[#4ECDC4]/15 text-[#4ECDC4] hover:bg-[#4ECDC4] hover:text-[#141218]'
+                          }`}
+                        >
+                          UPDATE v{mod.nextVersion}
+                        </button>
+                      )}
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setActiveModuleId(mod.id);
+                        }}
+                        className={`px-5 h-8 border font-mono text-[0.65rem] font-bold uppercase transition-colors ${
+                          isCream
+                            ? 'border-[#2B241C]/60 bg-[#EFE1C6]/80 text-[#221C16] hover:bg-[#262019] hover:text-[#F6EFE0]'
+                            : 'border-[#EBE4D6]/35 bg-[#18161E]/80 text-[#F2ECE1] hover:bg-[#F0CC66] hover:text-[#141218]'
+                        }`}
+                      >
+                        {t.openBtn}
+                      </button>
+                    </div>
                   </div>
                 ))}
                 </div>
@@ -2220,6 +2351,14 @@ export default function App() {
                   >
                     {isModInstalled(modalModule.id) ? 'UNINSTALL' : `INSTALL (${modalModule.bundleSize})`}
                   </button>
+                  {modalModule.nextVersion && (
+                    <button
+                      onClick={() => triggerModuleUpdate(modalModule.id, modalModule.nextVersion)}
+                      className="px-4 h-9 border border-[#4ECDC4] bg-[#4ECDC4]/15 text-[#4ECDC4] hover:bg-[#4ECDC4] hover:text-[#141218] font-mono text-[10px] font-bold uppercase transition-colors"
+                    >
+                      UPDATE → v{modalModule.nextVersion}
+                    </button>
+                  )}
                   <button
                     onClick={() => {
                       const id = modalModule.id;
@@ -2241,9 +2380,9 @@ export default function App() {
 
               <div className="flex flex-wrap gap-2">
                 {[
-                  ['HARNESS DOCS ↗', 'https://github.com/Alartist40/mazzaroth-harness'],
-                  ['GITHUB ↗', `https://github.com/Alartist40/${modalModule.id}`],
-                  ['RELEASES ↗', 'https://github.com/Alartist40/mazzaroth-harness/releases'],
+                  ['LAUNCHER DOCS ↗', 'https://github.com/Alartist40/mazzaroth-launcher'],
+                  ['APP SOURCE ↗', `https://github.com/Alartist40/mazzaroth-apps/tree/main/pillars/${modalModule.id}`],
+                  ['RELEASES ↗', 'https://github.com/Alartist40/mazzaroth-launcher/releases'],
                 ].map(([lbl, href]) => (
                   <a
                     key={lbl}
@@ -2617,6 +2756,59 @@ export default function App() {
               </label>
             </div>
             {syncMsg && <div className="text-[10px] text-[#4ECDC4] font-bold">{syncMsg}</div>}
+          </div>
+        </div>
+      )}
+
+      {updatedSummary.length > 0 && (
+        <div
+          className="fixed inset-0 z-[109] bg-black/55 backdrop-blur-sm flex items-end sm:items-center justify-center p-4"
+          onClick={() => setUpdatedSummary([])}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className={`relative w-full max-w-md border p-5 space-y-3.5 shadow-2xl font-mono text-xs ${
+              isCream ? 'bg-[#EFE1C6] border-[#2B241C] text-[#221C16]' : 'bg-[#18161E] border-[#4ECDC4]/70 text-[#F2ECE1]'
+            }`}
+          >
+            <ArchitecturalCrosshairs isDark={!isCream} arm={5} />
+            <div className="flex items-center justify-between border-b border-current/20 pb-2.5">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#4ECDC4]" />
+                <span className="font-bold tracking-wider uppercase text-[#4ECDC4]">
+                  {updatedSummary.length} APP{updatedSummary.length === 1 ? '' : 'S'} UPDATED
+                </span>
+              </div>
+              <button onClick={() => setUpdatedSummary([])} className="opacity-70 hover:opacity-100">✕</button>
+            </div>
+            <div className="max-h-64 overflow-y-auto space-y-2 pr-1">
+              {updatedSummary.map((item) => (
+                <div
+                  key={item.id}
+                  className={`p-2.5 border ${isCream ? 'border-[#2B241C]/35 bg-[#F4E6C9]' : 'border-[#EBE4D6]/20 bg-[#141218]'}`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-xs">{item.name}</span>
+                    <span className="px-1.5 py-0.5 border border-[#4ECDC4]/50 bg-[#4ECDC4]/10 text-[#4ECDC4] text-[10px] font-bold">
+                      {item.from_version === item.to_version ? `v${item.to_version}` : `v${item.from_version} → v${item.to_version}`}
+                    </span>
+                  </div>
+                  {item.notes && (
+                    <p className="text-[11px] font-sans opacity-80 mt-1 leading-snug">{item.notes}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+            <button
+              onClick={() => setUpdatedSummary([])}
+              className={`w-full py-2 border font-bold tracking-widest uppercase text-[10px] transition-colors ${
+                isCream
+                  ? 'border-[#2B241C] bg-[#D7C094] text-[#221C16] hover:bg-[#221C16] hover:text-[#EFE1C6]'
+                  : 'border-[#4ECDC4] bg-[#4ECDC4] text-[#141218] hover:bg-[#F2ECE1]'
+              }`}
+            >
+              DONE
+            </button>
           </div>
         </div>
       )}

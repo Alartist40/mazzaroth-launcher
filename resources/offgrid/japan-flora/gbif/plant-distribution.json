@@ -1,0 +1,2951 @@
+{
+ "slug": "plant-distribution",
+ "dataset_key": "fd90fccb-d9d5-4046-9248-f036d9ac4713",
+ "title": "Plant distribution data with photograph",
+ "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+ "doi": "10.15468/cpqys7",
+ "citation": "Ito M (2022). Plant distribution data with photograph. National Institute of Genetics, ROIS. Occurrence dataset https://doi.org/10.15468/cpqys7 accessed via GBIF.org on 2026-12-18.",
+ "homepage": null,
+ "type": "OCCURRENCE",
+ "tier": "json",
+ "occurrence_count": 5305,
+ "species_facet_total_distinct": 488,
+ "species_facet_limit_note": "GBIF facet capped at 1000 distinct species; top-species list is by occurrence count",
+ "top_species": [
+  {
+   "name": "Taraxacum officinale Weber ex F.H.Wigg.",
+   "key": "5394163",
+   "count": 166
+  },
+  {
+   "name": "Houttuynia cordata Thunb.",
+   "key": "5384931",
+   "count": 162
+  },
+  {
+   "name": "Erigeron annuus (L.) Pers.",
+   "key": "3117449",
+   "count": 119
+  },
+  {
+   "name": "Gamochaeta pensylvanica (Willd.) Cabrera",
+   "key": "3103082",
+   "count": 111
+  },
+  {
+   "name": "Setaria viridis (L.) P.Beauv.",
+   "key": "5289684",
+   "count": 107
+  },
+  {
+   "name": "Oxalis debilis Kunth",
+   "key": "2891707",
+   "count": 98
+  },
+  {
+   "name": "Trifolium repens L.",
+   "key": "5358748",
+   "count": 88
+  },
+  {
+   "name": "Oxalis corniculata L.",
+   "key": "8427624",
+   "count": 88
+  },
+  {
+   "name": "Sonchus oleraceus L.",
+   "key": "8228544",
+   "count": 84
+  },
+  {
+   "name": "Rumex conglomeratus Murray",
+   "key": "2888963",
+   "count": 81
+  },
+  {
+   "name": "Youngia japonica (L.) DC.",
+   "key": "5387974",
+   "count": 74
+  },
+  {
+   "name": "Plantago lanceolata L.",
+   "key": "8208358",
+   "count": 71
+  },
+  {
+   "name": "Poa annua L.",
+   "key": "2704179",
+   "count": 68
+  },
+  {
+   "name": "Erigeron philadelphicus L.",
+   "key": "3119285",
+   "count": 65
+  },
+  {
+   "name": "Oenothera rosea Aiton",
+   "key": "3188875",
+   "count": 64
+  },
+  {
+   "name": "Hypochaeris radicata L.",
+   "key": "3093702",
+   "count": 61
+  },
+  {
+   "name": "Celtis sinensis Pers.",
+   "key": "4159594",
+   "count": 59
+  },
+  {
+   "name": "Sisyrinchium rosulatum E.P.Bicknell",
+   "key": "5296298",
+   "count": 58
+  },
+  {
+   "name": "Elymus tsukushiensis Honda",
+   "key": "5671702",
+   "count": 57
+  },
+  {
+   "name": "Causonis japonica (Thunb. ex Murray) Raf.",
+   "key": "4055350",
+   "count": 56
+  },
+  {
+   "name": "Papaver dubium L.",
+   "key": "2888464",
+   "count": 54
+  },
+  {
+   "name": "Aucuba japonica Thunb.",
+   "key": "3033077",
+   "count": 53
+  },
+  {
+   "name": "Lolium multiflorum Lam.",
+   "key": "4129708",
+   "count": 51
+  },
+  {
+   "name": "Trifolium pratense L.",
+   "key": "8324121",
+   "count": 50
+  },
+  {
+   "name": "Broussonetia papyrifera (L.) L'Hér. ex Vent.",
+   "key": "5361944",
+   "count": 49
+  },
+  {
+   "name": "Plantago asiatica L.",
+   "key": "9118978",
+   "count": 49
+  },
+  {
+   "name": "Commelina communis L.",
+   "key": "2764179",
+   "count": 48
+  },
+  {
+   "name": "Digitaria ciliaris (Retz.) Koeler",
+   "key": "5289998",
+   "count": 46
+  },
+  {
+   "name": "Mallotus japonicus (L.f.) Müll.Arg.",
+   "key": "5378769",
+   "count": 46
+  },
+  {
+   "name": "Imperata cylindrica (L.) Raeusch.",
+   "key": "8424006",
+   "count": 46
+  },
+  {
+   "name": "Bromus japonicus Houtt.",
+   "key": "8113508",
+   "count": 45
+  },
+  {
+   "name": "Torilis japonica (Houtt.) DC.",
+   "key": "3034820",
+   "count": 44
+  },
+  {
+   "name": "Cerastium glomeratum Thuill.",
+   "key": "3085440",
+   "count": 43
+  },
+  {
+   "name": "Trifolium dubium Sibth.",
+   "key": "5359429",
+   "count": 43
+  },
+  {
+   "name": "Equisetum arvense L.",
+   "key": "7924597",
+   "count": 43
+  },
+  {
+   "name": "Quercus myrsinifolia Blume",
+   "key": "2878564",
+   "count": 42
+  },
+  {
+   "name": "Rumex japonicus Houtt.",
+   "key": "7291214",
+   "count": 39
+  },
+  {
+   "name": "Geranium carolinianum L.",
+   "key": "2890623",
+   "count": 38
+  },
+  {
+   "name": "Vicia sativa L.",
+   "key": "2975014",
+   "count": 35
+  },
+  {
+   "name": "Triodanis perfoliata (L.) Nieuwl.",
+   "key": "3167003",
+   "count": 35
+  },
+  {
+   "name": "Lolium perenne L.",
+   "key": "2706241",
+   "count": 34
+  },
+  {
+   "name": "Pseudognaphalium affine (D.Don) Anderb.",
+   "key": "3100918",
+   "count": 33
+  },
+  {
+   "name": "Veronica persica Poir.",
+   "key": "3172077",
+   "count": 32
+  },
+  {
+   "name": "Neolitsea sericea (Blume) Koidz.",
+   "key": "7304405",
+   "count": 31
+  },
+  {
+   "name": "Rumex acetosa L.",
+   "key": "2888951",
+   "count": 30
+  },
+  {
+   "name": "Cirsium vulgare (Savi) Ten.",
+   "key": "3112801",
+   "count": 30
+  },
+  {
+   "name": "Fatsia japonica (Thunb.) Decne. & Planch.",
+   "key": "3039046",
+   "count": 29
+  },
+  {
+   "name": "Lepidium virginicum L.",
+   "key": "5376648",
+   "count": 29
+  },
+  {
+   "name": "Oxalis dillenii Jacq.",
+   "key": "2891677",
+   "count": 28
+  },
+  {
+   "name": "Senecio vulgaris L.",
+   "key": "3108983",
+   "count": 28
+  },
+  {
+   "name": "Oenothera laciniata Hill",
+   "key": "3188867",
+   "count": 28
+  },
+  {
+   "name": "Sagina japonica (Sw. ex Steud.) Ohwi",
+   "key": "3085389",
+   "count": 27
+  },
+  {
+   "name": "Erigeron bonariensis L.",
+   "key": "3146717",
+   "count": 27
+  },
+  {
+   "name": "Stellaria neglecta (Lej.) Weihe",
+   "key": "6363436",
+   "count": 27
+  },
+  {
+   "name": "Briza minor L.",
+   "key": "2702793",
+   "count": 26
+  },
+  {
+   "name": "Paspalum dilatatum Poir.",
+   "key": "2705565",
+   "count": 25
+  },
+  {
+   "name": "Spiranthes australis (R.Br.) Lindl.",
+   "key": "2805472",
+   "count": 24
+  },
+  {
+   "name": "Potentilla wallichiana Ser.",
+   "key": "7631479",
+   "count": 23
+  },
+  {
+   "name": "Eleusine indica (L.) Gaertn.",
+   "key": "2705953",
+   "count": 22
+  },
+  {
+   "name": "Mazus miquelii Makino",
+   "key": "3171302",
+   "count": 22
+  },
+  {
+   "name": "Plantago virginica L.",
+   "key": "3189751",
+   "count": 22
+  },
+  {
+   "name": "Solanum nigrum L.",
+   "key": "9150405",
+   "count": 22
+  },
+  {
+   "name": "Orobanche minor Sm.",
+   "key": "3173271",
+   "count": 21
+  },
+  {
+   "name": "Camellia japonica L.",
+   "key": "3189636",
+   "count": 21
+  },
+  {
+   "name": "Dactylis glomerata L.",
+   "key": "2705308",
+   "count": 20
+  },
+  {
+   "name": "Quercus serrata Murray",
+   "key": "2879649",
+   "count": 20
+  },
+  {
+   "name": "Ixeridium dentatum (Thunb.) Tzvelev",
+   "key": "3100745",
+   "count": 20
+  },
+  {
+   "name": "Cirsium japonicum Fisch. ex DC.",
+   "key": "3112887",
+   "count": 20
+  },
+  {
+   "name": "Stellaria media (L.) Vill.",
+   "key": "5384604",
+   "count": 20
+  },
+  {
+   "name": "Viola grypoceras A.Gray",
+   "key": "7296559",
+   "count": 20
+  },
+  {
+   "name": "Polygonatum falcatum A.Gray",
+   "key": "2770285",
+   "count": 19
+  },
+  {
+   "name": "Arisaema thunbergii Blume",
+   "key": "2867087",
+   "count": 19
+  },
+  {
+   "name": "Lamium amplexicaule L.",
+   "key": "2926679",
+   "count": 19
+  },
+  {
+   "name": "Phytolacca americana L.",
+   "key": "3084015",
+   "count": 19
+  },
+  {
+   "name": "Rhus chinensis Mill.",
+   "key": "3190553",
+   "count": 19
+  },
+  {
+   "name": "Callicarpa japonica Thunb.",
+   "key": "5341134",
+   "count": 19
+  },
+  {
+   "name": "Galinsoga quadriradiata Ruiz & Pav.",
+   "key": "8298495",
+   "count": 19
+  },
+  {
+   "name": "Lonicera japonica Thunb.",
+   "key": "5334240",
+   "count": 18
+  },
+  {
+   "name": "Bidens pilosa L.",
+   "key": "5391845",
+   "count": 18
+  },
+  {
+   "name": "Juncus tenuis Willd.",
+   "key": "2702084",
+   "count": 17
+  },
+  {
+   "name": "Magnolia kobus DC.",
+   "key": "3153260",
+   "count": 17
+  },
+  {
+   "name": "Phryma nana Koidz.",
+   "key": "4194998",
+   "count": 17
+  },
+  {
+   "name": "Carex leucochlora Bunge",
+   "key": "2723663",
+   "count": 16
+  },
+  {
+   "name": "Trachycarpus fortunei (Hook.) H.Wendl.",
+   "key": "2739071",
+   "count": 16
+  },
+  {
+   "name": "Disporum sessile D.Don ex Schult. & Schult.f.",
+   "key": "2770845",
+   "count": 16
+  },
+  {
+   "name": "Paederia foetida L.",
+   "key": "2909527",
+   "count": 16
+  },
+  {
+   "name": "Aphananthe aspera (Thunb.) Planch.",
+   "key": "4159921",
+   "count": 16
+  },
+  {
+   "name": "Reynoutria japonica Houtt.",
+   "key": "2889173",
+   "count": 15
+  },
+  {
+   "name": "Clinopodium gracile (Benth.) Kuntze",
+   "key": "2926958",
+   "count": 15
+  },
+  {
+   "name": "Ligustrum lucidum W.T.Aiton",
+   "key": "3172297",
+   "count": 15
+  },
+  {
+   "name": "Castanopsis sieboldii (Makino) Hatus.",
+   "key": "5333015",
+   "count": 15
+  },
+  {
+   "name": "Tradescantia fluminensis Vell.",
+   "key": "2765156",
+   "count": 14
+  },
+  {
+   "name": "Ixeris japonica (Burm.fil.) Nakai",
+   "key": "3115579",
+   "count": 14
+  },
+  {
+   "name": "Oenothera speciosa Nutt.",
+   "key": "3188859",
+   "count": 14
+  },
+  {
+   "name": "Persicaria longiseta (Bruijn) Kitag.",
+   "key": "4034537",
+   "count": 14
+  },
+  {
+   "name": "Machilus thunbergii Siebold & Zucc.",
+   "key": "4177874",
+   "count": 14
+  },
+  {
+   "name": "Vitis coignetiae Pulliat ex Planch.",
+   "key": "5658476",
+   "count": 14
+  },
+  {
+   "name": "Sedum makinoi Maxim.",
+   "key": "5690711",
+   "count": 14
+  },
+  {
+   "name": "Euonymus hamiltonianus Wall.",
+   "key": "7102969",
+   "count": 14
+  },
+  {
+   "name": "Persicaria filiformis (Thunb.) Nakai",
+   "key": "7291643",
+   "count": 14
+  },
+  {
+   "name": "Cyrtomium fortunei J.Sm.",
+   "key": "2650827",
+   "count": 13
+  },
+  {
+   "name": "Briza maxima L.",
+   "key": "2702792",
+   "count": 13
+  },
+  {
+   "name": "Arisaema japonicum Blume",
+   "key": "2866969",
+   "count": 13
+  },
+  {
+   "name": "Galium spurium L.",
+   "key": "2913214",
+   "count": 13
+  },
+  {
+   "name": "Salpichroa origanifolia (Lam.) Baill.",
+   "key": "2928796",
+   "count": 13
+  },
+  {
+   "name": "Hedera rhombea (Miq.) Bean",
+   "key": "3036022",
+   "count": 13
+  },
+  {
+   "name": "Adenocaulon himalaicum Edgew.",
+   "key": "3092973",
+   "count": 13
+  },
+  {
+   "name": "Akebia trifoliata (Thunb.) Koidz.",
+   "key": "7306109",
+   "count": 13
+  },
+  {
+   "name": "Hordeum murinum L.",
+   "key": "7886346",
+   "count": 13
+  },
+  {
+   "name": "Sorghum halepense (L.) Pers.",
+   "key": "2705185",
+   "count": 12
+  },
+  {
+   "name": "Cephalanthera falcata (Thunb.) Blume",
+   "key": "2795943",
+   "count": 12
+  },
+  {
+   "name": "Petasites japonicus (Siebold & Zucc.) Maxim.",
+   "key": "3088310",
+   "count": 12
+  },
+  {
+   "name": "Solidago altissima L.",
+   "key": "5389058",
+   "count": 12
+  },
+  {
+   "name": "Sedum bulbiferum Makino",
+   "key": "5690559",
+   "count": 12
+  },
+  {
+   "name": "Cornus controversa Hemsl.",
+   "key": "7846556",
+   "count": 12
+  },
+  {
+   "name": "Ranunculus japonicus Thunb.",
+   "key": "7851483",
+   "count": 12
+  },
+  {
+   "name": "Cyperus rotundus L.",
+   "key": "2714818",
+   "count": 11
+  },
+  {
+   "name": "Carpinus tschonoskii Maxim.",
+   "key": "2875940",
+   "count": 11
+  },
+  {
+   "name": "Rosa multiflora Thunb.",
+   "key": "3003244",
+   "count": 11
+  },
+  {
+   "name": "Osmunda japonica Thunb.",
+   "key": "3645928",
+   "count": 11
+  },
+  {
+   "name": "Taraxacum platycarpum Dahlst.",
+   "key": "5393953",
+   "count": 11
+  },
+  {
+   "name": "Ambrosia artemisiifolia L.",
+   "key": "8002952",
+   "count": 11
+  },
+  {
+   "name": "Arenaria serpyllifolia L.",
+   "key": "8089871",
+   "count": 11
+  },
+  {
+   "name": "Rhaphiolepis bibas (Lour.) Galasso & Banfi",
+   "key": "10786206",
+   "count": 10
+  },
+  {
+   "name": "Miscanthus sinensis Andersson",
+   "key": "2706026",
+   "count": 10
+  },
+  {
+   "name": "Allium macrostemon Bunge",
+   "key": "2857455",
+   "count": 10
+  },
+  {
+   "name": "Rumex obtusifolius L.",
+   "key": "2889011",
+   "count": 10
+  },
+  {
+   "name": "Trigonotis peduncularis (Trevis.) Benth. ex Baker & S.Moore",
+   "key": "2926112",
+   "count": 10
+  },
+  {
+   "name": "Solanum carolinense L.",
+   "key": "2932011",
+   "count": 10
+  },
+  {
+   "name": "Zelkova serrata (Thunb.) Makino",
+   "key": "2984532",
+   "count": 10
+  },
+  {
+   "name": "Polypogon fugax Nees ex Steud.",
+   "key": "5289912",
+   "count": 10
+  },
+  {
+   "name": "Capsella bursa-pastoris (L.) Medik.",
+   "key": "5375388",
+   "count": 10
+  },
+  {
+   "name": "Chloranthus serratus (Thunb.) Roem. & Schult.",
+   "key": "7339068",
+   "count": 10
+  },
+  {
+   "name": "Luzula capitata (Miq. ex Franch. & Sav.) Kom.",
+   "key": "2700723",
+   "count": 9
+  },
+  {
+   "name": "Juncus decipiens (Buchenau) Nakai",
+   "key": "2701143",
+   "count": 9
+  },
+  {
+   "name": "Solanum lyratum Thunb.",
+   "key": "2930006",
+   "count": 9
+  },
+  {
+   "name": "Wisteria floribunda (Willd.) DC.",
+   "key": "2977323",
+   "count": 9
+  },
+  {
+   "name": "Akebia quinata (Houtt.) Decne.",
+   "key": "3033965",
+   "count": 9
+  },
+  {
+   "name": "Kalopanax septemlobus (Thunb.) Koidz.",
+   "key": "3036366",
+   "count": 9
+  },
+  {
+   "name": "Veronica arvensis L.",
+   "key": "3172048",
+   "count": 9
+  },
+  {
+   "name": "Symplocos coreana (H.Lév.) Ohwi",
+   "key": "3644221",
+   "count": 9
+  },
+  {
+   "name": "Smilax china L.",
+   "key": "5295472",
+   "count": 9
+  },
+  {
+   "name": "Stellaria aquatica (L.) Scop.",
+   "key": "5384501",
+   "count": 9
+  },
+  {
+   "name": "Dryopteris erythrosora (D.C.Eaton) Kuntze",
+   "key": "7157952",
+   "count": 9
+  },
+  {
+   "name": "Lygodium japonicum (Thunb.) Sw.",
+   "key": "2650436",
+   "count": 8
+  },
+  {
+   "name": "Oplismenus undulatifolius (Ard.) Roem. & Schult.",
+   "key": "2705735",
+   "count": 8
+  },
+  {
+   "name": "Artemisia princeps Pamp.",
+   "key": "3121258",
+   "count": 8
+  },
+  {
+   "name": "Coreopsis lanceolata L.",
+   "key": "3133938",
+   "count": 8
+  },
+  {
+   "name": "Sambucus sieboldiana (Miq.) Graebn.",
+   "key": "6369731",
+   "count": 8
+  },
+  {
+   "name": "Viola japonica Langsd. ex DC.",
+   "key": "8228739",
+   "count": 8
+  },
+  {
+   "name": "Pittosporum tobira (Murray) Aiton fil.",
+   "key": "8677924",
+   "count": 8
+  },
+  {
+   "name": "Alnus japonica (Thunb.) Steud.",
+   "key": "2876196",
+   "count": 7
+  },
+  {
+   "name": "Galium bungei Steud.",
+   "key": "2914653",
+   "count": 7
+  },
+  {
+   "name": "Pueraria montana (Lour.) Merr.",
+   "key": "2977636",
+   "count": 7
+  },
+  {
+   "name": "Rubus parvifolius L.",
+   "key": "2991373",
+   "count": 7
+  },
+  {
+   "name": "Aesculus turbinata Blume",
+   "key": "3189819",
+   "count": 7
+  },
+  {
+   "name": "Lapsanastrum humile (Thunb.) Pak & K.Bremer",
+   "key": "4207660",
+   "count": 7
+  },
+  {
+   "name": "Pteris multifida Poir.",
+   "key": "5275415",
+   "count": 7
+  },
+  {
+   "name": "Aster ageratoides Turcz.",
+   "key": "5387639",
+   "count": 7
+  },
+  {
+   "name": "Eupatorium chinense L.",
+   "key": "5403117",
+   "count": 7
+  },
+  {
+   "name": "Sinomenium acutum (Thunb.) Rehder & E.H.Wilson",
+   "key": "7268694",
+   "count": 7
+  },
+  {
+   "name": "Viola mandshurica W.Becker",
+   "key": "7296405",
+   "count": 7
+  },
+  {
+   "name": "Rubia argyi (H.Lév. & Vaniot) H.Hara",
+   "key": "8656446",
+   "count": 7
+  },
+  {
+   "name": "Quercus acutissima Carruth.",
+   "key": "2877959",
+   "count": 6
+  },
+  {
+   "name": "Nelumbo nucifera Gaertn.",
+   "key": "2882449",
+   "count": 6
+  },
+  {
+   "name": "Boehmeria nivea (L.) Gaudich.",
+   "key": "2984359",
+   "count": 6
+  },
+  {
+   "name": "Rubus palmatus Thunb.",
+   "key": "2988959",
+   "count": 6
+  },
+  {
+   "name": "Rubus crataegifolius Bunge",
+   "key": "2999200",
+   "count": 6
+  },
+  {
+   "name": "Chenopodium album L.",
+   "key": "3083838",
+   "count": 6
+  },
+  {
+   "name": "Achyranthes bidentata Blume",
+   "key": "3085175",
+   "count": 6
+  },
+  {
+   "name": "Hemistepta lyrata (Bunge) Bunge",
+   "key": "3088595",
+   "count": 6
+  },
+  {
+   "name": "Senecio nemorensis L.",
+   "key": "3107839",
+   "count": 6
+  },
+  {
+   "name": "Cirsium microspicatum Nakai",
+   "key": "3113080",
+   "count": 6
+  },
+  {
+   "name": "Erechtites hieraciifolius (L.) Raf. ex DC.",
+   "key": "3132457",
+   "count": 6
+  },
+  {
+   "name": "Setaria pumila (Poir.) Roem. & Schult.",
+   "key": "5289693",
+   "count": 6
+  },
+  {
+   "name": "Phragmites australis (Cav.) Trin. ex Steud.",
+   "key": "5290149",
+   "count": 6
+  },
+  {
+   "name": "Iris pseudacorus L.",
+   "key": "5298231",
+   "count": 6
+  },
+  {
+   "name": "Macleaya cordata (Willd.) R.Br.",
+   "key": "5334194",
+   "count": 6
+  },
+  {
+   "name": "Lotus japonicus (Regel) K.Larsen",
+   "key": "5357027",
+   "count": 6
+  },
+  {
+   "name": "Styrax japonicus Siebold & Zucc.",
+   "key": "5371678",
+   "count": 6
+  },
+  {
+   "name": "Campanula punctata Lam.",
+   "key": "5411557",
+   "count": 6
+  },
+  {
+   "name": "Atocion armeria (L.) Raf.",
+   "key": "7268098",
+   "count": 6
+  },
+  {
+   "name": "Coix lacryma-jobi L.",
+   "key": "2706301",
+   "count": 5
+  },
+  {
+   "name": "Lilium auratum Lindl.",
+   "key": "2753106",
+   "count": 5
+  },
+  {
+   "name": "Viburnum odoratissimum Ker Gawl.",
+   "key": "2888626",
+   "count": 5
+  },
+  {
+   "name": "Persicaria lapathifolia (L.) Gray",
+   "key": "2889262",
+   "count": 5
+  },
+  {
+   "name": "Geranium thunbergii Siebold & Zucc. ex Lindl. & Paxton",
+   "key": "2891266",
+   "count": 5
+  },
+  {
+   "name": "Fatoua villosa (Thunb.) Nakai",
+   "key": "2984652",
+   "count": 5
+  },
+  {
+   "name": "Cryptotaenia japonica Hassk.",
+   "key": "3034432",
+   "count": 5
+  },
+  {
+   "name": "Juglans ailantifolia Carrière",
+   "key": "3054366",
+   "count": 5
+  },
+  {
+   "name": "Cornus kousa Bürger ex Hance",
+   "key": "3082274",
+   "count": 5
+  },
+  {
+   "name": "Portulaca oleracea L.",
+   "key": "3084719",
+   "count": 5
+  },
+  {
+   "name": "Cinnamomum chekiangense Nakai",
+   "key": "4176844",
+   "count": 5
+  },
+  {
+   "name": "Toxicodendron sylvestre (Siebold & Zucc.) Kuntze",
+   "key": "4928886",
+   "count": 5
+  },
+  {
+   "name": "Pteridium aquilinum (L.) Kuhn",
+   "key": "5275012",
+   "count": 5
+  },
+  {
+   "name": "Typha domingensis Pers.",
+   "key": "5289534",
+   "count": 5
+  },
+  {
+   "name": "Pollia japonica Thunb.",
+   "key": "5303492",
+   "count": 5
+  },
+  {
+   "name": "Ficus erecta Thunb.",
+   "key": "5571945",
+   "count": 5
+  },
+  {
+   "name": "Cenchrus alopecuroides (L.) Thunb.",
+   "key": "5671747",
+   "count": 5
+  },
+  {
+   "name": "Rhododendron kaempferi Planch.",
+   "key": "7135965",
+   "count": 5
+  },
+  {
+   "name": "Ranunculus silerifolius H.Lév.",
+   "key": "7277264",
+   "count": 5
+  },
+  {
+   "name": "Persicaria thunbergii (Siebold & Zucc.) H.Gross",
+   "key": "7291143",
+   "count": 5
+  },
+  {
+   "name": "Ampelopsis glandulosa (Wall.) Momiy.",
+   "key": "7293727",
+   "count": 5
+  },
+  {
+   "name": "Daphniphyllum macropodum Miq.",
+   "key": "7344634",
+   "count": 5
+  },
+  {
+   "name": "Raphanus sativus L.",
+   "key": "7678610",
+   "count": 5
+  },
+  {
+   "name": "Lycoris radiata (L'Hér.) Herb.",
+   "key": "7920353",
+   "count": 5
+  },
+  {
+   "name": "Cardiagyris scabra (Thunb.) G.L.Nesom",
+   "key": "10679713",
+   "count": 4
+  },
+  {
+   "name": "Ginkgo biloba L.",
+   "key": "2687885",
+   "count": 4
+  },
+  {
+   "name": "Carex maximowiczii Miq.",
+   "key": "2723298",
+   "count": 4
+  },
+  {
+   "name": "Tradescantia ohiensis Raf.",
+   "key": "2765175",
+   "count": 4
+  },
+  {
+   "name": "Lamium purpureum L.",
+   "key": "2926682",
+   "count": 4
+  },
+  {
+   "name": "Humulus scandens (Lour.) Merr.",
+   "key": "2984537",
+   "count": 4
+  },
+  {
+   "name": "Agrimonia pilosa Ledeb.",
+   "key": "3002003",
+   "count": 4
+  },
+  {
+   "name": "Saxifraga stolonifera Curtis",
+   "key": "3032762",
+   "count": 4
+  },
+  {
+   "name": "Clematis terniflora DC.",
+   "key": "3033546",
+   "count": 4
+  },
+  {
+   "name": "Kalimeris yomena (Kitam.) Kitam.",
+   "key": "3093999",
+   "count": 4
+  },
+  {
+   "name": "Ixeris stolonifera A.Gray",
+   "key": "3115540",
+   "count": 4
+  },
+  {
+   "name": "Lactuca indica L.",
+   "key": "3140510",
+   "count": 4
+  },
+  {
+   "name": "Erigeron sumatrensis Retz.",
+   "key": "3146683",
+   "count": 4
+  },
+  {
+   "name": "Lysimachia mauritiana Lam.",
+   "key": "3169368",
+   "count": 4
+  },
+  {
+   "name": "Ligustrum obtusifolium Siebold & Zucc.",
+   "key": "3172296",
+   "count": 4
+  },
+  {
+   "name": "Toxicodendron succedaneum (L.) Kuntze",
+   "key": "3190624",
+   "count": 4
+  },
+  {
+   "name": "Arachniodes standishii (T.Moore) Ohwi",
+   "key": "4039547",
+   "count": 4
+  },
+  {
+   "name": "Impatiens textorii Miq.",
+   "key": "4936403",
+   "count": 4
+  },
+  {
+   "name": "Castanea crenata Siebold & Zucc.",
+   "key": "5333249",
+   "count": 4
+  },
+  {
+   "name": "Bidens frondosa L.",
+   "key": "5392174",
+   "count": 4
+  },
+  {
+   "name": "Ardisia crenata Sims",
+   "key": "5414379",
+   "count": 4
+  },
+  {
+   "name": "Eurya japonica Thunb.",
+   "key": "7152601",
+   "count": 4
+  },
+  {
+   "name": "Lindera glauca (Siebold & Zucc.) Blume",
+   "key": "7304540",
+   "count": 4
+  },
+  {
+   "name": "Calystegia soldanella (L.) R.Br.",
+   "key": "7646357",
+   "count": 4
+  },
+  {
+   "name": "Euchiton japonicus (Thunb.) Holub",
+   "key": "7815591",
+   "count": 4
+  },
+  {
+   "name": "Saururus chinensis (Lour.) Baill.",
+   "key": "7979280",
+   "count": 4
+  },
+  {
+   "name": "Cercidiphyllum japonicum Siebold & Zucc.",
+   "key": "8060423",
+   "count": 4
+  },
+  {
+   "name": "Trichosanthes cucumeroides (Ser.) Maxim. ex Franch. & Sav.",
+   "key": "8135150",
+   "count": 4
+  },
+  {
+   "name": "Persicaria hydropiper (L.) Spach",
+   "key": "8323622",
+   "count": 4
+  },
+  {
+   "name": "Juncus prismatocarpus R.Br.",
+   "key": "2701743",
+   "count": 3
+  },
+  {
+   "name": "Echinochloa crus-galli (L.) P.Beauv.",
+   "key": "2702808",
+   "count": 3
+  },
+  {
+   "name": "Avena fatua L.",
+   "key": "2705297",
+   "count": 3
+  },
+  {
+   "name": "Anthoxanthum odoratum L.",
+   "key": "2705975",
+   "count": 3
+  },
+  {
+   "name": "Cardiocrinum cordatum (Thunb.) Makino",
+   "key": "2752924",
+   "count": 3
+  },
+  {
+   "name": "Cephalanthera erecta (Thunb.) Blume",
+   "key": "2795917",
+   "count": 3
+  },
+  {
+   "name": "Quercus glauca Thunb.",
+   "key": "2876873",
+   "count": 3
+  },
+  {
+   "name": "Reynoutria sachalinensis (F.Schmidt) Nakai",
+   "key": "2889088",
+   "count": 3
+  },
+  {
+   "name": "Deutzia crenata Siebold & Zucc.",
+   "key": "2985963",
+   "count": 3
+  },
+  {
+   "name": "Prunus grayana Maxim.",
+   "key": "3021963",
+   "count": 3
+  },
+  {
+   "name": "Eleutherococcus sieboldianus (Makino) Koidz.",
+   "key": "3035473",
+   "count": 3
+  },
+  {
+   "name": "Picris japonica Thunb.",
+   "key": "3093276",
+   "count": 3
+  },
+  {
+   "name": "Crepidiastrum denticulatum (Houtt.) Pak & Kawano",
+   "key": "3094819",
+   "count": 3
+  },
+  {
+   "name": "Carpesium abrotanoides L.",
+   "key": "3094849",
+   "count": 3
+  },
+  {
+   "name": "Malva sylvestris L.",
+   "key": "3152374",
+   "count": 3
+  },
+  {
+   "name": "Lysimachia japonica Thunb.",
+   "key": "3169390",
+   "count": 3
+  },
+  {
+   "name": "Ligustrum ovalifolium Hassk.",
+   "key": "3172291",
+   "count": 3
+  },
+  {
+   "name": "Eurya emarginata (Thunb.) Makino",
+   "key": "3591134",
+   "count": 3
+  },
+  {
+   "name": "Toxicodendron orientale Greene",
+   "key": "3661661",
+   "count": 3
+  },
+  {
+   "name": "Rodgersia podophylla A.Gray",
+   "key": "3754587",
+   "count": 3
+  },
+  {
+   "name": "Calamagrostis arundinacea (L.) Roth",
+   "key": "4109084",
+   "count": 3
+  },
+  {
+   "name": "Eragrostis ferruginea (Thunb.) P.Beauv.",
+   "key": "4147107",
+   "count": 3
+  },
+  {
+   "name": "Penthorum chinense Pursh",
+   "key": "4256028",
+   "count": 3
+  },
+  {
+   "name": "Setaria faberi R.A.W.Herrm.",
+   "key": "5289666",
+   "count": 3
+  },
+  {
+   "name": "Hosta sieboldiana (Hook.) Engl.",
+   "key": "5303933",
+   "count": 3
+  },
+  {
+   "name": "Barnardia japonica (Thunb.) Schult. & Schult.f.",
+   "key": "5304769",
+   "count": 3
+  },
+  {
+   "name": "Glycine max (L.) Merr.",
+   "key": "5359660",
+   "count": 3
+  },
+  {
+   "name": "Potentilla freyniana Bornm.",
+   "key": "5366691",
+   "count": 3
+  },
+  {
+   "name": "Rhaphiolepis indica (L.) Lindl.",
+   "key": "5371542",
+   "count": 3
+  },
+  {
+   "name": "Nandina domestica Thunb.",
+   "key": "5371712",
+   "count": 3
+  },
+  {
+   "name": "Oenanthe javanica (Blume) DC.",
+   "key": "5371886",
+   "count": 3
+  },
+  {
+   "name": "Adenophora triphylla (Thunb.) A.DC.",
+   "key": "5409255",
+   "count": 3
+  },
+  {
+   "name": "Ilex rotunda Thunb.",
+   "key": "7154501",
+   "count": 3
+  },
+  {
+   "name": "Zanthoxylum piperitum (L.) DC.",
+   "key": "7269282",
+   "count": 3
+  },
+  {
+   "name": "Weigela decora (Nakai) Nakai",
+   "key": "7272600",
+   "count": 3
+  },
+  {
+   "name": "Boehmeria japonica (L.fil.) Miq.",
+   "key": "7300501",
+   "count": 3
+  },
+  {
+   "name": "Lindera umbellata Thunb.",
+   "key": "7304416",
+   "count": 3
+  },
+  {
+   "name": "Glechoma grandis (A.Gray) Kuprian.",
+   "key": "7308005",
+   "count": 3
+  },
+  {
+   "name": "Corydalis incisa (Thunb.) Pers.",
+   "key": "7314981",
+   "count": 3
+  },
+  {
+   "name": "Trachelospermum asiaticum (Siebold & Zucc.) Nakai",
+   "key": "7317060",
+   "count": 3
+  },
+  {
+   "name": "Helwingia japonica (Thunb.) F.Dietr.",
+   "key": "7326897",
+   "count": 3
+  },
+  {
+   "name": "Rosa luciae Franch. & Rochebr. ex Crép.",
+   "key": "7354625",
+   "count": 3
+  },
+  {
+   "name": "Rumex crispus L.",
+   "key": "8195144",
+   "count": 3
+  },
+  {
+   "name": "Dendropanax trifidus (Thunb.) Makino",
+   "key": "8598984",
+   "count": 3
+  },
+  {
+   "name": "Staphylea japonica (Thunb.) Mabb.",
+   "key": "9464189",
+   "count": 3
+  },
+  {
+   "name": "Cyrtomium falcatum (L.fil.) C.Presl",
+   "key": "2650829",
+   "count": 2
+  },
+  {
+   "name": "Matteuccia struthiopteris (L.) Tod.",
+   "key": "2650999",
+   "count": 2
+  },
+  {
+   "name": "Adiantum capillus-veneris L.",
+   "key": "2651816",
+   "count": 2
+  },
+  {
+   "name": "Adiantum pedatum L.",
+   "key": "2651832",
+   "count": 2
+  },
+  {
+   "name": "Juniperus rigida Siebold & Zucc.",
+   "key": "2684517",
+   "count": 2
+  },
+  {
+   "name": "Cyperus difformis L.",
+   "key": "2714796",
+   "count": 2
+  },
+  {
+   "name": "Carex pumila Thunb.",
+   "key": "2724127",
+   "count": 2
+  },
+  {
+   "name": "Trillium apetalon Makino",
+   "key": "2742312",
+   "count": 2
+  },
+  {
+   "name": "Disporum smilacinum A.Gray",
+   "key": "2770833",
+   "count": 2
+  },
+  {
+   "name": "Ophiopogon japonicus (Thunb.) Ker Gawl.",
+   "key": "2774158",
+   "count": 2
+  },
+  {
+   "name": "Hemerocallis fulva (L.) L.",
+   "key": "2781074",
+   "count": 2
+  },
+  {
+   "name": "Alisma gramineum Lej.",
+   "key": "2865152",
+   "count": 2
+  },
+  {
+   "name": "Carpinus japonica Blume",
+   "key": "2875927",
+   "count": 2
+  },
+  {
+   "name": "Quercus dentata Thunb.",
+   "key": "2879353",
+   "count": 2
+  },
+  {
+   "name": "Quercus mongolica Fisch. ex Ledeb.",
+   "key": "2879685",
+   "count": 2
+  },
+  {
+   "name": "Viburnum dilatatum Thunb.",
+   "key": "2888584",
+   "count": 2
+  },
+  {
+   "name": "Viburnum sieboldii Miq.",
+   "key": "2888597",
+   "count": 2
+  },
+  {
+   "name": "Lantana camara L.",
+   "key": "2925303",
+   "count": 2
+  },
+  {
+   "name": "Amphicarpaea edgeworthii Benth.",
+   "key": "2960189",
+   "count": 2
+  },
+  {
+   "name": "Pachysandra terminalis Siebold & Zucc.",
+   "key": "2984676",
+   "count": 2
+  },
+  {
+   "name": "Rubus buergeri Miq.",
+   "key": "2991442",
+   "count": 2
+  },
+  {
+   "name": "Rosa rugosa Thunb.",
+   "key": "3003979",
+   "count": 2
+  },
+  {
+   "name": "Sanguisorba officinalis L.",
+   "key": "3029627",
+   "count": 2
+  },
+  {
+   "name": "Cocculus orbiculatus (L.) DC.",
+   "key": "3033943",
+   "count": 2
+  },
+  {
+   "name": "Osmorhiza aristata (Thunb.) Rydb.",
+   "key": "3034161",
+   "count": 2
+  },
+  {
+   "name": "Aralia elata (Miq.) Seem.",
+   "key": "3036892",
+   "count": 2
+  },
+  {
+   "name": "Euphorbia peplus L.",
+   "key": "3066386",
+   "count": 2
+  },
+  {
+   "name": "Euphorbia maculata L.",
+   "key": "3067119",
+   "count": 2
+  },
+  {
+   "name": "Sagina maxima A.Gray",
+   "key": "3085404",
+   "count": 2
+  },
+  {
+   "name": "Ajania pacifica (Nakai) K.Bremer & Humphries",
+   "key": "3112282",
+   "count": 2
+  },
+  {
+   "name": "Cirsium nipponicum (Maxim.) Makino",
+   "key": "3113139",
+   "count": 2
+  },
+  {
+   "name": "Rudbeckia laciniata L.",
+   "key": "3114229",
+   "count": 2
+  },
+  {
+   "name": "Crassocephalum crepidioides (Benth.) S.Moore",
+   "key": "3115443",
+   "count": 2
+  },
+  {
+   "name": "Miyamayomena savatieri (Makino) Kitam.",
+   "key": "3149495",
+   "count": 2
+  },
+  {
+   "name": "Magnolia obovata Thunb.",
+   "key": "3153160",
+   "count": 2
+  },
+  {
+   "name": "Veronica undulata Wall.",
+   "key": "3172083",
+   "count": 2
+  },
+  {
+   "name": "Oenothera glazioviana Micheli",
+   "key": "3188894",
+   "count": 2
+  },
+  {
+   "name": "Cleyera japonica Thunb.",
+   "key": "3189627",
+   "count": 2
+  },
+  {
+   "name": "Drosera indica L.",
+   "key": "3190722",
+   "count": 2
+  },
+  {
+   "name": "Sanicula chinensis Bunge",
+   "key": "3639534",
+   "count": 2
+  },
+  {
+   "name": "Morella rubra Lour.",
+   "key": "3745136",
+   "count": 2
+  },
+  {
+   "name": "Lysimachia fortunei Maxim.",
+   "key": "4005004",
+   "count": 2
+  },
+  {
+   "name": "Diplazium wichurae (Mett.) Diels",
+   "key": "4014990",
+   "count": 2
+  },
+  {
+   "name": "Persicaria pubescens (Blume) H.Hara",
+   "key": "4033392",
+   "count": 2
+  },
+  {
+   "name": "Polystichum tripteron (Kunze) C.Presl",
+   "key": "4043794",
+   "count": 2
+  },
+  {
+   "name": "Elatostema involucratum Franch. & Sav.",
+   "key": "4099078",
+   "count": 2
+  },
+  {
+   "name": "Phyllostachys edulis (Carrière) J.Houz.",
+   "key": "5290168",
+   "count": 2
+  },
+  {
+   "name": "Viola sororia Willd.",
+   "key": "5331238",
+   "count": 2
+  },
+  {
+   "name": "Prunella vulgaris L.",
+   "key": "5341297",
+   "count": 2
+  },
+  {
+   "name": "Lathyrus japonicus Willd.",
+   "key": "5356714",
+   "count": 2
+  },
+  {
+   "name": "Ulmus parvifolia Jacq.",
+   "key": "5361869",
+   "count": 2
+  },
+  {
+   "name": "Sedum sarmentosum Bunge",
+   "key": "5362004",
+   "count": 2
+  },
+  {
+   "name": "Kerria japonica (L.) DC.",
+   "key": "5371450",
+   "count": 2
+  },
+  {
+   "name": "Styrax obassia Siebold & Zucc.",
+   "key": "5541162",
+   "count": 2
+  },
+  {
+   "name": "Woodwardia orientalis (Sw.) Sw.",
+   "key": "5665860",
+   "count": 2
+  },
+  {
+   "name": "Melia azedarach L.",
+   "key": "5914287",
+   "count": 2
+  },
+  {
+   "name": "Persicaria sagittata (L.) H.Gross",
+   "key": "6390897",
+   "count": 2
+  },
+  {
+   "name": "Persicaria posumbu (Buch.-Ham. ex D.Don) H.Gross",
+   "key": "6391007",
+   "count": 2
+  },
+  {
+   "name": "Solidago virgaurea L.",
+   "key": "6446462",
+   "count": 2
+  },
+  {
+   "name": "Phedimus aizoon (L.) 't Hart",
+   "key": "7172831",
+   "count": 2
+  },
+  {
+   "name": "Acer pictum Thunb.",
+   "key": "7262911",
+   "count": 2
+  },
+  {
+   "name": "Acer rufinerve Siebold & Zucc.",
+   "key": "7263145",
+   "count": 2
+  },
+  {
+   "name": "Persicaria senticosa (Meisn.) H.Gross",
+   "key": "7291203",
+   "count": 2
+  },
+  {
+   "name": "Trigonotis brevipes (Maxim.) Maxim.",
+   "key": "7294904",
+   "count": 2
+  },
+  {
+   "name": "Scutellaria indica L.",
+   "key": "7308714",
+   "count": 2
+  },
+  {
+   "name": "Pteris angustipinna Tagawa",
+   "key": "7310042",
+   "count": 2
+  },
+  {
+   "name": "Chimaphila japonica Miq.",
+   "key": "7327658",
+   "count": 2
+  },
+  {
+   "name": "Erythranthe nepalensis (Benth.) G.L.Nesom",
+   "key": "7956125",
+   "count": 2
+  },
+  {
+   "name": "Halosciastrum melanotilingia (H.Boissieu) Pimenov & V.N.Tikhom.",
+   "key": "8120502",
+   "count": 2
+  },
+  {
+   "name": "Actaea simplex (DC.) Wormsk. ex Fisch. & C.A.Mey.",
+   "key": "8386523",
+   "count": 2
+  },
+  {
+   "name": "Weigela hortensis (Siebold & Zucc.) K.Koch",
+   "key": "8413359",
+   "count": 2
+  },
+  {
+   "name": "Amaranthus blitum L.",
+   "key": "8911082",
+   "count": 2
+  },
+  {
+   "name": "Oenothera parviflora L.",
+   "key": "8994150",
+   "count": 2
+  },
+  {
+   "name": "Lepisorus thunbergianus (Kaulf.) Ching",
+   "key": "2650524",
+   "count": 1
+  },
+  {
+   "name": "Equisetum hyemale L.",
+   "key": "2687927",
+   "count": 1
+  },
+  {
+   "name": "Equisetum ramosissimum Desf.",
+   "key": "2687940",
+   "count": 1
+  },
+  {
+   "name": "Selaginella uncinata (Desv. ex Poir.) Spring",
+   "key": "2688211",
+   "count": 1
+  },
+  {
+   "name": "Bromus catharticus Vahl",
+   "key": "2703723",
+   "count": 1
+  },
+  {
+   "name": "Zoysia japonica Steud.",
+   "key": "2704737",
+   "count": 1
+  },
+  {
+   "name": "Eragrostis curvula (Schrad.) Nees",
+   "key": "2705378",
+   "count": 1
+  },
+  {
+   "name": "Paspalum notatum Flüggé",
+   "key": "2705621",
+   "count": 1
+  },
+  {
+   "name": "Paspalum urvillei Steud.",
+   "key": "2705650",
+   "count": 1
+  },
+  {
+   "name": "Agrostis clavata Trin.",
+   "key": "2706467",
+   "count": 1
+  },
+  {
+   "name": "Cyperus cyperoides (L.) Kuntze",
+   "key": "2714453",
+   "count": 1
+  },
+  {
+   "name": "Carex curvicollis Franch. & Sav.",
+   "key": "2722306",
+   "count": 1
+  },
+  {
+   "name": "Carex discoidea Boott",
+   "key": "2723647",
+   "count": 1
+  },
+  {
+   "name": "Carex lenta D.Don",
+   "key": "2723688",
+   "count": 1
+  },
+  {
+   "name": "Carex wahuensis C.A.Mey.",
+   "key": "2727366",
+   "count": 1
+  },
+  {
+   "name": "Veratrum oxysepalum Turcz.",
+   "key": "2742172",
+   "count": 1
+  },
+  {
+   "name": "Tricyrtis latifolia Maxim.",
+   "key": "2752139",
+   "count": 1
+  },
+  {
+   "name": "Dioscorea japonica Thunb.",
+   "key": "2755706",
+   "count": 1
+  },
+  {
+   "name": "Aletris foliata (Maxim.) Makino & Nemoto",
+   "key": "2756109",
+   "count": 1
+  },
+  {
+   "name": "Polygonatum odoratum (Mill.) Druce",
+   "key": "2770228",
+   "count": 1
+  },
+  {
+   "name": "Platanthera oreades Franch. & Sav.",
+   "key": "2798196",
+   "count": 1
+  },
+  {
+   "name": "Bletilla striata (Thunb.) Rchb.f.",
+   "key": "2808791",
+   "count": 1
+  },
+  {
+   "name": "Allium schoenoprasum L.",
+   "key": "2855860",
+   "count": 1
+  },
+  {
+   "name": "Allium maximowiczii Regel",
+   "key": "2856527",
+   "count": 1
+  },
+  {
+   "name": "Zostera marina L.",
+   "key": "2863967",
+   "count": 1
+  },
+  {
+   "name": "Arisaema ringens (Thunb.) Schott",
+   "key": "2866920",
+   "count": 1
+  },
+  {
+   "name": "Acorus gramineus Aiton",
+   "key": "2873807",
+   "count": 1
+  },
+  {
+   "name": "Quercus phillyreoides A.Gray",
+   "key": "2879470",
+   "count": 1
+  },
+  {
+   "name": "Fagus crenata Blume",
+   "key": "2882300",
+   "count": 1
+  },
+  {
+   "name": "Pieris japonica (Thunb.) D.Don ex G.Don",
+   "key": "2882631",
+   "count": 1
+  },
+  {
+   "name": "Rumex acetosella L.",
+   "key": "2888995",
+   "count": 1
+  },
+  {
+   "name": "Persicaria orientalis (L.) Spach",
+   "key": "2889229",
+   "count": 1
+  },
+  {
+   "name": "Geranium krameri Franch. & Sav.",
+   "key": "2890973",
+   "count": 1
+  },
+  {
+   "name": "Oxalis articulata Savigny",
+   "key": "2891664",
+   "count": 1
+  },
+  {
+   "name": "Impatiens noli-tangere L.",
+   "key": "2891779",
+   "count": 1
+  },
+  {
+   "name": "Galium trifloriforme Kom.",
+   "key": "2913542",
+   "count": 1
+  },
+  {
+   "name": "Clerodendrum trichotomum Thunb.",
+   "key": "2925366",
+   "count": 1
+  },
+  {
+   "name": "Verbena brasiliensis Vell.",
+   "key": "2925518",
+   "count": 1
+  },
+  {
+   "name": "Hylodesmum podocarpum (DC.) H.Ohashi & R.R.Mill",
+   "key": "2971272",
+   "count": 1
+  },
+  {
+   "name": "Vicia cracca L.",
+   "key": "2975287",
+   "count": 1
+  },
+  {
+   "name": "Vicia hirsuta (L.) Gray",
+   "key": "2975328",
+   "count": 1
+  },
+  {
+   "name": "Rubus hirsutus Thunb.",
+   "key": "2989128",
+   "count": 1
+  },
+  {
+   "name": "Rubus pectinellus Maxim.",
+   "key": "2993389",
+   "count": 1
+  },
+  {
+   "name": "Sorbus alnifolia (Siebold & Zucc.) K.Koch",
+   "key": "3012762",
+   "count": 1
+  },
+  {
+   "name": "Prunus buergeriana Miq.",
+   "key": "3023404",
+   "count": 1
+  },
+  {
+   "name": "Ranunculus sceleratus L.",
+   "key": "3033374",
+   "count": 1
+  },
+  {
+   "name": "Cinnamomum camphora (L.) J.Presl",
+   "key": "3033991",
+   "count": 1
+  },
+  {
+   "name": "Chengiopanax sciadophylloides (Franch. & Sav.) C.B.Shang & J.Y.Huang",
+   "key": "3037361",
+   "count": 1
+  },
+  {
+   "name": "Cardamine scutata Thunb.",
+   "key": "3046248",
+   "count": 1
+  },
+  {
+   "name": "Mercurialis leiocarpa Siebold & Zucc.",
+   "key": "3062960",
+   "count": 1
+  },
+  {
+   "name": "Euphorbia sieboldiana C.Morren & Decne.",
+   "key": "3068983",
+   "count": 1
+  },
+  {
+   "name": "Chenopodium ficifolium Sm.",
+   "key": "3083862",
+   "count": 1
+  },
+  {
+   "name": "Mirabilis jalapa L.",
+   "key": "3086240",
+   "count": 1
+  },
+  {
+   "name": "Kalimeris pinnatifida (Maxim.) Kitam.",
+   "key": "3094070",
+   "count": 1
+  },
+  {
+   "name": "Cirsium oligophyllum (Franch. & Sav.) Matsum.",
+   "key": "3112645",
+   "count": 1
+  },
+  {
+   "name": "Ixeris polycephala Cass.",
+   "key": "3115544",
+   "count": 1
+  },
+  {
+   "name": "Atractylodes lancea (Thunb.) DC.",
+   "key": "3122433",
+   "count": 1
+  },
+  {
+   "name": "Lactuca raddeana Maxim.",
+   "key": "3140431",
+   "count": 1
+  },
+  {
+   "name": "Firmiana simplex (L.) W.Wight",
+   "key": "3152111",
+   "count": 1
+  },
+  {
+   "name": "Peracarpa carnosa (Wall.) Hook.f. & Thomson",
+   "key": "3167058",
+   "count": 1
+  },
+  {
+   "name": "Lysimachia clethroides Duby",
+   "key": "3169331",
+   "count": 1
+  },
+  {
+   "name": "Mazus pumilus (Burm.fil.) Steenis",
+   "key": "3171304",
+   "count": 1
+  },
+  {
+   "name": "Verbascum thapsus L.",
+   "key": "3171949",
+   "count": 1
+  },
+  {
+   "name": "Veronica anagallis-aquatica L.",
+   "key": "3172086",
+   "count": 1
+  },
+  {
+   "name": "Oenothera biennis L.",
+   "key": "3188924",
+   "count": 1
+  },
+  {
+   "name": "Drosera peltata Thunb.",
+   "key": "3190855",
+   "count": 1
+  },
+  {
+   "name": "Drosera spatulata Labill.",
+   "key": "3191227",
+   "count": 1
+  },
+  {
+   "name": "Bolboschoenus koshevnikovii (Litv.) A.E.Kozhevn.",
+   "key": "3583857",
+   "count": 1
+  },
+  {
+   "name": "Circaea erubescens Franch. & Sav.",
+   "key": "3665426",
+   "count": 1
+  },
+  {
+   "name": "Clethra barbinervis Siebold & Zucc.",
+   "key": "3718199",
+   "count": 1
+  },
+  {
+   "name": "Conandron ramondioides Siebold & Zucc.",
+   "key": "3824001",
+   "count": 1
+  },
+  {
+   "name": "Salvia nipponica Miq.",
+   "key": "3894689",
+   "count": 1
+  },
+  {
+   "name": "Euptelea polyandra Siebold & Zucc.",
+   "key": "3915940",
+   "count": 1
+  },
+  {
+   "name": "Delphinium anthriscifolium Hance",
+   "key": "3923581",
+   "count": 1
+  },
+  {
+   "name": "Persicaria nepalensis (Meisn.) H.Gross",
+   "key": "4034001",
+   "count": 1
+  },
+  {
+   "name": "Persicaria japonica (Meisn.) Nakai",
+   "key": "4035107",
+   "count": 1
+  },
+  {
+   "name": "Spirodela polyrhiza (L.) Schleid.",
+   "key": "4097481",
+   "count": 1
+  },
+  {
+   "name": "Melica nutans L.",
+   "key": "4118973",
+   "count": 1
+  },
+  {
+   "name": "Sporobolus fertilis (Steud.) Clayton",
+   "key": "4150275",
+   "count": 1
+  },
+  {
+   "name": "Hemarthria sibirica (Gand.) Ohwi",
+   "key": "4151346",
+   "count": 1
+  },
+  {
+   "name": "Stauntonia hexaphylla (Thunb.) Decne.",
+   "key": "4191611",
+   "count": 1
+  },
+  {
+   "name": "Pterocarya rhoifolia Siebold & Zucc.",
+   "key": "4205300",
+   "count": 1
+  },
+  {
+   "name": "Pyrola japonica Klenze ex Alef.",
+   "key": "4936689",
+   "count": 1
+  },
+  {
+   "name": "Selaginella involvens (Sw.) Spring",
+   "key": "4940372",
+   "count": 1
+  },
+  {
+   "name": "Pinus densiflora Siebold & Zucc.",
+   "key": "5285104",
+   "count": 1
+  },
+  {
+   "name": "Digitaria radicosa (J.Presl) Miq.",
+   "key": "5289954",
+   "count": 1
+  },
+  {
+   "name": "Alopecurus aequalis Sobol.",
+   "key": "5290083",
+   "count": 1
+  },
+  {
+   "name": "Arthraxon hispidus (Thunb.) Makino",
+   "key": "5290201",
+   "count": 1
+  },
+  {
+   "name": "Iris laevigata Fisch.",
+   "key": "5298334",
+   "count": 1
+  },
+  {
+   "name": "Iris ensata Thunb.",
+   "key": "5298900",
+   "count": 1
+  },
+  {
+   "name": "Cymbidium macrorhizon Lindl.",
+   "key": "5305636",
+   "count": 1
+  },
+  {
+   "name": "Cymbidium goeringii (Rchb.f.) Rchb.f.",
+   "key": "5305668",
+   "count": 1
+  },
+  {
+   "name": "Sagittaria trifolia L.",
+   "key": "5328972",
+   "count": 1
+  },
+  {
+   "name": "Viola langsdorfii (Regel) Fisch. ex Ging.",
+   "key": "5331334",
+   "count": 1
+  },
+  {
+   "name": "Lithocarpus edulis (Makino) Nakai",
+   "key": "5332491",
+   "count": 1
+  },
+  {
+   "name": "Lycopus lucidus Turcz. ex Benth.",
+   "key": "5341460",
+   "count": 1
+  },
+  {
+   "name": "Menyanthes trifoliata L.",
+   "key": "5341511",
+   "count": 1
+  },
+  {
+   "name": "Rhynchosia volubilis Lour.",
+   "key": "5350625",
+   "count": 1
+  },
+  {
+   "name": "Ligularia stenocephala (Maxim.) Matsum. & Koidz.",
+   "key": "5395542",
+   "count": 1
+  },
+  {
+   "name": "Eupatorium lindleyanum DC.",
+   "key": "5402831",
+   "count": 1
+  },
+  {
+   "name": "Ilex crenata Thunb.",
+   "key": "5414239",
+   "count": 1
+  },
+  {
+   "name": "Liriope minor (Maxim.) Makino",
+   "key": "5549948",
+   "count": 1
+  },
+  {
+   "name": "Liriope muscari (Decne.) L.H.Bailey",
+   "key": "5549949",
+   "count": 1
+  },
+  {
+   "name": "Tetragonia tetragonoides (Pall.) Kuntze",
+   "key": "5554574",
+   "count": 1
+  },
+  {
+   "name": "Ardisia japonica (Thunb.) Blume",
+   "key": "5558066",
+   "count": 1
+  },
+  {
+   "name": "Tiarella polyphylla D.Don",
+   "key": "5567780",
+   "count": 1
+  },
+  {
+   "name": "Orixa japonica Thunb.",
+   "key": "5594331",
+   "count": 1
+  },
+  {
+   "name": "Selaginella remotifolia Spring",
+   "key": "5836531",
+   "count": 1
+  },
+  {
+   "name": "Angelica japonica A.Gray",
+   "key": "6026374",
+   "count": 1
+  },
+  {
+   "name": "Thesium chinense Turcz.",
+   "key": "6037980",
+   "count": 1
+  },
+  {
+   "name": "Broussonetia ×kazinoki Siebold",
+   "key": "6358484",
+   "count": 1
+  },
+  {
+   "name": "Cerastium holosteoides Fr.",
+   "key": "6364031",
+   "count": 1
+  },
+  {
+   "name": "Acer shirasawanum Koidz.",
+   "key": "7263086",
+   "count": 1
+  },
+  {
+   "name": "Filipendula camtschatica (Pall.) Maxim.",
+   "key": "7272312",
+   "count": 1
+  },
+  {
+   "name": "Semiaquilegia adoxoides (DC.) Makino",
+   "key": "7276576",
+   "count": 1
+  },
+  {
+   "name": "Aquilegia buergeriana Siebold & Zucc.",
+   "key": "7276657",
+   "count": 1
+  },
+  {
+   "name": "Ranunculus cantoniensis DC.",
+   "key": "7276807",
+   "count": 1
+  },
+  {
+   "name": "Coptis japonica (Thunb.) Makino",
+   "key": "7277312",
+   "count": 1
+  },
+  {
+   "name": "Elaeagnus macrophylla Thunb.",
+   "key": "7293094",
+   "count": 1
+  },
+  {
+   "name": "Laportea cuspidata (Wedd.) Friis",
+   "key": "7300634",
+   "count": 1
+  },
+  {
+   "name": "Stachyurus praecox Siebold & Zucc.",
+   "key": "7303926",
+   "count": 1
+  },
+  {
+   "name": "Salvia japonica Thunb.",
+   "key": "7308761",
+   "count": 1
+  },
+  {
+   "name": "Hypericum erectum Thunb.",
+   "key": "7330122",
+   "count": 1
+  },
+  {
+   "name": "Sedum japonicum Siebold ex Miq.",
+   "key": "7334050",
+   "count": 1
+  },
+  {
+   "name": "Astilbe thunbergii (Siebold & Zucc.) Miq.",
+   "key": "7339496",
+   "count": 1
+  },
+  {
+   "name": "Aconitum japonicum Thunb.",
+   "key": "7462730",
+   "count": 1
+  },
+  {
+   "name": "Viburnum furcatum Blume ex Maxim.",
+   "key": "7748052",
+   "count": 1
+  },
+  {
+   "name": "Persicaria lapathifolia (L.) Delarbre",
+   "key": "7820611",
+   "count": 1
+  },
+  {
+   "name": "Polygonum aviculare L.",
+   "key": "7821030",
+   "count": 1
+  },
+  {
+   "name": "Sceptridium ternatum (Thunb.) Lyon",
+   "key": "8047746",
+   "count": 1
+  },
+  {
+   "name": "Cirsium maritimum Makino",
+   "key": "8108947",
+   "count": 1
+  },
+  {
+   "name": "Corydalis heterocarpa Siebold & Zucc.",
+   "key": "8151573",
+   "count": 1
+  },
+  {
+   "name": "Nymphoides peltata (S.G.Gmel.) Kuntze",
+   "key": "8810827",
+   "count": 1
+  },
+  {
+   "name": "Phleum pratense L.",
+   "key": "9014945",
+   "count": 1
+  },
+  {
+   "name": "Cyperus leptocarpus (F.Muell.) Bauters",
+   "key": "9294395",
+   "count": 1
+  }
+ ],
+ "provinces": [
+  {
+   "name": "Chiba",
+   "count": 4688
+  },
+  {
+   "name": "Tokyo",
+   "count": 295
+  },
+  {
+   "name": "Niigata",
+   "count": 182
+  },
+  {
+   "name": "Nagano",
+   "count": 72
+  },
+  {
+   "name": "Gunma",
+   "count": 26
+  },
+  {
+   "name": "Saitama",
+   "count": 24
+  },
+  {
+   "name": "Kanagawa",
+   "count": 18
+  }
+ ],
+ "top_species_by_prefecture": [
+  {
+   "species": "Taraxacum officinale Weber ex F.H.Wigg.",
+   "species_key": "5394163",
+   "total": 166,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 153
+    },
+    {
+     "name": "Tokyo",
+     "count": 7
+    },
+    {
+     "name": "Niigata",
+     "count": 5
+    },
+    {
+     "name": "Saitama",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "species": "Houttuynia cordata Thunb.",
+   "species_key": "5384931",
+   "total": 162,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 139
+    },
+    {
+     "name": "Tokyo",
+     "count": 20
+    },
+    {
+     "name": "Niigata",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "species": "Erigeron annuus (L.) Pers.",
+   "species_key": "3117449",
+   "total": 119,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 106
+    },
+    {
+     "name": "Tokyo",
+     "count": 10
+    },
+    {
+     "name": "Niigata",
+     "count": 2
+    },
+    {
+     "name": "Saitama",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "species": "Gamochaeta pensylvanica (Willd.) Cabrera",
+   "species_key": "3103082",
+   "total": 111,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 102
+    },
+    {
+     "name": "Tokyo",
+     "count": 7
+    },
+    {
+     "name": "Niigata",
+     "count": 1
+    },
+    {
+     "name": "Saitama",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "species": "Setaria viridis (L.) P.Beauv.",
+   "species_key": "5289684",
+   "total": 107,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 100
+    },
+    {
+     "name": "Tokyo",
+     "count": 7
+    }
+   ]
+  },
+  {
+   "species": "Oxalis debilis Kunth",
+   "species_key": "2891707",
+   "total": 98,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 81
+    },
+    {
+     "name": "Tokyo",
+     "count": 13
+    },
+    {
+     "name": "Niigata",
+     "count": 3
+    },
+    {
+     "name": "Saitama",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "species": "Trifolium repens L.",
+   "species_key": "5358748",
+   "total": 88,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 79
+    },
+    {
+     "name": "Niigata",
+     "count": 6
+    },
+    {
+     "name": "Tokyo",
+     "count": 2
+    },
+    {
+     "name": "Nagano",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "species": "Oxalis corniculata L.",
+   "species_key": "8427624",
+   "total": 88,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 81
+    },
+    {
+     "name": "Tokyo",
+     "count": 6
+    },
+    {
+     "name": "Saitama",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "species": "Sonchus oleraceus L.",
+   "species_key": "8228544",
+   "total": 84,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 75
+    },
+    {
+     "name": "Tokyo",
+     "count": 7
+    },
+    {
+     "name": "Niigata",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "species": "Rumex conglomeratus Murray",
+   "species_key": "2888963",
+   "total": 81,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 76
+    },
+    {
+     "name": "Tokyo",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "species": "Youngia japonica (L.) DC.",
+   "species_key": "5387974",
+   "total": 74,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 66
+    },
+    {
+     "name": "Tokyo",
+     "count": 4
+    },
+    {
+     "name": "Nagano",
+     "count": 2
+    },
+    {
+     "name": "Niigata",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "species": "Plantago lanceolata L.",
+   "species_key": "8208358",
+   "total": 71,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 66
+    },
+    {
+     "name": "Tokyo",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "species": "Poa annua L.",
+   "species_key": "2704179",
+   "total": 68,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 60
+    },
+    {
+     "name": "Tokyo",
+     "count": 5
+    },
+    {
+     "name": "Niigata",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "species": "Erigeron philadelphicus L.",
+   "species_key": "3119285",
+   "total": 65,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 63
+    },
+    {
+     "name": "Tokyo",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "species": "Oenothera rosea Aiton",
+   "species_key": "3188875",
+   "total": 64,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 60
+    },
+    {
+     "name": "Tokyo",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "species": "Hypochaeris radicata L.",
+   "species_key": "3093702",
+   "total": 61,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 55
+    },
+    {
+     "name": "Niigata",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "species": "Celtis sinensis Pers.",
+   "species_key": "4159594",
+   "total": 59,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 53
+    },
+    {
+     "name": "Tokyo",
+     "count": 4
+    },
+    {
+     "name": "Niigata",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "species": "Sisyrinchium rosulatum E.P.Bicknell",
+   "species_key": "5296298",
+   "total": 58,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 57
+    },
+    {
+     "name": "Tokyo",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "species": "Elymus tsukushiensis Honda",
+   "species_key": "5671702",
+   "total": 57,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 49
+    },
+    {
+     "name": "Tokyo",
+     "count": 5
+    },
+    {
+     "name": "Niigata",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "species": "Causonis japonica (Thunb. ex Murray) Raf.",
+   "species_key": "4055350",
+   "total": 56,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 53
+    },
+    {
+     "name": "Tokyo",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "species": "Papaver dubium L.",
+   "species_key": "2888464",
+   "total": 54,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 53
+    },
+    {
+     "name": "Tokyo",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "species": "Aucuba japonica Thunb.",
+   "species_key": "3033077",
+   "total": 53,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 49
+    },
+    {
+     "name": "Tokyo",
+     "count": 2
+    },
+    {
+     "name": "Gunma",
+     "count": 1
+    },
+    {
+     "name": "Niigata",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "species": "Lolium multiflorum Lam.",
+   "species_key": "4129708",
+   "total": 51,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 47
+    },
+    {
+     "name": "Tokyo",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "species": "Trifolium pratense L.",
+   "species_key": "8324121",
+   "total": 50,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 44
+    },
+    {
+     "name": "Tokyo",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "species": "Broussonetia papyrifera (L.) L'Hér. ex Vent.",
+   "species_key": "5361944",
+   "total": 49,
+   "prefectures": [
+    {
+     "name": "Chiba",
+     "count": 44
+    },
+    {
+     "name": "Niigata",
+     "count": 2
+    },
+    {
+     "name": "Tokyo",
+     "count": 2
+    },
+    {
+     "name": "Kanagawa",
+     "count": 1
+    }
+   ]
+  }
+ ]
+}

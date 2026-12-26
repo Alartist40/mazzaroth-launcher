@@ -2927,8 +2927,14 @@ const MapsWorkspace: React.FC<{ initialPlaceId?: string; initialRouteId?: string
                   <button
                     type="button"
                     onClick={() => {
-                      const html = `<html><body style="font-family:Georgia,serif;max-width:620px;margin:2rem auto;line-height:1.6"><h2>${activeJourney.name} — ${stop.name}</h2><p><strong>${stop.ref}</strong>${stop.year ? ` · ${stop.year}` : ''}${stop.elevationM !== undefined ? ` · ${stop.elevationM}m` : ''}</p><p>${stop.note}</p>${stop.context ? `<p><em>Context:</em> ${stop.context}</p>` : ''}${stop.archaeology ? `<p><em>Archaeology:</em> ${stop.archaeology}</p>` : ''}${stop.reflection ? `<p><em>Reflection:</em> ${stop.reflection}</p>` : ''}</body></html>`;
-                      const w = window.open('', '_blank');
+                      const esc = (s: unknown) =>
+                        String(s ?? '')
+                          .replace(/&/g, '&amp;')
+                          .replace(/</g, '&lt;')
+                          .replace(/>/g, '&gt;')
+                          .replace(/"/g, '&quot;');
+                      const html = `<html><body style="font-family:Georgia,serif;max-width:620px;margin:2rem auto;line-height:1.6"><h2>${esc(activeJourney.name)} — ${esc(stop.name)}</h2><p><strong>${esc(stop.ref)}</strong>${stop.year ? ` · ${esc(stop.year)}` : ''}${stop.elevationM !== undefined ? ` · ${esc(stop.elevationM)}m` : ''}</p><p>${esc(stop.note)}</p>${stop.context ? `<p><em>Context:</em> ${esc(stop.context)}</p>` : ''}${stop.archaeology ? `<p><em>Archaeology:</em> ${esc(stop.archaeology)}</p>` : ''}${stop.reflection ? `<p><em>Reflection:</em> ${esc(stop.reflection)}</p>` : ''}</body></html>`;
+                      const w = window.open('', '_blank', 'noopener,noreferrer');
                       if (w) { w.document.write(html); w.document.close(); w.print(); }
                     }}
                     className="px-2 py-0.5 border border-current/30 hover:border-[#4ECDC4] hover:text-[#4ECDC4] font-mono text-[11px] uppercase font-bold"
